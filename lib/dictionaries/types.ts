@@ -19,7 +19,6 @@ export interface HeroProof {
 export interface Dictionary {
   common: {
     themeChange: string;
-    loading: string;
   };
   nav: {
     about: string;
@@ -30,9 +29,9 @@ export interface Dictionary {
     contact: string;
     github: string;
     linkedin: string;
+    blog: string;
     openMenu: string;
     closeMenu: string;
-    blog: string;
   };
   hero: {
     typingSequence: string[];
@@ -48,12 +47,12 @@ export interface Dictionary {
     title: string;
     subtitle: string;
     name: string;
-    profileAlt: string;
     /** 이야기 문단(TONE-3). 이름 아래에 순서대로 놓인다. */
     story: string[];
-    location: string;
+    profileAlt: string;
     /** 슬라이더 점 버튼 라벨의 접두어. 뒤에 1부터 센 번호가 붙는다(예: "사진 1"). */
     photoLabel: string;
+    location: string;
     locationValue: string;
     education: string;
     educationValue: string;
@@ -69,9 +68,6 @@ export interface Dictionary {
   history: {
     title: string;
     subtitle: string;
-    done: string;
-    inProgress: string;
-    todo: string;
     responsibilities: string;
   };
   skills: {

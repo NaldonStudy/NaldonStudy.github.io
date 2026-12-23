@@ -3,7 +3,6 @@ import { Dictionary } from './types';
 export const ko: Dictionary = {
   common: {
     themeChange: '테마 변경',
-    loading: '로딩 중...',
   },
   nav: {
     about: 'About',
@@ -14,9 +13,9 @@ export const ko: Dictionary = {
     contact: 'Contact',
     github: 'GitHub',
     linkedin: 'LinkedIn',
+    blog: 'Blog',
     openMenu: '메뉴 열기',
     closeMenu: '메뉴 닫기',
-    blog: 'Blog',
   },
   hero: {
     typingSequence: [
@@ -58,13 +57,13 @@ export const ko: Dictionary = {
     title: 'About Me',
     subtitle: '끊임없이 배우고 소통하는 개발자입니다',
     name: '김도훈',
-    profileAlt: '김도훈 프로필 슬라이더 이미지',
     story: [
       '수학을 좋아하여 이과를 선택했고, 전자과에 진학했습니다. 전자공학 전공에서 하드웨어를 넘어 수학과 유사한 알고리즘의 매력을 느꼈습니다.',
       '이후 소프트웨어의 매력에 빠져 메타버스 학회와 AI 연구실, 삼성 청년 SW·AI 아카데미(SSAFY) 교육생과 실습코치를 거쳤고, 지금은 SSAFY 연구팀에서 SSAFY 시스템과 플랫폼을 개발하고 있습니다.',
     ],
-    location: 'Location',
+    profileAlt: '김도훈 프로필 슬라이더 이미지',
     photoLabel: '사진',
+    location: 'Location',
     locationValue: '대한민국 경기도',
     education: 'Education',
     educationValue: '고려대학교 세종캠퍼스',
@@ -80,9 +79,6 @@ export const ko: Dictionary = {
   history: {
     title: 'History',
     subtitle: '성장을 위한 여정',
-    done: '완료',
-    inProgress: '진행 중',
-    todo: '예정',
     responsibilities: '담당 업무',
   },
   skills: {
@@ -108,7 +104,7 @@ export const ko: Dictionary = {
           { name: 'Python', level: 3, description: '데이터 처리 전문성을 바탕으로 대규모 데이터 가공 및 서버/AI 핵심 로직 설계·구현', icon: '/assets/skills/experienced/python.webp' },
           { name: 'PyTorch', level: 2, description: '모델 학습·추론 실험을 구성하고 성능 비교 및 개선 과정을 경험', icon: '/assets/skills/experienced/pytorch.webp' },
           { name: 'MongoDB', level: 2, description: '문서형 데이터 특성에 맞춘 구조 설계와 기능 구현 경험', icon: '/assets/skills/experienced/mongodb.svg' },
-          { name: 'Redis', level: 3, description: '캐시 전략 수립 및 Refresh Token 저장소 활용을 통해 시스템 성능과 보안을 동시 개선', icon: '/assets/skills/experienced/redis.svg' },
+          { name: 'Redis', level: 3, description: '캐시 전략 수립 및 Refresh Token 저장소 활용을 통해 시스템 성능과 보안을 동시에 개선', icon: '/assets/skills/experienced/redis.svg' },
           { name: 'FastAPI', level: 2, description: 'AI 기능 서빙을 위한 고성능 API를 구성하고 백엔드 시스템과 유기적으로 연동', icon: '/assets/skills/experienced/fastapi.webp' },
         ],
       },
@@ -125,7 +121,7 @@ export const ko: Dictionary = {
         skills: [
           { name: 'Jira', level: 3, description: '이슈 기반의 체계적인 작업 관리로 팀의 개발 생산성을 높이고 협업 프로세스 주도', icon: '/assets/skills/tools/jira.webp' },
           { name: 'Figma', level: 2, description: '기획/디자인 산출물을 이해하고 개발 요구사항으로 해석해 협업', icon: '/assets/skills/tools/figma.webp' },
-          { name: 'TypeScript', level: 1, description: '프론트/풀스택 확장을 위해 기본 문법과 활용 흐름을 학습 중', icon: '/assets/skills/tools/typescript.webp' },
+          { name: 'TypeScript', level: 1, description: '프론트엔드/풀스택 확장을 위해 기본 문법과 활용 흐름을 학습 중', icon: '/assets/skills/tools/typescript.webp' },
           { name: 'Kubernetes', level: 1, description: '컨테이너 오케스트레이션 개념을 학습하며 배포/운영 역량 확장 중', icon: '/assets/skills/tools/kubernetes.webp' },
         ],
       },

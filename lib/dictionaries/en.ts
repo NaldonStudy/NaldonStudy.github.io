@@ -3,7 +3,6 @@ import { Dictionary } from './types';
 export const en: Dictionary = {
   common: {
     themeChange: 'Change Theme',
-    loading: 'Loading...',
   },
   nav: {
     about: 'About',
@@ -14,9 +13,9 @@ export const en: Dictionary = {
     contact: 'Contact',
     github: 'GitHub',
     linkedin: 'LinkedIn',
+    blog: 'Blog',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    blog: 'Blog',
   },
   hero: {
     typingSequence: [
@@ -36,12 +35,12 @@ export const en: Dictionary = {
       {
         label: 'Communication',
         value: 'SSAFY Practice Coach, 14th & 15th classes',
-        detail: 'Supported trainees\' practice and projects, and hosted the official YouTube channel as an MC',
+        detail: 'Supported trainees in hands-on practice and projects, and served as an MC on the official YouTube channel',
       },
       {
         label: 'Technology',
         value: 'From electronics to backend and AI',
-        detail: 'Centered on Java and Spring backends, expanding into infrastructure and applying AI',
+        detail: 'Focused on Java and Spring backends, expanding into infrastructure and the use of AI',
       },
       {
         label: 'Now',
@@ -51,12 +50,12 @@ export const en: Dictionary = {
     ],
     contact: 'Get in Touch',
     profileBadge: 'Available for Work',
-    profileAlt: 'Dohun Kim Profile Image',
+    profileAlt: 'Profile image of Dohun Kim',
     viewProjects: 'View Projects',
   },
   about: {
     title: 'About Me',
-    subtitle: 'A developer who constantly learns and communicates',
+    subtitle: 'A developer who never stops learning and communicating',
     name: 'Dohun Kim',
     story: [
       'I loved mathematics, chose the natural science track, and majored in Electronic Engineering. Beyond hardware, I found the charm of algorithms similar to math.',
@@ -79,10 +78,7 @@ export const en: Dictionary = {
   },
   history: {
     title: 'History',
-    subtitle: 'Journey for Growth',
-    done: 'Done',
-    inProgress: 'In Progress',
-    todo: 'To Do',
+    subtitle: 'A Journey of Growth',
     responsibilities: 'Responsibilities',
   },
   skills: {
@@ -90,43 +86,43 @@ export const en: Dictionary = {
     subtitle: 'Technical Stack & How I Work with AI',
     levels: {
       1: 'Low: Basic understanding & learning',
-      2: 'Mid: Project application & implementation',
+      2: 'Mid: Project use & implementation',
       3: 'High: Core design & production operation',
     },
     categories: [
       {
         category: 'Core',
         skills: [
-          { name: 'Java', level: 3, description: 'Design and implement core domain logic and highly maintainable backend code based on OOP', icon: '/assets/skills/core/java.webp' },
-          { name: 'Spring', level: 3, description: 'Apply REST API design and layer structure standardization, build security authentication system using Spring Security and JWT', icon: '/assets/skills/core/spring.webp' },
-          { name: 'MySQL', level: 3, description: 'Operate stable migration environment through schema design and database configuration management using Flyway', icon: '/assets/skills/core/mysql.svg' },
+          { name: 'Java', level: 3, description: 'Designed and implemented core domain logic and highly maintainable backend code based on OOP', icon: '/assets/skills/core/java.webp' },
+          { name: 'Spring', level: 3, description: 'Designed REST APIs, standardized the layered structure, and built secure authentication with Spring Security and JWT', icon: '/assets/skills/core/spring.webp' },
+          { name: 'MySQL', level: 3, description: 'Ran a stable migration environment through schema design and database version control with Flyway', icon: '/assets/skills/core/mysql.svg' },
         ],
       },
       {
         category: 'Experienced',
         skills: [
-          { name: 'Python', level: 3, description: 'Design and implement large-scale data processing and server/AI core logic based on data processing expertise', icon: '/assets/skills/experienced/python.webp' },
-          { name: 'PyTorch', level: 2, description: 'Configure model training/inference experiments and experience the process of performance comparison and improvement', icon: '/assets/skills/experienced/pytorch.webp' },
-          { name: 'MongoDB', level: 2, description: 'Experience in structure design and function implementation tailored to the characteristics of document-type data', icon: '/assets/skills/experienced/mongodb.svg' },
-          { name: 'Redis', level: 3, description: 'Simultaneously improve system performance and security through cache strategy establishment and Refresh Token storage utilization', icon: '/assets/skills/experienced/redis.svg' },
-          { name: 'FastAPI', level: 2, description: 'Configure high-performance APIs for AI feature serving and organically link with backend systems', icon: '/assets/skills/experienced/fastapi.webp' },
+          { name: 'Python', level: 3, description: 'Designed and implemented large-scale data processing and core server/AI logic, drawing on data processing expertise', icon: '/assets/skills/experienced/python.webp' },
+          { name: 'PyTorch', level: 2, description: 'Set up model training and inference experiments, and worked through performance comparison and improvement', icon: '/assets/skills/experienced/pytorch.webp' },
+          { name: 'MongoDB', level: 2, description: 'Designed data structures and implemented features suited to document data', icon: '/assets/skills/experienced/mongodb.svg' },
+          { name: 'Redis', level: 3, description: 'Improved both system performance and security by setting a caching strategy and using Redis as a Refresh Token store', icon: '/assets/skills/experienced/redis.svg' },
+          { name: 'FastAPI', level: 2, description: 'Built high-performance APIs to serve AI features and closely integrated them with backend systems', icon: '/assets/skills/experienced/fastapi.webp' },
         ],
       },
       {
         category: 'Infra',
         skills: [
-          { name: 'AWS', level: 2, description: 'Build CI/CD based on EC2, S3, CodeDeploy and perform security optimization using IAM Role', icon: '/assets/skills/infra/aws.webp' },
-          { name: 'Docker', level: 2, description: 'Standardize development and execution environments with containers to improve reproducibility and deployment convenience', icon: '/assets/skills/infra/docker.svg' },
-          { name: 'Nginx', level: 2, description: 'Stabilize high-volume request processing by optimizing server settings such as reverse proxy and client_max_body_size', icon: '/assets/skills/infra/nginx.webp' },
+          { name: 'AWS', level: 2, description: 'Built CI/CD on EC2, S3, and CodeDeploy, and optimized security with IAM Roles', icon: '/assets/skills/infra/aws.webp' },
+          { name: 'Docker', level: 2, description: 'Standardized development and runtime environments with containers, improving reproducibility and ease of deployment', icon: '/assets/skills/infra/docker.svg' },
+          { name: 'Nginx', level: 2, description: 'Optimized server settings such as the reverse proxy and client_max_body_size to handle large requests reliably', icon: '/assets/skills/infra/nginx.webp' },
         ],
       },
       {
         category: 'Tools & Learning',
         skills: [
-          { name: 'Jira', level: 3, description: 'Lead team development productivity and collaboration process through systematic issue-based task management', icon: '/assets/skills/tools/jira.webp' },
-          { name: 'Figma', level: 2, description: 'Understand planning/design outputs and interpret them as development requirements for collaboration', icon: '/assets/skills/tools/figma.webp' },
-          { name: 'TypeScript', level: 1, description: 'Learning basic syntax and application flow for frontend/fullstack expansion', icon: '/assets/skills/tools/typescript.webp' },
-          { name: 'Kubernetes', level: 1, description: 'Expanding deployment/operation capabilities while learning container orchestration concepts', icon: '/assets/skills/tools/kubernetes.webp' },
+          { name: 'Jira', level: 3, description: 'Raised the team\'s development productivity through systematic issue-based task management and led the collaboration process', icon: '/assets/skills/tools/jira.webp' },
+          { name: 'Figma', level: 2, description: 'Collaborated by reading planning and design deliverables and translating them into development requirements', icon: '/assets/skills/tools/figma.webp' },
+          { name: 'TypeScript', level: 1, description: 'Learning basic syntax and usage to expand into frontend and full-stack work', icon: '/assets/skills/tools/typescript.webp' },
+          { name: 'Kubernetes', level: 1, description: 'Learning container orchestration concepts to expand deployment and operations skills', icon: '/assets/skills/tools/kubernetes.webp' },
         ],
       },
     ],
@@ -192,10 +188,10 @@ export const en: Dictionary = {
   },
   gallery: {
     title: 'Gallery',
-    subtitle: 'Activity Records',
+    subtitle: 'A Record of Various Activities',
     youtubeView: 'View on YouTube',
     emptyTitle: 'Coming Soon',
-    emptyDescription: 'More activity photos will be updated soon.',
+    emptyDescription: 'More activity photos will be added soon.',
   },
   contact: {
     title: 'Contact',
