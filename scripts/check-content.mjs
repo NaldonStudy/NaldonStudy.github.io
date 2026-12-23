@@ -68,6 +68,13 @@ for (const file of files) {
   })
 }
 
+// 1-1. 메타데이터와 404 페이지가 가리키는 파일 확인
+for (const p of ['/og.png', '/assets/brand/naldon.webp']) {
+  assetCount++
+  const reason = checkAssetPath(p)
+  if (reason) problems.push(`[asset] 필수 파일 public${p} ${reason}`)
+}
+
 // 2. ko/en 번역 짝 확인
 // 파일에서 `const <prefix>...` 선언부터 다음 최상위 선언 전까지를 잘라낸다.
 function segment(src, prefix) {

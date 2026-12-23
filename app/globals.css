@@ -198,3 +198,20 @@
   background: currentColor;
   animation: pulse-ring 2s ease-out infinite;
 }
+
+/* 404 캐릭터: 위아래로 천천히 떠 있는 움직임 */
+@keyframes naldon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.naldon-float {
+  animation: naldon-float 4s ease-in-out infinite;
+}
+
+/* 움직임 줄이기 설정이면 멈춘다 */
+@media (prefers-reduced-motion: reduce) {
+  .naldon-float {
+    animation: none;
+  }
+}

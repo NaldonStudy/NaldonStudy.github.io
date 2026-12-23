@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/atoms/theme-provider'
-import { Analytics } from '@vercel/analytics/next'
 import '../../globals.css'
 import { Locale } from '@/lib/dictionaries/types'
 import { getDictionary } from '@/lib/dictionaries/get-dictionary'
 import { I18nProvider } from '@/components/atoms/i18n-provider'
+import { buildSiteMetadata } from '@/lib/site-metadata'
 
 const geistSans = Geist({
   subsets: ['latin'],
@@ -21,16 +21,14 @@ export async function generateStaticParams() {
   return [{ lang: 'ko' }, { lang: 'en' }]
 }
 
-export const metadata: Metadata = {
-  title: '김도훈 | 개발자 포트폴리오',
-  description: '소통하기 편하고, 함께 일하고 싶은 개발자 김도훈의 포트폴리오입니다.',
-  keywords: ['개발자', '포트폴리오', '백엔드', 'AI', 'Java', 'Spring', 'SSAFY', '김도훈'],
-  authors: [{ name: '김도훈' }],
-  openGraph: {
-    title: '김도훈 | 개발자 포트폴리오',
-    description: '소통하기 편하고, 함께 일하고 싶은 개발자 김도훈의 포트폴리오입니다.',
-    type: 'website',
-  },
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>
+}): Promise<Metadata> {
+  const { lang } = await params
+  const metaLang = lang === 'en' ? 'en' : 'ko'
+  return buildSiteMetadata(metaLang, `/${metaLang}`)
 }
 
 export default async function RootLayout({
@@ -59,7 +57,6 @@ export default async function RootLayout({
             {children}
           </I18nProvider>
         </ThemeProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
