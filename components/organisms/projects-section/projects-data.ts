@@ -117,7 +117,7 @@ const baseProjectsData: Omit<Project, 'title' | 'shortDescription' | 'award' | '
     links: {
       github: 'https://github.com/NaldonStudy/DollarInsight',
     },
-    thumbnail: '/assets/projects/dollarinsight/dollarinsight-intro.jpg',
+    thumbnail: '/assets/projects/dollarinsight/dollarinsight-intro.webp',
     thumbnailPosition: 'top',
   },
   {
@@ -146,7 +146,7 @@ const baseProjectsData: Omit<Project, 'title' | 'shortDescription' | 'award' | '
     links: {
       github: 'https://github.com/NaldonStudy/WalletSlot',
     },
-    thumbnail: '/assets/projects/walletslot/walletslot-intro.jpg',
+    thumbnail: '/assets/projects/walletslot/walletslot-intro.webp',
     thumbnailPosition: 'top',
   },
   {
@@ -173,7 +173,7 @@ const baseProjectsData: Omit<Project, 'title' | 'shortDescription' | 'award' | '
     links: {
       github: 'https://github.com/NaldonStudy/PromiseNow',
     },
-    thumbnail: '/assets/projects/promisenow/promisenow-intro.jpg',
+    thumbnail: '/assets/projects/promisenow/promisenow-intro.webp',
     thumbnailPosition: 'top',
   },
   {

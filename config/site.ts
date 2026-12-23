@@ -10,11 +10,11 @@ export const siteConfig = {
   profile: {
     main: "/assets/profile/dohun-image.jpg",
     slider: [
-      "/assets/profile/DoHun1.jpg",
-      "/assets/profile/DoHun2.jpg",
-      "/assets/profile/DoHun3.jpg",
-      "/assets/profile/DoHun4.jpg",
-      "/assets/profile/DoHun5.png",
+      "/assets/profile/DoHun1.webp",
+      "/assets/profile/DoHun2.webp",
+      "/assets/profile/DoHun3.webp",
+      "/assets/profile/DoHun4.webp",
+      "/assets/profile/DoHun5.webp",
     ],
   },
   roles: ["Backend", "Infra"],

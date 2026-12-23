@@ -25,22 +25,22 @@ const baseGalleryData: Omit<GalleryItem, 'title' | 'description'>[] = [
   {
     id: 'ssafy-daily-1',
     type: 'image',
-    src: '/assets/gallery/ssafy-daily-01.png'
+    src: '/assets/gallery/ssafy-daily-01.webp'
   },
   {
     id: 'ssafy-daily-2',
     type: 'image',
-    src: '/assets/gallery/ssafy-daily-02.png'
+    src: '/assets/gallery/ssafy-daily-02.webp'
   },
   {
     id: 'ssafy-meetup-1',
     type: 'image',
-    src: '/assets/gallery/ssafy-meetup-01.png'
+    src: '/assets/gallery/ssafy-meetup-01.webp'
   },
   {
     id: 'ssafy-meetup-2',
     type: 'image',
-    src: '/assets/gallery/ssafy-meetup-02.png'
+    src: '/assets/gallery/ssafy-meetup-02.webp'
   },
   {
     id: 'shorts-benefits',
@@ -69,22 +69,22 @@ const baseGalleryData: Omit<GalleryItem, 'title' | 'description'>[] = [
   {
     id: 'lab-1',
     type: 'image',
-    src: '/assets/gallery/lab-01.png'
+    src: '/assets/gallery/lab-01.webp'
   },
   {
     id: 'lab-2',
     type: 'image',
-    src: '/assets/gallery/lab-02.png'
+    src: '/assets/gallery/lab-02.webp'
   },
   {
     id: 'ssafy-broadcast',
     type: 'image',
-    src: '/assets/gallery/ssafy-broadcast.png'
+    src: '/assets/gallery/ssafy-broadcast.webp'
   },
   {
     id: 'ssafy-ddd',
     type: 'image',
-    src: '/assets/gallery/ssafy-coach-tdd-ddd.png'
+    src: '/assets/gallery/ssafy-coach-tdd-ddd.webp'
   }
 ]
 

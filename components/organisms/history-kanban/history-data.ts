@@ -36,9 +36,9 @@ const baseHistoryData: {
     epicId: 'core-engineering',
     period: '2019.03 ~ 2024.12',
     cards: [
-      { id: 'DH-101', type: 'Story', status: 'Done', period: '2019.03 ~ 2025.02', logo: '/assets/history/korea-univ-1-removebg.png' },
+      { id: 'DH-101', type: 'Story', status: 'Done', period: '2019.03 ~ 2025.02', logo: '/assets/history/korea-univ.webp' },
       { id: 'DH-102', type: 'Task', status: 'Done', period: '2023.03 ~ 2024.02' },
-      { id: 'DH-103', type: 'Task', status: 'Done', period: '2024.01 ~ 2024.08', logo: '/assets/history/korea-univ-1-removebg.png' },
+      { id: 'DH-103', type: 'Task', status: 'Done', period: '2024.01 ~ 2024.08', logo: '/assets/history/korea-univ.webp' },
       { id: 'DH-104', type: 'Task', status: 'Done', period: '2024.09 ~ 2024.12' },
     ],
   },

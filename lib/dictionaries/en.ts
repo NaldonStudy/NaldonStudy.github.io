@@ -90,36 +90,36 @@ export const en: Dictionary = {
       {
         category: 'Core',
         skills: [
-          { name: 'Java', level: 3, description: 'Design and implement core domain logic and highly maintainable backend code based on OOP', icon: '/assets/skills/core/java.svg' },
-          { name: 'Spring', level: 3, description: 'Apply REST API design and layer structure standardization, build security authentication system using Spring Security and JWT', icon: '/assets/skills/core/spring.svg' },
+          { name: 'Java', level: 3, description: 'Design and implement core domain logic and highly maintainable backend code based on OOP', icon: '/assets/skills/core/java.webp' },
+          { name: 'Spring', level: 3, description: 'Apply REST API design and layer structure standardization, build security authentication system using Spring Security and JWT', icon: '/assets/skills/core/spring.webp' },
           { name: 'MySQL', level: 3, description: 'Operate stable migration environment through schema design and database configuration management using Flyway', icon: '/assets/skills/core/mysql.svg' },
         ],
       },
       {
         category: 'Experienced',
         skills: [
-          { name: 'Python', level: 3, description: 'Design and implement large-scale data processing and server/AI core logic based on data processing expertise', icon: '/assets/skills/experienced/python.svg' },
-          { name: 'PyTorch', level: 2, description: 'Configure model training/inference experiments and experience the process of performance comparison and improvement', icon: '/assets/skills/experienced/pytorch.svg' },
+          { name: 'Python', level: 3, description: 'Design and implement large-scale data processing and server/AI core logic based on data processing expertise', icon: '/assets/skills/experienced/python.webp' },
+          { name: 'PyTorch', level: 2, description: 'Configure model training/inference experiments and experience the process of performance comparison and improvement', icon: '/assets/skills/experienced/pytorch.webp' },
           { name: 'MongoDB', level: 2, description: 'Experience in structure design and function implementation tailored to the characteristics of document-type data', icon: '/assets/skills/experienced/mongodb.svg' },
           { name: 'Redis', level: 3, description: 'Simultaneously improve system performance and security through cache strategy establishment and Refresh Token storage utilization', icon: '/assets/skills/experienced/redis.svg' },
-          { name: 'FastAPI', level: 2, description: 'Configure high-performance APIs for AI feature serving and organically link with backend systems', icon: '/assets/skills/experienced/fastapi.svg' },
+          { name: 'FastAPI', level: 2, description: 'Configure high-performance APIs for AI feature serving and organically link with backend systems', icon: '/assets/skills/experienced/fastapi.webp' },
         ],
       },
       {
         category: 'Infra',
         skills: [
-          { name: 'AWS', level: 2, description: 'Build CI/CD based on EC2, S3, CodeDeploy and perform security optimization using IAM Role', icon: '/assets/skills/infra/aws.svg' },
+          { name: 'AWS', level: 2, description: 'Build CI/CD based on EC2, S3, CodeDeploy and perform security optimization using IAM Role', icon: '/assets/skills/infra/aws.webp' },
           { name: 'Docker', level: 2, description: 'Standardize development and execution environments with containers to improve reproducibility and deployment convenience', icon: '/assets/skills/infra/docker.svg' },
-          { name: 'Nginx', level: 2, description: 'Stabilize high-volume request processing by optimizing server settings such as reverse proxy and client_max_body_size', icon: '/assets/skills/infra/nginx.svg' },
+          { name: 'Nginx', level: 2, description: 'Stabilize high-volume request processing by optimizing server settings such as reverse proxy and client_max_body_size', icon: '/assets/skills/infra/nginx.webp' },
         ],
       },
       {
         category: 'Tools & Learning',
         skills: [
-          { name: 'Jira', level: 3, description: 'Lead team development productivity and collaboration process through systematic issue-based task management', icon: '/assets/skills/tools/jira.svg' },
-          { name: 'Figma', level: 2, description: 'Understand planning/design outputs and interpret them as development requirements for collaboration', icon: '/assets/skills/tools/figma.svg' },
-          { name: 'TypeScript', level: 1, description: 'Learning basic syntax and application flow for frontend/fullstack expansion', icon: '/assets/skills/tools/typescript.svg' },
-          { name: 'Kubernetes', level: 1, description: 'Expanding deployment/operation capabilities while learning container orchestration concepts', icon: '/assets/skills/tools/kubernetes.svg' },
+          { name: 'Jira', level: 3, description: 'Lead team development productivity and collaboration process through systematic issue-based task management', icon: '/assets/skills/tools/jira.webp' },
+          { name: 'Figma', level: 2, description: 'Understand planning/design outputs and interpret them as development requirements for collaboration', icon: '/assets/skills/tools/figma.webp' },
+          { name: 'TypeScript', level: 1, description: 'Learning basic syntax and application flow for frontend/fullstack expansion', icon: '/assets/skills/tools/typescript.webp' },
+          { name: 'Kubernetes', level: 1, description: 'Expanding deployment/operation capabilities while learning container orchestration concepts', icon: '/assets/skills/tools/kubernetes.webp' },
         ],
       },
     ],
