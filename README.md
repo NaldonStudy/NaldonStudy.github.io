@@ -82,7 +82,7 @@ NaldonStudy.github.io/
 무엇을 만들지와 최종 승인은 제가 정하고, 그 아래에서 계획과 검증은 Fable, 구현은 Opus가 맡는 AI 에이전트 구성으로 개발합니다.
 
 - 모든 변경은 `docs/specs/`에 적은 요구사항 ID와 완료 기준을 기준으로 작업합니다.
-- 이미지 경로와 ko/en 문구 짝은 `node scripts/check-content.mjs`(`pnpm check:content`)로 검사하고, 타입 검사, 린트, 빌드를 함께 돌려 확인합니다. (린트는 아직 설정 파일만 검사하며, 앱 코드는 타입 검사가 맡습니다.)
+- 이미지 경로와 ko/en 문구 짝은 `node scripts/check-content.mjs`(`pnpm check:content`)로 검사하고, 타입 검사, 린트, 빌드를 함께 돌려 확인합니다. (린트는 자동 생성된 `components/ui/`를 뺀 앱 코드와 스크립트를 검사합니다.)
 - 배포 워크플로우(`.github/workflows/deploy.yml`)도 빌드 전에 이 검사, 타입 검사, 린트를 돌리고, 하나라도 실패하면 배포하지 않습니다.
 - 자세한 규칙과 역할 분담은 [`CLAUDE.md`](./CLAUDE.md)에 있습니다.
 
