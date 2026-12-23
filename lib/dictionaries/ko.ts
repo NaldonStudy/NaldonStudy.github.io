@@ -18,22 +18,39 @@ export const ko: Dictionary = {
   },
   hero: {
     typingSequence: [
-      '소통의 같이',
-      '소통의 같ㅇ',
-      '소통의 같',
-      '소통의 가',
-      '소통의 ',
-      '소통의 가치를 중요하게 생각하는\n개발자 김도훈입니다',
+      '변화가 빠를수록 소통의 같이',
+      '변화가 빠를수록 소통의 같ㅇ',
+      '변화가 빠를수록 소통의 같',
+      '변화가 빠를수록 소통의 가',
+      '변화가 빠를수록 소통의 ',
+      '변화가 빠를수록 소통의 가치를 믿는\n개발자 김도훈입니다',
     ],
+    eyebrow: 'Backend Developer · 김도훈',
+    lead: [
+      '기술이 바뀌는 속도가 빨라질수록, 혼자 아는 것보다 팀이 함께 아는 것이 더 큰 힘이 된다고 생각합니다. 그래서 새 기술에 관심을 두고 먼저 써 본 뒤, 팀이 함께 쓸 수 있게 정리해 나누는 일을 중요하게 여깁니다.',
+      '실습코치로 교육생 곁에서 설명하고 듣는 일을 해 왔고, 지금은 SSAFY 연구팀에서 시스템과 플랫폼을 만들고 있습니다. 소통하기 편하고, 함께 일하고 싶은 개발자가 되려고 합니다.',
+    ],
+    proof: [
+      {
+        label: '소통',
+        value: 'SSAFY 실습코치 14·15기',
+        detail: '교육생의 실습과 프로젝트를 지원하고 공식 유튜브 MC로 활동',
+      },
+      {
+        label: '기술',
+        value: '전자공학에서 백엔드, AI까지',
+        detail: 'Java·Spring 백엔드를 중심으로 인프라와 AI 활용까지 범위를 넓힘',
+      },
+      {
+        label: '지금',
+        value: 'SSAFY 연구팀',
+        detail: 'SSAFY 시스템과 플랫폼 개발',
+      },
+    ],
+    contact: '연락하기',
     profileBadge: 'Available for Work',
     profileAlt: '김도훈 프로필 이미지',
-    description1: '수학을 좋아하여 이과를 선택했고, 전자과에 진학했습니다. 전자공학 전공에서 하드웨어를 넘어 수학과 유사한 알고리즘의 매력을 느꼈습니다.',
-    description2: '이후 소프트웨어의 매력에 빠지게 되었고, 메타버스 학회와 AI 연구실을 거쳐 삼성 청년 SW·AI 아카데미(SSAFY)까지 개발자가 되기 위해 다양한 경험을 쌓아왔습니다.',
-    hashtags: ['#ESFJ', '#전자공학과', '#SSAFY'],
-    motto: '"소통하기 편하고, 함께 일하고 싶은 개발자"',
-    mottoSub: '동료들에게는 신뢰할 수 있는 코드를, 사용자에게는 최상의 사용성을 제공하겠습니다.',
-    viewProfile: '프로필 상세 보기',
-    viewProjects: '프로젝트 결과물',
+    viewProjects: '프로젝트 보기',
   },
   about: {
     title: 'About Me',
@@ -51,7 +68,7 @@ export const ko: Dictionary = {
     linkedin: 'LinkedIn',
     velog: 'Velog',
     coreKeywords: '핵심 키워드',
-    keywords: ['소통형 개발자', '빠른 적응력', '문제 해결 중심', '책임감 있는', '지속적 성장'],
+    keywords: ['소통형 개발자', '빠른 적응력', '문제 해결 중심', '책임감 있는', '지속적 성장', 'AI 협업 개발'],
   },
   history: {
     title: 'History',
@@ -59,10 +76,11 @@ export const ko: Dictionary = {
     done: '완료',
     inProgress: '진행 중',
     todo: '예정',
+    responsibilities: '담당 업무',
   },
   skills: {
     title: 'Skills',
-    subtitle: '보유 기술 스택',
+    subtitle: '보유 기술 스택과 AI 활용 방식',
     levels: {
       1: '하: 기본 이해 및 학습',
       2: '중: 프로젝트 활용 및 구현',
@@ -84,7 +102,7 @@ export const ko: Dictionary = {
           { name: 'PyTorch', level: 2, description: '모델 학습·추론 실험을 구성하고 성능 비교 및 개선 과정을 경험', icon: '/assets/skills/experienced/pytorch.svg' },
           { name: 'MongoDB', level: 2, description: '문서형 데이터 특성에 맞춘 구조 설계와 기능 구현 경험', icon: '/assets/skills/experienced/mongodb.svg' },
           { name: 'Redis', level: 3, description: '캐시 전략 수립 및 Refresh Token 저장소 활용을 통해 시스템 성능과 보안을 동시 개선', icon: '/assets/skills/experienced/redis.svg' },
-          { name: 'FastAPI', level: 2, description: 'AI 기능 서바이빙을 위한 고성능 API를 구성하고 백엔드 시스템과 유기적으로 연동', icon: '/assets/skills/experienced/fastapi.svg' },
+          { name: 'FastAPI', level: 2, description: 'AI 기능 서빙을 위한 고성능 API를 구성하고 백엔드 시스템과 유기적으로 연동', icon: '/assets/skills/experienced/fastapi.svg' },
         ],
       },
       {
@@ -105,12 +123,43 @@ export const ko: Dictionary = {
         ],
       },
     ],
+    ai: {
+      label: 'Notes',
+      title: 'AI와 일하는 방식',
+      lead: 'AI가 코드를 쓰는 지금, 개발자가 맡을 일은 무엇을 만들지 정하는 일과 결과가 맞는지 확인하는 일이라고 생각합니다.',
+      notes: [
+        {
+          title: '계획과 판단은 직접 한다',
+          body: [
+            'AI에게 일을 통째로 넘기지 않습니다. 무엇을 만들지, 어디까지 되면 끝인지는 제가 정하고 문서로 먼저 남깁니다.',
+            '구현은 에이전트에게 맡기되 계획, 구현, 검토를 서로 다른 에이전트로 나눕니다. 코드를 쓴 쪽이 스스로 검토하면 같은 실수를 그대로 지나치기 때문입니다.',
+          ],
+        },
+        {
+          title: '보고를 믿기 전에 확인한다',
+          body: [
+            'AI가 끝났다고 보고해도 제가 확인하기 전까지는 끝난 것으로 치지 않습니다. 검사 스크립트, 타입 검사, 린트, 빌드를 직접 돌리고 화면을 눈으로 봅니다.',
+            '확인하지 못한 것은 "미검증"이라고 그대로 적어 둡니다.',
+          ],
+        },
+        {
+          title: '규칙은 저장소에 둔다',
+          body: [
+            '같은 당부를 매번 되풀이하지 않도록 프로젝트 규칙과 작업 순서, 공개하면 안 되는 것의 목록을 저장소 안에 문서로 둡니다. 사람이든 AI든 새로 들어온 작업자가 같은 기준으로 일하게 됩니다.',
+            '이 포트폴리오도 그 방식으로 만들고 있습니다.',
+          ],
+        },
+      ],
+    },
   },
   projects: {
     title: 'Projects',
     subtitle: '진행한 프로젝트들',
     viewDetail: '자세히 보기',
-    teamSize: '명',
+    teamSize: {
+      one: '{count}명',
+      other: '{count}명',
+    },
     tabs: {
       overview: '개요',
       technical: '기술 & 기능',

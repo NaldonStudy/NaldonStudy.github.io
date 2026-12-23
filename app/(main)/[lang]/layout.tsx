@@ -24,7 +24,7 @@ export async function generateStaticParams() {
 export const metadata: Metadata = {
   title: '김도훈 | 개발자 포트폴리오',
   description: '소통하기 편하고, 함께 일하고 싶은 개발자 김도훈의 포트폴리오입니다.',
-  keywords: ['개발자', '포트폴리오', '프론트엔드', 'React', 'Next.js', '김도훈'],
+  keywords: ['개발자', '포트폴리오', '백엔드', 'AI', 'Java', 'Spring', 'SSAFY', '김도훈'],
   authors: [{ name: '김도훈' }],
   openGraph: {
     title: '김도훈 | 개발자 포트폴리오',

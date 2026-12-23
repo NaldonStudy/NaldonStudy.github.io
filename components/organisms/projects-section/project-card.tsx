@@ -15,6 +15,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { withBasePath } from '@/lib/utils'
 import { Project } from './projects-data'
+import { formatTeamSize } from './format-team-size'
 import { useI18n } from '@/hooks/use-i18n'
 
 interface ProjectCardProps {
@@ -85,7 +86,7 @@ export const ProjectCard = memo(({
             </span>
             <span className="flex items-center gap-1">
               <Users className="w-3.5 h-3.5" />
-              {project.teamSize}{dict.projects.teamSize}
+              {formatTeamSize(project.teamSize, dict.projects.teamSize)}
             </span>
           </div>
 

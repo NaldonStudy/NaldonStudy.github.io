@@ -18,21 +18,38 @@ export const en: Dictionary = {
   },
   hero: {
     typingSequence: [
-      'Value of Communication',
-      'Value of Communica',
-      'Value of Comm',
-      'Value of ',
-      'Value of ',
-      'I am Dohun Kim,\na developer who values communication',
+      'The faster things change,\nthe more I value teamwork',
+      'The faster things change,\nthe more I value teamwo',
+      'The faster things change,\nthe more I value team',
+      'The faster things change,\nthe more I value te',
+      'The faster things change,\nthe more I value ',
+      'The faster things change,\nthe more I value communication',
     ],
+    eyebrow: 'Backend Developer · Dohun Kim',
+    lead: [
+      'The faster technology changes, the more I believe a team that knows something together is stronger than one person who knows it alone. So I keep an eye on new technologies, try them out first, and organize what I learn so the whole team can use it.',
+      'As a Practice Coach, I worked alongside trainees, explaining and listening. Now I build systems and platforms at the SSAFY Research Team. I want to be a developer who is easy to talk to and someone people want to work with.',
+    ],
+    proof: [
+      {
+        label: 'Communication',
+        value: 'SSAFY Practice Coach, 14th & 15th classes',
+        detail: 'Supported trainees\' practice and projects, and hosted the official YouTube channel as an MC',
+      },
+      {
+        label: 'Technology',
+        value: 'From electronics to backend and AI',
+        detail: 'Centered on Java and Spring backends, expanding into infrastructure and applying AI',
+      },
+      {
+        label: 'Now',
+        value: 'SSAFY Research Team',
+        detail: 'Developing SSAFY systems and platforms',
+      },
+    ],
+    contact: 'Get in Touch',
     profileBadge: 'Available for Work',
     profileAlt: 'Dohun Kim Profile Image',
-    description1: 'I loved mathematics, chose the natural science track, and majored in Electronic Engineering. Beyond hardware, I found the charm of algorithms similar to math.',
-    description2: 'Falling in love with software, I built diverse experiences to become a developer, passing through a Metaverse society, AI lab, and Samsung Software Academy For Youth (SSAFY).',
-    hashtags: ['#ESFJ', '#ElectronicEng', '#SSAFY'],
-    motto: '"A developer who is easy to communicate with and enjoyable to work with"',
-    mottoSub: 'I will provide reliable code to colleagues and the best usability to users.',
-    viewProfile: 'View Profile',
     viewProjects: 'View Projects',
   },
   about: {
@@ -51,7 +68,7 @@ export const en: Dictionary = {
     linkedin: 'LinkedIn',
     velog: 'Velog',
     coreKeywords: 'Core Keywords',
-    keywords: ['Communicative', 'Fast Learner', 'Problem Solver', 'Responsible', 'Continuous Growth'],
+    keywords: ['Communicative', 'Fast Learner', 'Problem Solver', 'Responsible', 'Continuous Growth', 'AI-Augmented'],
   },
   history: {
     title: 'History',
@@ -59,10 +76,11 @@ export const en: Dictionary = {
     done: 'Done',
     inProgress: 'In Progress',
     todo: 'To Do',
+    responsibilities: 'Responsibilities',
   },
   skills: {
     title: 'Skills',
-    subtitle: 'Technical Stack',
+    subtitle: 'Technical Stack & How I Work with AI',
     levels: {
       1: 'Low: Basic understanding & learning',
       2: 'Mid: Project application & implementation',
@@ -105,12 +123,43 @@ export const en: Dictionary = {
         ],
       },
     ],
+    ai: {
+      label: 'Notes',
+      title: 'How I Work with AI',
+      lead: 'Now that AI writes code, I believe a developer\'s job is to decide what to build and to check that the result is right.',
+      notes: [
+        {
+          title: 'I make the plans and the calls',
+          body: [
+            'I do not hand a whole job over to AI. I decide what to build and where "done" is, and I write it down in a document first.',
+            'I let agents do the implementation, but I split planning, implementation, and review across separate agents. If whoever wrote the code also reviews it, the same mistakes slip right past.',
+          ],
+        },
+        {
+          title: 'I verify before I trust a report',
+          body: [
+            'Even when AI reports that it is finished, I do not count it as done until I have checked it myself. I run the check script, type check, lint, and build, and look at the screen with my own eyes.',
+            'Anything I could not check, I write down plainly as "unverified".',
+          ],
+        },
+        {
+          title: 'I keep the rules in the repository',
+          body: [
+            'So that I do not have to repeat the same instructions every time, I keep the project rules, the work order, and the list of what must not be made public as documents inside the repository. Any new contributor, human or AI, then works by the same standards.',
+            'This portfolio is being built the same way.',
+          ],
+        },
+      ],
+    },
   },
   projects: {
     title: 'Projects',
     subtitle: 'Selected Works',
     viewDetail: 'View Detail',
-    teamSize: 'members',
+    teamSize: {
+      one: '{count} member',
+      other: '{count} members',
+    },
     tabs: {
       overview: 'Overview',
       technical: 'Tech & Features',

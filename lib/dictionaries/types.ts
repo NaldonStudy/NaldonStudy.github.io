@@ -1,5 +1,21 @@
 export type Locale = 'ko' | 'en';
 
+export interface SkillCategory {
+  category: string;
+  skills: {
+    name: string;
+    level: 1 | 2 | 3;
+    description: string;
+    icon: string;
+  }[];
+}
+
+export interface HeroProof {
+  label: string;
+  value: string;
+  detail: string;
+}
+
 export interface Dictionary {
   common: {
     themeChange: string;
@@ -18,14 +34,12 @@ export interface Dictionary {
   };
   hero: {
     typingSequence: string[];
+    eyebrow: string;
+    lead: string[];
+    proof: HeroProof[];
+    contact: string;
     profileBadge: string;
     profileAlt: string;
-    description1: string;
-    description2: string;
-    hashtags: string[];
-    motto: string;
-    mottoSub: string;
-    viewProfile: string;
     viewProjects: string;
   };
   about: {
@@ -52,6 +66,7 @@ export interface Dictionary {
     done: string;
     inProgress: string;
     todo: string;
+    responsibilities: string;
   };
   skills: {
     title: string;
@@ -59,21 +74,26 @@ export interface Dictionary {
     levels: {
       [key: number]: string;
     };
-    categories: {
-      category: string;
-      skills: {
-        name: string;
-        level: 1 | 2 | 3;
-        description: string;
-        icon: string;
+    categories: SkillCategory[];
+    ai: {
+      label: string;
+      title: string;
+      lead: string;
+      notes: {
+        title: string;
+        body: string[];
       }[];
-    }[];
+    };
   };
   projects: {
     title: string;
     subtitle: string;
     viewDetail: string;
-    teamSize: string;
+    /** 인원 표기. {count} 자리에 숫자가 들어간다. 1이면 one, 그 밖은 other. */
+    teamSize: {
+      one: string;
+      other: string;
+    };
     tabs: {
       overview: string;
       technical: string;

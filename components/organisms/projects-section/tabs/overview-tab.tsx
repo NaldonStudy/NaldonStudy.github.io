@@ -8,6 +8,7 @@ import {
   CheckCircle2 
 } from 'lucide-react'
 import { Project } from '../projects-data'
+import { formatTeamSize } from '../format-team-size'
 import { useI18n } from '@/hooks/use-i18n'
 
 export const OverviewTab = memo(({ project }: { project: Project }) => {
@@ -49,7 +50,7 @@ export const OverviewTab = memo(({ project }: { project: Project }) => {
             {project.teamMembers ? (
               <div className="space-y-3">
                 <div className="text-center mb-4">
-                  <p className="text-3xl font-bold text-primary">{project.teamSize}{dict.projects.teamSize}</p>
+                  <p className="text-3xl font-bold text-primary">{formatTeamSize(project.teamSize, dict.projects.teamSize)}</p>
                   <p className="text-xs text-muted-foreground">{dict.projects.overview.teamSubtitle}</p>
                 </div>
                 <div className="grid grid-cols-1 gap-2">
@@ -80,7 +81,7 @@ export const OverviewTab = memo(({ project }: { project: Project }) => {
                         )}
                       </div>
                       <span className={`text-sm font-bold ${member.isMe ? 'text-primary' : 'text-muted-foreground'}`}>
-                        {member.count}{dict.projects.teamSize}
+                        {formatTeamSize(member.count, dict.projects.teamSize)}
                       </span>
                     </div>
                   ))}
@@ -89,7 +90,7 @@ export const OverviewTab = memo(({ project }: { project: Project }) => {
             ) : (
               <div className="h-full flex items-center justify-center">
                 <div className="text-center">
-                  <p className="text-4xl font-bold text-primary mb-1">{project.teamSize}{dict.projects.teamSize}</p>
+                  <p className="text-4xl font-bold text-primary mb-1">{formatTeamSize(project.teamSize, dict.projects.teamSize)}</p>
                   <p className="text-sm text-muted-foreground">{dict.projects.overview.teamSubtitle}</p>
                 </div>
               </div>
