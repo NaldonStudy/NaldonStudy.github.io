@@ -56,7 +56,12 @@ export const en: Dictionary = {
     title: 'About Me',
     subtitle: 'A developer who constantly learns and communicates',
     name: 'Dohun Kim',
-    profileAlt: 'Dohun Kim Profile Slider Image',
+    story: [
+      'I loved mathematics, chose the natural science track, and majored in Electronic Engineering. Beyond hardware, I found the charm of algorithms similar to math.',
+      'Falling in love with software, I went through a Metaverse society, an AI lab, and Samsung Software·AI Academy For Youth (SSAFY) as a trainee and then a Practice Coach. I now develop SSAFY systems and platforms at the SSAFY Research Team.',
+    ],
+    profileAlt: 'Profile slider image of Dohun Kim',
+    photoLabel: 'Photo',
     location: 'Location',
     locationValue: 'Gyeonggi-do, South Korea',
     education: 'Education',
@@ -197,8 +202,8 @@ export const en: Dictionary = {
   contact: {
     title: 'Contact',
     subtitle: 'Get in Touch',
-    motto: 'Let\'s grow together',
-    description: 'Feel free to contact me for project collaboration, recruitment, or simple conversation.',
+    motto: 'I\'m looking for a team to work with',
+    description: 'Feel free to contact me about project collaboration or hiring, or just to chat.',
     sendEmail: 'Send Email',
   },
   footer: {

@@ -47,7 +47,11 @@ export interface Dictionary {
     subtitle: string;
     name: string;
     profileAlt: string;
+    /** 이야기 문단(TONE-3). 이름 아래에 순서대로 놓인다. */
+    story: string[];
     location: string;
+    /** 슬라이더 점 버튼 라벨의 접두어. 뒤에 1부터 센 번호가 붙는다(예: "사진 1"). */
+    photoLabel: string;
     locationValue: string;
     education: string;
     educationValue: string;

@@ -4,7 +4,7 @@ export const siteConfig = {
   email: "luckyboyhoon@naver.com",
   links: {
     github: "https://github.com/NaldonStudy",
-    linkedin: "https://linkedin.com/in/도훈-김-6b56993a2",
+    linkedin: "https://www.linkedin.com/in/도훈-김-6b56993a2",
     velog: "https://velog.io/@naldon_study",
   },
   profile: {

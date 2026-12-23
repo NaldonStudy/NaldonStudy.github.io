@@ -57,7 +57,12 @@ export const ko: Dictionary = {
     subtitle: '끊임없이 배우고 소통하는 개발자입니다',
     name: '김도훈',
     profileAlt: '김도훈 프로필 슬라이더 이미지',
+    story: [
+      '수학을 좋아하여 이과를 선택했고, 전자과에 진학했습니다. 전자공학 전공에서 하드웨어를 넘어 수학과 유사한 알고리즘의 매력을 느꼈습니다.',
+      '이후 소프트웨어의 매력에 빠져 메타버스 학회와 AI 연구실, 삼성 청년 SW·AI 아카데미(SSAFY) 교육생과 실습코치를 거쳤고, 지금은 SSAFY 연구팀에서 SSAFY 시스템과 플랫폼을 개발하고 있습니다.',
+    ],
     location: 'Location',
+    photoLabel: '사진',
     locationValue: '대한민국 경기도',
     education: 'Education',
     educationValue: '고려대학교 세종캠퍼스',
@@ -197,7 +202,7 @@ export const ko: Dictionary = {
   contact: {
     title: 'Contact',
     subtitle: '언제든지 연락 주세요',
-    motto: '함께 성장하고 싶습니다',
+    motto: '함께 일할 팀을 찾고 있습니다',
     description: '프로젝트 협업, 채용 문의, 또는 단순한 대화까지 편하게 연락해 주세요.',
     sendEmail: '이메일 보내기',
   },
