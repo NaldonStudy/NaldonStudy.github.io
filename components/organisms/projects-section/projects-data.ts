@@ -48,6 +48,26 @@ export interface Project {
 // 언어와 무관한 공통 데이터
 const baseProjectsData: Omit<Project, 'title' | 'shortDescription' | 'award' | 'role' | 'details'>[] = [
   {
+    id: 'starty-aiot',
+    period: '2026.07.16 - 2026.11.21',
+    teamSize: 1,
+    teamMembers: [
+      { role: 'AI Pipeline / Embedded', count: 1, isMe: true },
+    ],
+    techStack: [
+      'Python',
+      'gRPC (Bidirectional Streaming)',
+      'Raspberry Pi 4',
+      'openWakeWord (ONNX)',
+      'Claude Haiku (SSE)',
+      'GPT-SoVITS',
+      'MeloTTS',
+      'PyTorch',
+      'Protocol Buffers',
+    ],
+    thumbnail: '/assets/projects/starty/starty-cover.svg',
+  },
+  {
     id: 'answer-with-song',
     period: '2025.12.15 - 2026.05.15',
     teamSize: 4,
@@ -182,6 +202,62 @@ const baseProjectsData: Omit<Project, 'title' | 'shortDescription' | 'award' | '
 type ProjectTranslation = Pick<Project, 'title' | 'shortDescription' | 'award' | 'role' | 'details'>
 
 const koProjectTranslations: Record<string, ProjectTranslation> = {
+  'starty-aiot': {
+    title: 'AI MC 스타티',
+    shortDescription: '부르면 3~4초 만에 커스텀 보이스로 답하는 3D 프린팅 AI 음성 대화 피규어 / SSAFY 공식 유튜브 촬영용 프로토타입',
+    role: 'AI Pipeline / Embedded',
+    details: {
+      fullDescription: 'SSAFY 공식 유튜브 채널 촬영에 쓰기 위해 만든 대화형 AI 마스코트 피규어 「스타티」의 프로토타입입니다. 15기 실습코치로 일하며 하드웨어 사양 선정부터 AI 파이프라인 구현, 성능 최적화, 인수인계 문서화까지 혼자 개발했습니다. 3D 프린팅 피규어 안의 라즈베리파이 4는 호출어 감지와 음성 입출력만 맡고, 음성 인식(STT), 대화 생성(LLM), 음성 합성(TTS)은 gRPC 양방향 스트리밍으로 연결된 GPU 탑재 로컬 PC 서버가 처리합니다.',
+      features: [
+        'gRPC 양방향 스트리밍(HTTP/2)으로 라즈베리파이 클라이언트와 로컬 AI 서버가 16kHz PCM 음성을 실시간 송수신',
+        'openWakeWord 기반 한국어 호출어("스타티") 모델을 직접 학습해 300KB대 단일 ONNX로 온디바이스 탑재',
+        'LLM 응답과 음성 합성을 문장 단위로 스트리밍해, 발화 종료 후 첫 음성 전송까지 1.85~3.36초(서버 기준) 달성',
+        '사내 LLM 게이트웨이를 통한 Claude Haiku SSE 스트리밍, 캐릭터 페르소나와 6가지 감정 태그, 키워드 지식 주입 프롬프트 설계',
+        '400문장 녹음 데이터로 GPT-SoVITS 커스텀 보이스를 파인튜닝하고 MeloTTS, Edge-TTS 등 다단계 폴백 구성',
+        'ReSpeaker 4마이크 어레이의 빔포밍 채널 추출, RMS 기반 무음 감지(VAD), 하울링 방지 쿨다운 구현',
+        'UPS 배터리 기반 무선 구동 하드웨어 구성, 원클릭 자가진단 도구 구현, 실행 가이드 문서화',
+      ],
+      challenges: [
+        {
+          problem: '질문이 끝난 뒤 답변까지 18~20초가 걸려 대화가 끊김. 구간별 타임스탬프 로그를 보니 LLM과 TTS는 정상이고 음성 인식(STT)에서만 16.5초가 소모됨. 멀티모달 LLM에 오디오를 넘겨 받아쓰게 한 구조가 원인',
+          solution: '음성 인식 전용 ASR 엔진을 1순위로 두고 PCM을 메모리에서 바로 처리, 실패할 때만 기존 방식으로 폴백하도록 바꿔 STT를 0.92초로 94.4% 단축',
+        },
+        {
+          problem: '직접 학습한 호출어 모델이 한국어 "스타티"를 거의 인식하지 못함(검증셋 Recall 0%). 173개뿐인 긍정 샘플이 오인식 벌점 가중치에 눌려 모델이 모든 입력에 0을 출력하도록 수렴',
+          solution: '호출어만 남긴 한국어 다화자 합성 데이터를 증강 포함 4,000개로 23배 늘리고(병렬 합성으로 15분 이상 걸리던 생성을 1분 34초로 단축), 벌점 가중치를 낮추고 검증 Recall이 가장 높은 체크포인트를 고르도록 학습 코드를 고쳐 검증셋 Recall 40%(극한 노이즈셋), 일반 실내 발화 80% 이상 인식 확보',
+        },
+        {
+          problem: '커스텀 보이스(GPT-SoVITS) 합성에 답변 한 번당 8.5~11.82초가 걸려 전체 대기가 11.6~14.2초에 달함. GPU 성능이 아니라, 디코더가 토큰 하나를 만들 때마다 작은 CUDA 커널 수백 개를 따로 호출하는 런치 오버헤드가 원인',
+          solution: '디코딩 한 스텝을 CUDAGraph 한 번 호출로 묶고 KV 캐시를 고정 버퍼로 바꿔 300스텝 예측을 11.12초에서 0.58초로 단축. 감정별 참조 음성 캐싱과 문장 단위 스트리밍을 더해 문장당 합성 0.93~2.12초, 발화 종료 후 첫 음성 전송까지 1.85~3.36초(서버 기준)로 줄임',
+        },
+        {
+          problem: '스피커로 답변이 나오자마자 부르지 않았는데도 호출어가 다시 감지되어 대화가 무한 반복됨. 재생이 끝나기 전에 마이크가 다시 열려 자기 목소리가 유입된 것이 원인',
+          solution: '전송한 PCM 바이트 수로 실제 재생 시간을 계산해 끝날 때까지 기다리고, 마이크를 다시 열 때 버퍼를 비우고 1.2초 쿨다운을 두어 자체 호출을 차단',
+        },
+      ],
+      goals: [
+        '부르고 몇 초 안에 답이 돌아오는 자연스러운 음성 대화 경험',
+        '피규어의 부피, 발열, 배터리 제약 안에서 동작하는 단말과 서버의 역할 분리',
+        '다음 담당자가 이어받아 발전시킬 수 있는 문서와 재현 가능한 실행 환경',
+      ],
+      retrospective: {
+        improvements: [
+          '이전 대화를 기억하지 못하는 단일 턴 구조라 멀티턴 문맥 기억이 필요',
+          '지식 주입이 키워드 수동 등록 방식이라 RAG나 검색 연동으로 확장이 필요',
+          'UPS 배터리 잔량 모니터링이 아직 실측 연동되지 않아 I2C 기반 측정 구현이 필요',
+        ],
+        lessonsLearned: [
+          '체감 지연의 원인은 예상과 다른 구간에 있었고, 구간별 타임스탬프 로그를 남겨야 병목을 찾을 수 있다는 것을 확인',
+          '전체 응답 완료 시간보다 첫 음성까지의 시간이 대화의 자연스러움을 좌우하며, 이를 위해 파이프라인 전체를 스트리밍으로 설계해야 함',
+          'LLM과 TTS를 느슨하게 결합하고 다단계 폴백을 두면 모델이나 게이트웨이가 바뀌어도 서비스가 유지됨',
+          '비개발자를 위한 기안서부터 인수인계서까지, 문서가 프로젝트의 일부라는 것을 경험',
+        ],
+      },
+      screenshots: [
+        { src: '/assets/projects/starty/starty-architecture.svg', description: '단말과 로컬 AI 서버를 잇는 음성 대화 파이프라인 구조' },
+      ],
+    },
+  },
   'answer-with-song': {
     title: '노래로 답해줘',
     shortDescription: '당신의 기분을 사람들과 노래로 공유하는 감성 소통 플랫폼',
@@ -458,6 +534,62 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
 }
 
 const enProjectTranslations: Record<string, ProjectTranslation> = {
+  'starty-aiot': {
+    title: 'AI MC Starty',
+    shortDescription: 'A 3D-printed AI voice chat figure that answers in a custom voice 3-4 seconds after being called / Prototype for the official SSAFY YouTube channel',
+    role: 'AI Pipeline / Embedded',
+    details: {
+      fullDescription: 'A prototype of "Starty", a conversational AI mascot figure built for filming on the official SSAFY YouTube channel. Working as a 15th class Practice Coach, I developed it on my own, from hardware selection through AI pipeline implementation, performance optimization, and handover documentation. The Raspberry Pi 4 inside the 3D-printed figure only handles wake word detection and audio input/output, while speech recognition (STT), response generation (LLM), and speech synthesis (TTS) run on a local PC server with a GPU, connected through gRPC bidirectional streaming.',
+      features: [
+        'Real-time exchange of 16kHz PCM audio between the Raspberry Pi client and the local AI server over gRPC bidirectional streaming (HTTP/2)',
+        'Trained a Korean wake word ("Starty") model based on openWakeWord and deployed it on-device as a single ONNX file of about 300KB',
+        'Streamed LLM responses and speech synthesis sentence by sentence, reaching 1.85-3.36 seconds from the end of speech to the start of the first audio transmission (server side)',
+        'Claude Haiku SSE streaming through an internal LLM gateway, with prompts designed for the character persona, 6 emotion tags, and keyword-based knowledge injection',
+        'Fine-tuned a GPT-SoVITS custom voice on 400 recorded sentences and set up multi-stage fallbacks such as MeloTTS and Edge-TTS',
+        'Implemented beamforming channel extraction from the ReSpeaker 4-mic array, RMS-based silence detection (VAD), and a cooldown to prevent self-feedback',
+        'Configured UPS battery-powered wireless hardware, implemented a one-click self-diagnosis tool, and documented the run guide',
+      ],
+      challenges: [
+        {
+          problem: 'It took 18-20 seconds from the end of a question to the answer, breaking the conversation. Per-stage timestamp logs showed the LLM and TTS were fine, but speech recognition (STT) alone took 16.5 seconds. The cause was having a multimodal LLM transcribe the audio',
+          solution: 'Made a dedicated ASR engine the first choice, processed PCM directly in memory, and fell back to the previous method only on failure, cutting STT to 0.92 seconds (94.4% shorter)',
+        },
+        {
+          problem: 'The self-trained wake word model barely recognized the Korean word "Starty" (validation set Recall 0%). With only 173 positive samples outweighed by the false-positive penalty weight, the model converged to outputting 0 for every input',
+          solution: 'Expanded Korean multi-speaker synthetic data containing only the wake word 23x to 4,000 samples including augmentation (parallel synthesis cut generation from over 15 minutes to 1 minute 34 seconds), lowered the penalty weight, and changed the training code to pick the checkpoint with the highest validation recall, reaching validation set Recall of 40% (extreme noise set) and over 80% recognition for ordinary indoor speech',
+        },
+        {
+          problem: 'Custom voice (GPT-SoVITS) synthesis took 8.5-11.82 seconds per answer, making the total wait 11.6-14.2 seconds. The cause was not GPU performance but launch overhead: the decoder called hundreds of small CUDA kernels separately for every token',
+          solution: 'Bundled each decoding step into a single CUDAGraph call and replaced the KV cache with fixed buffers, cutting a 300-step prediction from 11.12 to 0.58 seconds. Adding per-emotion reference audio caching and sentence-level streaming brought synthesis to 0.93-2.12 seconds per sentence, and the time from the end of speech to the start of the first audio transmission to 1.85-3.36 seconds (server side)',
+        },
+        {
+          problem: 'Right after an answer played through the speaker, the wake word was detected again without anyone calling, causing an endless conversation loop. The microphone reopened before playback finished and picked up the figure\'s own voice',
+          solution: 'Calculated the actual playback time from the number of PCM bytes sent and waited until it finished, then flushed the buffer when reopening the microphone and added a 1.2-second cooldown to block self-triggering',
+        },
+      ],
+      goals: [
+        'A natural voice conversation where the answer comes back within a few seconds of calling',
+        'Split roles between the device and the server to work within the figure\'s size, heat, and battery limits',
+        'Documentation and a reproducible run environment that the next person in charge can take over and build on',
+      ],
+      retrospective: {
+        improvements: [
+          'The single-turn structure cannot remember previous conversation, so multi-turn context memory is needed',
+          'Knowledge injection relies on manually registered keywords, so it needs to be extended with RAG or search',
+          'UPS battery level monitoring is not yet connected to real measurements, so I2C-based measurement needs to be implemented',
+        ],
+        lessonsLearned: [
+          'The cause of perceived latency was in a different stage than expected, confirming that per-stage timestamp logs are needed to find bottlenecks',
+          'Time to first audio matters more for natural conversation than total response time, which requires designing the whole pipeline around streaming',
+          'Loosely coupling the LLM and TTS with multi-stage fallbacks keeps the service running even when a model or gateway changes',
+          'From the proposal for non-developers to the handover document, I learned that documentation is part of the project',
+        ],
+      },
+      screenshots: [
+        { src: '/assets/projects/starty/starty-architecture-en.svg', description: 'Voice conversation pipeline connecting the device and the local AI server' },
+      ],
+    },
+  },
   'answer-with-song': {
     title: 'Answer with Song',
     shortDescription: 'Emotional communication platform to share your feelings through songs',

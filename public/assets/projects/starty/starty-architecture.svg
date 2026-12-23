@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1668C9"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="1000" height="1250" fill="#F4F7FB"/>
+
+  <!-- title -->
+  <text x="50" y="88" font-size="40" font-weight="700" fill="#0F2540">스타티 음성 대화 파이프라인</text>
+  <text x="50" y="130" font-size="20" fill="#4E6380">단말은 입출력과 호출어 감지, 로컬 AI 서버는 STT · LLM · TTS</text>
+
+  <!-- user utterance -->
+  <rect x="80" y="180" width="260" height="58" rx="29" fill="#1668C9"/>
+  <text x="210" y="217" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">사용자 발화 “스타티야!”</text>
+
+  <!-- device panel -->
+  <rect x="50" y="268" width="900" height="222" rx="20" fill="#FFFFFF" stroke="#BFD3EA" stroke-width="2"/>
+  <text x="920" y="302" font-size="18" font-weight="700" fill="#1668C9" text-anchor="end">단말 · 피규어 내부</text>
+  <line x1="210" y1="238" x2="210" y2="318" stroke="#1668C9" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="320" width="260" height="140" rx="14" fill="#EAF2FC" stroke="#9CBDE4" stroke-width="2"/>
+  <text x="210" y="378" font-size="22" font-weight="700" fill="#0F2540" text-anchor="middle">마이크 어레이</text>
+  <text x="210" y="410" font-size="16" fill="#4E6380" text-anchor="middle">4마이크 · 빔포밍 채널</text>
+
+  <line x1="340" y1="390" x2="368" y2="390" stroke="#1668C9" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="370" y="320" width="260" height="140" rx="14" fill="#EAF2FC" stroke="#9CBDE4" stroke-width="2"/>
+  <text x="500" y="370" font-size="22" font-weight="700" fill="#0F2540" text-anchor="middle">라즈베리파이 4</text>
+  <text x="500" y="402" font-size="16" fill="#4E6380" text-anchor="middle">호출어 감지 (openWakeWord)</text>
+  <text x="500" y="428" font-size="16" fill="#4E6380" text-anchor="middle">무음 감지 (VAD)</text>
+
+  <rect x="660" y="320" width="260" height="140" rx="14" fill="#EAF2FC" stroke="#9CBDE4" stroke-width="2"/>
+  <text x="790" y="378" font-size="22" font-weight="700" fill="#0F2540" text-anchor="middle">스피커</text>
+  <text x="790" y="410" font-size="16" fill="#4E6380" text-anchor="middle">문장 단위 즉시 재생</text>
+
+  <!-- gRPC band -->
+  <rect x="50" y="522" width="900" height="96" rx="16" fill="#DCE9F8"/>
+  <text x="80" y="562" font-size="24" font-weight="700" fill="#0F2540">gRPC 양방향 스트리밍</text>
+  <text x="80" y="596" font-size="17" fill="#4E6380">HTTP/2 · 16kHz PCM 음성 실시간 송수신</text>
+
+  <!-- server panel -->
+  <rect x="50" y="660" width="900" height="390" rx="20" fill="#FFFFFF" stroke="#BFD3EA" stroke-width="2"/>
+  <text x="80" y="696" font-size="18" font-weight="700" fill="#1668C9">로컬 AI 서버 (GPU)</text>
+
+  <!-- STT -->
+  <rect x="150" y="715" width="700" height="88" rx="14" fill="#EAF2FC" stroke="#9CBDE4" stroke-width="2"/>
+  <text x="178" y="752" font-size="22" font-weight="700" fill="#0F2540">음성 인식 (STT)</text>
+  <text x="178" y="782" font-size="16" fill="#4E6380">음성 인식 전용 ASR 엔진</text>
+  <rect x="640" y="740" width="186" height="38" rx="19" fill="#1668C9"/>
+  <text x="733" y="765" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">0.75~0.92초</text>
+
+  <line x1="500" y1="803" x2="500" y2="828" stroke="#1668C9" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- LLM -->
+  <rect x="150" y="830" width="700" height="88" rx="14" fill="#EAF2FC" stroke="#9CBDE4" stroke-width="2"/>
+  <text x="178" y="867" font-size="22" font-weight="700" fill="#0F2540">대화 생성 (LLM)</text>
+  <text x="178" y="897" font-size="16" fill="#4E6380">Claude Haiku · SSE 문장 스트리밍</text>
+  <rect x="604" y="855" width="222" height="38" rx="19" fill="#1668C9"/>
+  <text x="715" y="880" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">첫 문장 0.86~1.24초</text>
+
+  <line x1="500" y1="918" x2="500" y2="943" stroke="#1668C9" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- TTS -->
+  <rect x="150" y="945" width="700" height="88" rx="14" fill="#EAF2FC" stroke="#9CBDE4" stroke-width="2"/>
+  <text x="178" y="982" font-size="22" font-weight="700" fill="#0F2540">음성 합성 (TTS)</text>
+  <text x="178" y="1012" font-size="16" fill="#4E6380">GPT-SoVITS 커스텀 보이스 · CUDAGraph</text>
+  <rect x="604" y="970" width="222" height="38" rx="19" fill="#1668C9"/>
+  <text x="715" y="995" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">문장당 0.93~2.12초</text>
+
+  <!-- device to server -->
+  <line x1="500" y1="460" x2="500" y2="713" stroke="#1668C9" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="514" y="646" font-size="15" fill="#1668C9">발화 음성</text>
+
+  <!-- server to speaker -->
+  <path d="M850,989 H900 V462" fill="none" stroke="#1668C9" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="886" y="646" font-size="15" fill="#1668C9" text-anchor="end">합성 음성</text>
+
+  <text x="940" y="1072" font-size="14" fill="#4E6380" text-anchor="end">* 구간별 수치는 각각 따로 측정한 범위</text>
+
+  <!-- summary -->
+  <rect x="50" y="1085" width="900" height="120" rx="20" fill="#0F2540"/>
+  <text x="500" y="1140" font-size="34" font-weight="700" fill="#FFFFFF" text-anchor="middle">첫 음성까지 1.85~3.36초</text>
+  <text x="500" y="1178" font-size="17" fill="#BFD3EA" text-anchor="middle">발화 종료 신호 수신 후 첫 음성 전송까지 · 서버 기준</text>
+</svg>

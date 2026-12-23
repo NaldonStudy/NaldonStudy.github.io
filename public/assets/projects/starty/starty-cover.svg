@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F2540"/>
+      <stop offset="1" stop-color="#16467F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.47" r="0.5">
+      <stop offset="0" stop-color="#2F80ED" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2F80ED" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#BFD3EA" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <!-- full-bleed background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- decorative waveform across the full width -->
+  <path d="M10 533v14M30 522.5v35M50 516v48M70 515.5v49M90 520.5v39M110 528v24M130 531.5v17M150 528v24M170 529v22M190 532v16M210 531v18M230 531.5v17M250 530v20M270 524v32M290 518.5v43M310 517.5v45M330 522.5v35M350 531.5v17M370 524v32M390 516v48M410 513.5v53M430 517.5v45M450 525.5v29M470 532v16M490 526v28M510 524.5v31M530 527.5v25M550 531v18M570 532.5v15M590 532v16M610 527.5v25M630 522.5v35M650 520.5v39M670 523v34M690 530.5v19M710 525.5v29M730 517v46M750 513v54M770 515.5v49M790 523.5v33M810 533v14M830 525v30M850 521.5v37M870 522.5v35M890 527v26M910 531.5v17M930 533v14M950 531v18M970 527.5v25M990 524v32M1010 524.5v31M1030 530v20M1050 527.5v25M1070 519v42M1090 514v52M1110 514.5v51M1130 521.5v37M1150 531.5v17M1170 524.5v31M1190 519v42" stroke="#5DA0F2" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round" fill="none" transform="translate(0 0)"/>
+  <path d="M10 533v14M30 522.5v35M50 516v48M70 515.5v49M90 520.5v39M110 528v24M130 531.5v17M150 528v24M170 529v22M190 532v16M210 531v18M230 531.5v17M250 530v20M270 524v32M290 518.5v43M310 517.5v45M330 522.5v35M350 531.5v17M370 524v32M390 516v48M410 513.5v53M430 517.5v45M450 525.5v29M470 532v16M490 526v28M510 524.5v31M530 527.5v25M550 531v18M570 532.5v15M590 532v16M610 527.5v25M630 522.5v35M650 520.5v39M670 523v34M690 530.5v19M710 525.5v29M730 517v46M750 513v54M770 515.5v49M790 523.5v33M810 533v14M830 525v30M850 521.5v37M870 522.5v35M890 527v26M910 531.5v17M930 533v14M950 531v18M970 527.5v25M990 524v32M1010 524.5v31M1030 530v20M1050 527.5v25M1070 519v42M1090 514v52M1110 514.5v51M1130 521.5v37M1150 531.5v17M1170 524.5v31M1190 519v42" stroke="#5DA0F2" stroke-opacity="0.18" stroke-width="6" stroke-linecap="round" fill="none" transform="translate(0 -450)"/>
+
+  <!-- microphone with sound arcs -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="585" y="168" width="30" height="52" rx="15"/>
+    <path d="M570 202a30 30 0 0 0 60 0"/>
+    <path d="M600 232v12"/>
+    <path d="M586 244h28"/>
+    <path d="M548 180a58 58 0 0 0 0 50" stroke="#8EC0FF"/>
+    <path d="M652 180a58 58 0 0 1 0 50" stroke="#8EC0FF"/>
+    <path d="M530 168a84 84 0 0 0 0 74" stroke="#8EC0FF" stroke-opacity="0.6"/>
+    <path d="M670 168a84 84 0 0 1 0 74" stroke="#8EC0FF" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- title -->
+  <text x="600" y="322" font-size="66" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">AI MC Starty</text>
+
+  <!-- flow -->
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <rect x="315" y="360" width="150" height="48" rx="24" fill="#1668C9"/>
+    <text x="390" y="392" fill="#FFFFFF">Wake Word</text>
+    <rect x="505" y="360" width="100" height="48" rx="24" fill="#1668C9"/>
+    <text x="555" y="392" fill="#FFFFFF">STT</text>
+    <rect x="645" y="360" width="100" height="48" rx="24" fill="#1668C9"/>
+    <text x="695" y="392" fill="#FFFFFF">LLM</text>
+    <rect x="785" y="360" width="100" height="48" rx="24" fill="#1668C9"/>
+    <text x="835" y="392" fill="#FFFFFF">TTS</text>
+  </g>
+  <g fill="#8EC0FF" font-size="24" font-weight="700" text-anchor="middle">
+    <text x="485" y="393">→</text>
+    <text x="625" y="393">→</text>
+    <text x="765" y="393">→</text>
+  </g>
+</svg>
