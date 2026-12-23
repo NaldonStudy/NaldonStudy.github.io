@@ -1,6 +1,6 @@
 'use client'
 
-import { memo } from 'react'
+import { memo, type KeyboardEvent } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Layers, CheckCircle2 } from 'lucide-react'
@@ -36,7 +36,15 @@ export const HistoryCard = memo(({ card, onClick }: HistoryCardProps) => {
       whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 300, damping: 25 }}
       onClick={onClick}
-      className="cursor-pointer"
+      onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onClick()
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      className="cursor-pointer rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <Card className={`border-border shadow-md dark:shadow-black/50 hover:shadow-lg transition-all bg-card relative overflow-hidden ${card.type === 'Story' ? 'border-l-4 border-l-green-500' : ''}`}>
         <div className={`absolute top-0 right-0 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider border-l border-b rounded-bl-md ${getStatusColor(card.status)}`}>

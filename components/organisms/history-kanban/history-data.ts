@@ -16,12 +16,14 @@ export interface HistoryCard {
 export interface HistoryColumn {
   epic: string
   period: string
+  current?: boolean
   cards: HistoryCard[]
 }
 
 const baseHistoryData: {
   epicId: string
   period: string
+  current?: boolean
   cards: {
     id: string
     type: 'Story' | 'Task'
@@ -49,10 +51,18 @@ const baseHistoryData: {
   },
   {
     epicId: 'mentoring-scale-out',
-    period: '2026.01 ~ Present',
+    period: '2026.01 ~ 2026.12',
     cards: [
-      { id: 'DH-302', type: 'Story', status: 'In Progress', period: '2026.06 ~ Present', logo: '/assets/history/ssafy-blue.jpg' },
+      { id: 'DH-302', type: 'Story', status: 'Done', period: '2026.06 ~ 2026.12', logo: '/assets/history/ssafy-blue.jpg' },
       { id: 'DH-301', type: 'Story', status: 'Done', period: '2026.01 ~ 2026.06', logo: '/assets/history/ssafy-blue.jpg' },
+    ],
+  },
+  {
+    epicId: 'platform-research',
+    period: '2026.12 ~ Present',
+    current: true,
+    cards: [
+      { id: 'DH-401', type: 'Story', status: 'In Progress', period: '2026.12 ~ Present', logo: '/assets/history/ssafy-blue.jpg' },
     ],
   },
 ]
@@ -67,6 +77,7 @@ const koHistoryTranslation: HistoryTranslation = {
     'core-engineering': 'Core Engineering',
     'advanced-architecture': 'Advanced Architecture',
     'mentoring-scale-out': 'Mentoring & Scale-out',
+    'platform-research': 'Platform & Research',
   },
   cards: {
     'DH-101': {
@@ -143,16 +154,28 @@ const koHistoryTranslation: HistoryTranslation = {
     },
     'DH-302': {
       title: '삼성청년 SW-AI 아카데미 15기 \n실습코치',
-      subtitle: 'SW Practice Coach (2026.06 ~ 현재)',
-      content: '기존 실습코치 역할을 지속 수행함과 동시에, 계약 연장으로 15기 실습코치 및 SSAFY 공식 유튜브 MC 역할 추가 수행.',
+      subtitle: 'SW Practice Coach (2026.06 ~ 2026.12)',
+      content: '14기에 이어 15기 실습코치로 교육생의 실습과 프로젝트를 지원하고, SSAFY 공식 유튜브 MC와 AI 캐릭터 피규어 개발을 함께 수행.',
       details: [
-        '14기에 이어 계약 연장을 통해 15기 교육생 대상 전반적인 SW 실습, 코드 리뷰 및 아키텍처 멘토링 지속 수행',
+        '14기에 이어 15기 교육생 대상 전반적인 SW 실습, 코드 리뷰 및 아키텍처 멘토링 수행',
+        'SSAFY 공식 유튜브 촬영용 AI 음성 대화 피규어 「스타티」 프로토타입 개발 (2026.07 ~ 2026.11)',
         '기존 코칭 업무와 더불어 SSAFY 공식 유튜브 채널 MC 역할을 새롭게 맡아 주요 행사, 인터뷰 및 자치회 방송 콘텐츠 진행',
-        '교육생들의 기술적 문제 해결(Troubleshooting) 지원 및 가이드라인 지속 제공',
+        '교육생들의 기술적 문제 해결(Troubleshooting) 지원 및 가이드라인 제공',
         '프로젝트 관리 노하우, 협업 프로세스 전파 및 기술 세미나 진행',
-        '교육생들의 학업 성취와 성장을 돕기 위한 지속적인 멘탈케어 및 커리어 가이드',
+        '교육생들의 학업 성취와 성장을 돕기 위한 멘탈케어 및 커리어 가이드',
       ],
-      tags: ['Mentoring', 'CodeReview', 'YouTubeMC', 'Leadership', 'Architecture'],
+      tags: ['Mentoring', 'CodeReview', 'YouTubeMC', 'AIoT', 'Leadership'],
+    },
+    'DH-401': {
+      title: 'SSAFY 연구팀 \n플랫폼 개발',
+      subtitle: '멀티캠퍼스 · SSAFY 연구팀 (2026.12 ~ 현재)',
+      content: 'SSAFY 연구팀에서 SSAFY 시스템과 플랫폼의 고도화, 신규 개발, 유지보수를 담당.',
+      details: [
+        'SSAFY 시스템 및 플랫폼 고도화',
+        'SSAFY 시스템 및 플랫폼 신규 기능 개발과 유지보수',
+        '프로젝트 개발 관련 자료 리서치와 문서화, 월 단위 수행 내용 정리',
+      ],
+      tags: ['Platform', 'Maintenance', 'Research', 'Documentation'],
     },
   },
 }
@@ -162,6 +185,7 @@ const enHistoryTranslation: HistoryTranslation = {
     'core-engineering': 'Core Engineering',
     'advanced-architecture': 'Advanced Architecture',
     'mentoring-scale-out': 'Mentoring & Scale-out',
+    'platform-research': 'Platform & Research',
   },
   cards: {
     'DH-101': {
@@ -238,16 +262,28 @@ const enHistoryTranslation: HistoryTranslation = {
     },
     'DH-302': {
       title: 'SSAFY 15th Class Practice Coach',
-      subtitle: 'SW Practice Coach (2026.06 ~ Present)',
-      content: 'Continuously performing previous coaching duties while expanding roles as 15th class Practice Coach and official SSAFY YouTube MC through contract extension.',
+      subtitle: 'SW Practice Coach (2026.06 ~ 2026.12)',
+      content: 'Following the 14th class, supported trainees\' practice and projects as the 15th class Practice Coach, while also serving as an official SSAFY YouTube MC and developing an AI character figure.',
       details: [
-        'Continuously performing overall SW practice, code reviews, and architecture mentoring for 15th class trainees through contract extension',
+        'Performed overall SW practice, code reviews, and architecture mentoring for 15th class trainees, following the 14th class',
+        'Developed a prototype of "Starty", an AI voice chat figure for filming the official SSAFY YouTube channel (2026.07 ~ 2026.11)',
         'Newly assigned as an official SSAFY YouTube MC alongside existing coaching duties, hosting major events, interviews, and broadcast content',
-        'Providing continuous guidance and troubleshooting support for trainees\' technical challenges',
-        'Disseminating project management know-how, collaboration processes, and conducting technical seminars',
-        'Providing ongoing mental care and career guidance to support trainees\' academic achievement',
+        'Provided guidance and troubleshooting support for trainees\' technical challenges',
+        'Disseminated project management know-how and collaboration processes, and conducted technical seminars',
+        'Provided mental care and career guidance to support trainees\' academic achievement',
       ],
-      tags: ['Mentoring', 'CodeReview', 'YouTubeMC', 'Leadership', 'Architecture'],
+      tags: ['Mentoring', 'CodeReview', 'YouTubeMC', 'AIoT', 'Leadership'],
+    },
+    'DH-401': {
+      title: 'SSAFY Research Team \nPlatform Development',
+      subtitle: 'Multicampus · SSAFY Research Team (2026.12 ~ Present)',
+      content: 'Responsible for enhancing, developing, and maintaining SSAFY systems and platforms at the SSAFY Research Team.',
+      details: [
+        'Enhancing SSAFY systems and platforms',
+        'Developing new features for and maintaining SSAFY systems and platforms',
+        'Researching and documenting materials related to project development, and organizing monthly work records',
+      ],
+      tags: ['Platform', 'Maintenance', 'Research', 'Documentation'],
     },
   },
 }
@@ -258,6 +294,7 @@ export const getHistoryData = (lang: Locale): HistoryColumn[] => {
   return baseHistoryData.map(epic => ({
     epic: translation.epics[epic.epicId],
     period: epic.period,
+    current: epic.current,
     cards: epic.cards.map(card => ({
       ...card,
       ...translation.cards[card.id]
