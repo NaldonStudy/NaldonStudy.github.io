@@ -160,36 +160,32 @@ export const ko: Dictionary = {
   projects: {
     title: 'Projects',
     subtitle: '진행한 프로젝트들',
-    viewDetail: '자세히 보기',
+    cards: {
+      solo: '1인 개발',
+      github: 'GitHub 저장소',
+      demo: '데모',
+    },
     teamSize: {
       one: '{count}명',
       other: '{count}명',
     },
-    tabs: {
-      overview: '개요',
-      technical: '기술 & 기능',
-      problem: '문제 해결 & 회고',
-      gallery: '갤러리',
-    },
-    overview: {
-      intro: '프로젝트 소개',
-      goals: '프로젝트 목표',
-      team: '팀 구성',
-      teamSubtitle: '프로젝트 참여 인원',
-    },
-    technical: {
-      stack: '사용 기술 스택',
-      features: '주요 구현 기능',
-    },
     problem: {
-      challenges: '도전 과제 & 해결 방안',
-      retrospective: '회고 및 성장',
       improvements: '아쉬운 점 & 개선 방안',
       lessons: '기술적 배운 점',
     },
-    gallery: {
-      screenshots: '프로젝트 스크린샷',
-      viewOriginal: '원본 보기',
+    modal: {
+      close: '닫기',
+      problem: '문제',
+      solution: '해결',
+      award: '수상',
+      me: '본인',
+      demo: '데모',
+      video: '영상',
+      viewLarger: '크게 보기',
+      previousScreen: '이전 화면',
+      nextScreen: '다음 화면',
+      previousProject: '이전 프로젝트',
+      nextProject: '다음 프로젝트',
     },
   },
   gallery: {

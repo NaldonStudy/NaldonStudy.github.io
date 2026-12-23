@@ -90,7 +90,7 @@ const baseProjectsData: Omit<Project, 'title' | 'shortDescription' | 'award' | '
     links: {
       github: 'https://github.com/SongDap/songdap_backend',
     },
-    thumbnail: '/assets/projects/nodap/landing.webp',
+    thumbnail: '/assets/projects/nodap/landing-card.webp',
   },
   {
     id: 'dollar-insight',

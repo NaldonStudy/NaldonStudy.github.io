@@ -1,16 +1,12 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import Image from 'next/image'
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogDescription 
-} from '@/components/ui/dialog'
-import { Badge } from '@/components/ui/badge'
-import { Layers, CheckCircle2, Info, Calendar, Tag } from 'lucide-react'
-import { withBasePath } from '@/lib/utils'
+import { X } from 'lucide-react'
+import { IssueLabels, IssueStatusBadge, IssueTypeIcon } from '@/components/atoms/issue-marks'
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { useI18n } from '@/hooks/use-i18n'
+import { cn, withBasePath } from '@/lib/utils'
 import { HistoryCard as HistoryCardType } from './history-data'
 
 interface HistoryDetailModalProps {
@@ -19,125 +15,106 @@ interface HistoryDetailModalProps {
   onClose: () => void
 }
 
-const getStatusColor = (status: string) => {
-  switch (status) {
-    case 'Done':
-      return 'bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/20'
-    case 'In Progress':
-      return 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
-    default:
-      return 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20'
-  }
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card'
+
+function DetailRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-3 border-t border-border py-3">
+      <dt className="text-[13px] leading-6 text-muted-foreground">{label}</dt>
+      <dd className="min-w-0 text-sm leading-6 text-foreground">{children}</dd>
+    </div>
+  )
 }
 
-const getTypeIcon = (type: 'Story' | 'Task') => {
-  if (type === 'Story') return <Layers className="w-3 h-3 text-green-500" />
-  return <CheckCircle2 className="w-3 h-3 text-blue-400" />
-}
-
-export function HistoryDetailModal({
-  card,
-  isOpen,
-  onClose,
-}: HistoryDetailModalProps) {
+/** 이력 카드의 상세. 프로젝트 상세 모달과 같은 이슈 상세 계열이다(MODAL-6). */
+export function HistoryDetailModal({ card, isOpen, onClose }: HistoryDetailModalProps) {
+  const { dict } = useI18n()
   if (!card) return null
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-[500px] p-0 overflow-hidden border-border bg-card/95 backdrop-blur-md">
-        <div className="flex flex-col">
-          <div className={`h-1.5 w-full ${card.type === 'Story' ? 'bg-green-500' : 'bg-blue-400'}`} />
-          
-          <div className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                {getTypeIcon(card.type)}
-                <span className="text-xs font-mono text-muted-foreground">{card.id}</span>
-              </div>
-              <Badge className={`${getStatusColor(card.status)} border-none text-[10px] px-2 py-0`}>
-                {card.status}
-              </Badge>
+      <DialogContent
+        showCloseButton={false}
+        className="flex max-h-[88dvh] flex-col gap-0 overflow-hidden border-border bg-card p-0 text-card-foreground shadow-none data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100 sm:max-w-[35rem]"
+      >
+        <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border pr-1 pl-5 sm:pl-7">
+          <IssueTypeIcon type={card.type} />
+          <span className="font-mono text-[13px] font-medium text-foreground">{card.id}</span>
+          <IssueStatusBadge status={card.status} className="ml-1.5" />
+          <DialogClose
+            aria-label={dict.projects.modal.close}
+            className={cn(
+              'ml-auto inline-flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground',
+              focusRing
+            )}
+          >
+            <X aria-hidden="true" className="size-5" />
+          </DialogClose>
+        </div>
+
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-6 pb-2 sm:px-7">
+          <div className="flex items-start justify-between gap-5">
+            <div className="min-w-0">
+              <DialogTitle className="text-2xl leading-[1.3] font-bold tracking-tight whitespace-pre-line text-foreground break-keep">
+                {card.title}
+              </DialogTitle>
+              <DialogDescription className="mt-1.5 text-sm leading-6 text-pretty break-keep">{card.subtitle}</DialogDescription>
             </div>
-
-            <div className="flex items-start justify-between gap-6 mb-6">
-              <DialogHeader className="flex-1">
-                <DialogTitle className="text-xl font-bold text-foreground mb-1 whitespace-pre-line">
-                  {card.title}
-                </DialogTitle>
-                <DialogDescription className="text-sm text-primary font-medium">
-                  {card.subtitle}
-                </DialogDescription>
-              </DialogHeader>
-              {card.logo && (
-                <div className="w-16 h-16 shrink-0 rounded-xl overflow-hidden bg-white p-2 border border-border shadow-sm flex items-center justify-center">
-                  <Image 
-                    src={withBasePath(card.logo)} 
-                    alt={card.title} 
-                    width={64} 
-                    height={64} 
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              )}
-            </div>
-
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-foreground/70 uppercase tracking-wider">
-                  <Info className="w-3 h-3" /> Description
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed whitespace-normal">
-                  {card.content}
-                </p>
+            {card.logo && (
+              <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-white p-1.5">
+                <Image
+                  src={withBasePath(card.logo)}
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="size-full object-contain"
+                />
               </div>
-
-              {card.details && card.details.length > 0 && (
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-bold text-foreground/70 uppercase tracking-wider">
-                    <CheckCircle2 className="w-3 h-3" /> Key Activities
-                  </div>
-                  <ul className="space-y-2">
-                    {card.details.map((detail, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary/60" />
-                        {detail}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border/50">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-[10px] font-bold text-foreground/70 uppercase tracking-wider">
-                    <Calendar className="w-3 h-3" /> Period
-                  </div>
-                  <p className="text-xs font-mono text-muted-foreground">{card.period}</p>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-[10px] font-bold text-foreground/70 uppercase tracking-wider">
-                    <Tag className="w-3 h-3" /> Labels
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {card.tags?.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="text-[9px] px-1.5 py-0">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+            )}
           </div>
-          
-          <div className="p-4 bg-secondary/20 border-t border-border/50 flex justify-end">
-            <button 
-              onClick={onClose}
-              className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
-            >
-              Close Ticket
-            </button>
-          </div>
+
+          <section className="mt-6 border-t border-border py-6">
+            <h3 className="text-base font-bold text-foreground">Description</h3>
+            <p className="mt-2 text-[15px] leading-7 text-pretty text-muted-foreground break-keep">{card.content}</p>
+          </section>
+
+          {card.details && card.details.length > 0 && (
+            <section className="border-t border-border py-6">
+              <h3 className="text-base font-bold text-foreground">Key Activities</h3>
+              <ul className="mt-2 list-disc space-y-2 pl-4.5 text-[15px] leading-7 text-muted-foreground marker:text-foreground/35 break-keep">
+                {card.details.map((detail) => (
+                  <li key={detail} className="pl-1">
+                    {detail}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <dl>
+            <DetailRow label="Period">
+              <span className="tabular-nums">{card.period}</span>
+            </DetailRow>
+            {card.tags && card.tags.length > 0 && (
+              <DetailRow label="Labels">
+                <IssueLabels labels={card.tags} />
+              </DetailRow>
+            )}
+          </dl>
+        </div>
+
+        <div className="flex shrink-0 justify-end border-t border-border px-5 py-3 sm:px-7">
+          <button
+            type="button"
+            onClick={onClose}
+            className={cn(
+              'inline-flex h-9 items-center rounded-md border border-foreground/25 px-4 text-sm font-semibold text-foreground transition-colors hover:border-foreground/50 hover:bg-secondary',
+              focusRing
+            )}
+          >
+            Close Ticket
+          </button>
         </div>
       </DialogContent>
     </Dialog>

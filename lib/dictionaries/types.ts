@@ -92,37 +92,36 @@ export interface Dictionary {
   projects: {
     title: string;
     subtitle: string;
-    viewDetail: string;
+    /** 프로젝트 카드(CARD-3, CARD-4). github와 demo는 아이콘 링크의 aria-label이다. */
+    cards: {
+      solo: string;
+      github: string;
+      demo: string;
+    };
     /** 인원 표기. {count} 자리에 숫자가 들어간다. 1이면 one, 그 밖은 other. */
     teamSize: {
       one: string;
       other: string;
     };
-    tabs: {
-      overview: string;
-      technical: string;
-      problem: string;
-      gallery: string;
-    };
-    overview: {
-      intro: string;
-      goals: string;
-      team: string;
-      teamSubtitle: string;
-    };
-    technical: {
-      stack: string;
-      features: string;
-    };
     problem: {
-      challenges: string;
-      retrospective: string;
       improvements: string;
       lessons: string;
     };
-    gallery: {
-      screenshots: string;
-      viewOriginal: string;
+    /** 상세 모달(MODAL-1)에서 새로 쓰는 문구. */
+    modal: {
+      close: string;
+      problem: string;
+      solution: string;
+      award: string;
+      /** 팀 구성에서 본인 자리 표시. */
+      me: string;
+      demo: string;
+      video: string;
+      viewLarger: string;
+      previousScreen: string;
+      nextScreen: string;
+      previousProject: string;
+      nextProject: string;
     };
   };
   gallery: {

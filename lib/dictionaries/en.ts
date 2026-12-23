@@ -160,36 +160,32 @@ export const en: Dictionary = {
   projects: {
     title: 'Projects',
     subtitle: 'Selected Works',
-    viewDetail: 'View Detail',
+    cards: {
+      solo: 'Solo project',
+      github: 'GitHub repository',
+      demo: 'Demo',
+    },
     teamSize: {
       one: '{count} member',
       other: '{count} members',
     },
-    tabs: {
-      overview: 'Overview',
-      technical: 'Tech & Features',
-      problem: 'Challenges & Retro',
-      gallery: 'Gallery',
-    },
-    overview: {
-      intro: 'Project Introduction',
-      goals: 'Project Goals',
-      team: 'Team Composition',
-      teamSubtitle: 'Team Members',
-    },
-    technical: {
-      stack: 'Tech Stack',
-      features: 'Key Features',
-    },
     problem: {
-      challenges: 'Challenges & Solutions',
-      retrospective: 'Retrospective',
       improvements: 'Improvements',
       lessons: 'Lessons Learned',
     },
-    gallery: {
-      screenshots: 'Project Screenshots',
-      viewOriginal: 'View Original',
+    modal: {
+      close: 'Close',
+      problem: 'Problem',
+      solution: 'Solution',
+      award: 'Award',
+      me: 'Me',
+      demo: 'Demo',
+      video: 'Video',
+      viewLarger: 'View larger',
+      previousScreen: 'Previous screen',
+      nextScreen: 'Next screen',
+      previousProject: 'Previous project',
+      nextProject: 'Next project',
     },
   },
   gallery: {
