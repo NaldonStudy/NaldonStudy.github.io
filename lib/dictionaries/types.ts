@@ -30,6 +30,8 @@ export interface Dictionary {
     contact: string;
     github: string;
     linkedin: string;
+    openMenu: string;
+    closeMenu: string;
     blog: string;
   };
   hero: {

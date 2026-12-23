@@ -14,6 +14,8 @@ export const ko: Dictionary = {
     contact: 'Contact',
     github: 'GitHub',
     linkedin: 'LinkedIn',
+    openMenu: '메뉴 열기',
+    closeMenu: '메뉴 닫기',
     blog: 'Blog',
   },
   hero: {

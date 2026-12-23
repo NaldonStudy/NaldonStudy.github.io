@@ -54,16 +54,16 @@ export function HistoryKanbanSection() {
             className="flex flex-col gap-4 bg-secondary/20 rounded-xl p-6 border border-border/50 h-full"
           >
             <div className="px-2 py-1 mb-2">
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center justify-between gap-3 mb-2">
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-bold text-primary uppercase tracking-wider">Epic</span>
+                  <span className="text-[11px] font-bold text-primary uppercase tracking-wider">Epic</span>
                   <h3 className="font-bold text-foreground text-xl leading-tight">{column.epic}</h3>
                 </div>
-                <Badge variant="outline" className="text-[10px] font-mono h-5">
+                <Badge variant="outline" className="text-[11px] font-mono h-5 shrink-0">
                   {column.cards.length} ISSUES
                 </Badge>
               </div>
-              <p className="text-[10px] text-muted-foreground font-mono">{column.period}</p>
+              <p className="text-[11px] text-muted-foreground font-mono">{column.period}</p>
             </div>
 
             <div className="flex flex-col gap-4">

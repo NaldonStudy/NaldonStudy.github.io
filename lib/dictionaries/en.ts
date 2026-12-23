@@ -14,6 +14,8 @@ export const en: Dictionary = {
     contact: 'Contact',
     github: 'GitHub',
     linkedin: 'LinkedIn',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
     blog: 'Blog',
   },
   hero: {

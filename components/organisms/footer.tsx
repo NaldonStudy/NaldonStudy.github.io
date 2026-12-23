@@ -85,7 +85,7 @@ export function Footer() {
         >
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="-my-1 py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             ↑ {dict.footer.backToTop}
           </button>
