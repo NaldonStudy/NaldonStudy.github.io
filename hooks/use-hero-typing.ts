@@ -76,12 +76,14 @@ function charDelayFor(frames: Frame[]): number {
 /**
  * 히어로 제목의 타이핑 연출.
  * prefers-reduced-motion이면 타이핑 없이 마지막 문장을 바로 보여 준다.
+ * enabled가 false인 동안은 시작하지 않고 기다린다(인트로가 걷히기 전, PERF-3).
  */
-export function useHeroTyping(sequence: string[]): HeroTyping {
+export function useHeroTyping(sequence: string[], enabled = true): HeroTyping {
   const [displayedText, setDisplayedText] = useState('')
   const [isTypingComplete, setIsTypingComplete] = useState(false)
 
   useEffect(() => {
+    if (!enabled) return
     const finalText = sequence[sequence.length - 1] ?? ''
     let timeoutId: ReturnType<typeof setTimeout>
 
@@ -115,7 +117,7 @@ export function useHeroTyping(sequence: string[]): HeroTyping {
 
     timeoutId = setTimeout(tick, START_DELAY)
     return () => clearTimeout(timeoutId)
-  }, [sequence])
+  }, [sequence, enabled])
 
   return { displayedText, isTypingComplete }
 }

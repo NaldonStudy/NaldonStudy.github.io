@@ -9,6 +9,8 @@ export const siteConfig = {
   },
   profile: {
     main: "/assets/profile/dohun-image.jpg",
+    /** 랜딩의 56px 원형 사진(PERF-1). 원본을 비율 유지로 줄인 작은 파일. */
+    avatar: "/assets/profile/dohun-avatar.webp",
     slider: [
       "/assets/profile/DoHun1.webp",
       "/assets/profile/DoHun2.webp",

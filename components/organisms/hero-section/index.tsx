@@ -21,12 +21,13 @@ function scrollToSection(selector: string) {
 /**
  * 화면이 뜰 때 한 번만 0.3초 페이드로 나타나는 영역(LAND-3). 타이핑을 기다리지 않는다.
  * opacity만 바뀌므로 자리는 처음부터 잡혀 있다.
+ * show가 true가 될 때(인트로가 걷히기 시작할 때, PERF-3) 나타난다.
  */
-function FadeIn({ className, children }: { className?: string; children: ReactNode }) {
+function FadeIn({ show, className, children }: { show: boolean; className?: string; children: ReactNode }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      animate={{ opacity: show ? 1 : 0 }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
       className={className}
     >
@@ -79,11 +80,12 @@ const focusRing =
  * 히어로(LAND-5, 타이포 중심). 왼쪽 정렬.
  * 한 줄 머리 → 큰 제목(타이핑) → lead 두 문단 → 버튼 두 개 → 근거 세 칸.
  * 제목을 뺀 나머지는 타이핑을 기다리지 않고 화면이 뜰 때 한 번 페이드로 나타난다.
+ * ready: 타이핑과 페이드를 시작해도 되는지. 인트로가 덮고 있는 동안은 false로 두어 뒤에서 미리 끝나지 않게 한다(PERF-3).
  */
-export function HeroSection() {
+export function HeroSection({ ready = true }: { ready?: boolean }) {
   const { dict } = useI18n()
   const { hero } = dict
-  const { displayedText, isTypingComplete } = useHeroTyping(hero.typingSequence)
+  const { displayedText, isTypingComplete } = useHeroTyping(hero.typingSequence, ready)
   const finalText = hero.typingSequence[hero.typingSequence.length - 1] ?? ''
 
   return (
@@ -91,11 +93,11 @@ export function HeroSection() {
       <div className="mx-auto w-full max-w-6xl">
         {/* 한 줄 머리. 한 줄에 들어가면 구직 상태가 오른쪽 끝, 줄이 바뀌면 왼쪽 시작선에 붙는다
             (justify-between은 한 줄에 항목이 하나뿐이면 시작 쪽에 둔다). */}
-        <FadeIn className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-border pb-5">
+        <FadeIn show={ready} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-border pb-5">
           <div className="flex min-w-0 items-center gap-4">
             <div className="relative size-12 md:size-14 shrink-0 overflow-hidden rounded-full bg-secondary">
               <Image
-                src={withBasePath(siteConfig.profile.main)}
+                src={withBasePath(siteConfig.profile.avatar)}
                 alt={hero.profileAlt}
                 fill
                 priority
@@ -119,7 +121,7 @@ export function HeroSection() {
           className="mt-8 md:mt-10 text-[1.75rem] min-[390px]:text-3xl md:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold leading-[1.15] tracking-tight text-foreground"
         />
 
-        <FadeIn>
+        <FadeIn show={ready}>
           <div className="mt-6 max-w-2xl space-y-4 text-base md:text-lg leading-7 md:leading-8 text-muted-foreground break-keep">
             {hero.lead.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -151,7 +153,7 @@ export function HeroSection() {
         </FadeIn>
 
         {/* 근거 세 칸 */}
-        <FadeIn className="mt-12 border-t border-border">
+        <FadeIn show={ready} className="mt-12 border-t border-border">
           <dl className="grid gap-8 pt-6 md:grid-cols-3 md:gap-10">
             {hero.proof.map((item) => (
               <div key={item.label} className="flex flex-col">
