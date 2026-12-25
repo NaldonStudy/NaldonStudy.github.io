@@ -140,7 +140,6 @@ const baseProjectsData: Omit<Project, 'title' | 'shortDescription' | 'award' | '
       'Naver CLOVA OCR',
       'Firebase (FCM)',
       'WebFlux',
-      'Redis',
       'Docker',
     ],
     links: {
@@ -324,14 +323,14 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
         'Flutter - Spring - FastAPI를 잇는 3계층 SSE(Server-Sent Events) 스트리밍 브리지 구축',
         '여러 페르소나의 AI(유명 투자자 등)와 실시간 그룹 채팅 및 토론 기능',
         'MongoDB를 활용한 대용량 채팅 메시지 및 뉴스 데이터의 효율적 관리',
-        'ChromaDB(Vector DB) 기반의 유사도 검색을 활용한 개인화된 종목 추천',
+        '뉴스와 Reddit 게시글을 임베딩해 ChromaDB(Vector DB)에 저장하고, 유사도 검색 결과를 기업·뉴스 분석의 근거 자료로 활용',
         'Flyway를 활용한 안정적인 데이터베이스 마이그레이션 관리',
         'Kakao/Google OAuth를 통한 간편 로그인 및 JWT 보안 체계 수립',
       ],
       challenges: [
         {
           problem: '초기 WebSocket 구현 시, 단방향 소통 위주의 AI 응답 흐름에서 불필요한 리소스(메모리, 스레드) 소모 및 보안 설정의 복잡성 발생',
-          solution: 'SSE(Server-Sent Events)로 전환하여 가벼운 단방향 스트리밍 구현. 재연결 및 유실 복구 내장 기능을 활용하고, HTTP 표준 보안 헤더 처리를 간소화',
+          solution: 'SSE(Server-Sent Events)로 전환하여 가벼운 단방향 스트리밍 구현. 서버에 Last-Event-ID 기반 누락 메시지 재전송을 구현하고, HTTP 표준 보안 헤더 처리를 간소화',
         },
         {
           problem: 'BFF 구조에서 FastAPI의 AI 응답을 Spring이 중계할 때, 메시지 저장 로직이 스트리밍 전송을 블로킹하여 지연 발생',
@@ -378,13 +377,12 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
     details: {
       fullDescription: '자신의 소비 지출에 무뎌진 사람들을 위해 슬롯(계좌 분할)을 자동 및 수동으로 관리해 주는 자산 관리 플랫폼입니다. 삼성 청년 SW·AI 아카데미 특화 프로젝트이며, 백엔드 1명, 프론트엔드 3명, 백엔드+인프라 1명, 데이터 1명 등 총 6인 팀으로 진행되었습니다. 백엔드 개발자로서 전체 아키텍처와 보안 설계를 담당했습니다. SSAFY 내부 금융망과 연동하여 실제 금융 환경과 유사한 경험을 제공하며, AI 기반 소비 리포트를 통해 계획적인 소비 습관 형성을 돕습니다.',
       features: [
-        '마이데이터 기반 계좌 연동 및 실시간 거래 내역 동기화 (SSAFY 금융망 API)',
+        '마이데이터 기반 계좌 연동 및 60초 주기 거래 내역 동기화 (SSAFY 금융망 API)',
         'AWS KMS 및 AES-256을 활용한 계좌 정보 암호화 및 PIN/OTP 기반의 다중 보안 체계 구축',
         'AI 기반 소비 패턴 분석 및 월간 소비 리포트 자동 생성 파이프라인 (OpenAI API)',
         '영수증 OCR 인식을 통한 자동 가계부 입력 및 거래 분류 기능 (Naver CLOVA OCR)',
         'Nimbus JOSE/JWT를 활용한 디바이스 바인딩 인증 및 Refresh Token 회전(RTR) 구현',
-        'Firebase Cloud Messaging(FCM)을 활용한 실시간 예산 초과 및 거래 발생 알림',
-        'WebClient(WebFlux)를 활용한 비동기 API 통신으로 외부 연동 성능 최적화',
+        'Firebase Cloud Messaging(FCM)을 활용한 예산 초과 및 거래 발생 푸시 알림 (WebClient 비동기 호출로 발송)',
       ],
       challenges: [
         {
@@ -394,10 +392,6 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
         {
           problem: '베타 버전 피드백에서 단순 금액 정보만으로는 사용자 행동 변화를 이끌어내기 부족하다는 지적',
           solution: '구간별 거래를 집계하여 과지출 횟수, 자주 쓰는 분야, 개선 방안 등을 제시하는 AI 소비 리포트 파이프라인 구축 (JSON 강제 파싱 및 재시도 로직으로 안정화)',
-        },
-        {
-          problem: '여러 계좌의 대규모 거래 내역 동기화 시 발생하는 성능 병목 및 API 호출 최적화 필요',
-          solution: 'WebClient를 활용한 비동기 병렬 API 호출과 배치 처리를 결합하여 동기화 속도 개선 및 효율적인 트랜잭션 관리 구현',
         },
       ],
       goals: [
@@ -413,8 +407,8 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
         lessonsLearned: [
           '금융 데이터 보안 아키텍처의 실제 설계 및 구현 경험 확보',
           'AI 모델 응답의 안정성을 높이기 위한 파이프라인 고도화 기법 습득',
-          '비동기 논블로킹(WebFlux) 통신을 통한 대량의 외부 API 연동 처리 역량 강화',
-          '복잡한 비즈니스 로직(슬롯 관리, 거래 분류)의 도메인 모델링 및 성능 최적화 경험',
+          'WebClient(WebFlux)로 외부 API를 호출하며 비동기 논블로킹 통신 방식을 경험',
+          '복잡한 비즈니스 로직(슬롯 관리, 거래 분류)의 도메인 모델링 경험',
         ],
       },
       screenshots: [
@@ -426,7 +420,7 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
         { src: '/assets/projects/walletslot/recommendation-result.webp', description: '사용자 소비 패턴 분석을 통한 맞춤형 슬롯 추천' },
         { src: '/assets/projects/walletslot/wishlist-main.webp', description: '목표 달성을 위한 위시리스트 및 저축 관리' },
         { src: '/assets/projects/walletslot/mydata-connect-complete.webp', description: '마이데이터 연동을 통한 전 금융권 자산 통합' },
-        { src: '/assets/projects/walletslot/transaction-history.webp', description: '실시간으로 동기화되는 상세 거래 내역' },
+        { src: '/assets/projects/walletslot/transaction-history.webp', description: '주기적으로 동기화되는 상세 거래 내역' },
         { src: '/assets/projects/walletslot/signup-complete.webp', description: '간편한 본인 인증 및 회원가입 프로세스 완료' },
       ],
     },
@@ -448,12 +442,12 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
       ],
       challenges: [
         {
-          problem: 'OpenVidu(MCU) 방식 사용 시 참여자 증가에 따른 서버 CPU 부하 급증 및 지연 발생',
-          solution: 'SFU(Mediasoup) 아키텍처로 전환하여 지연 시간을 507ms에서 258ms로 49% 단축하고 다수 참여자 환경 안정화',
+          problem: 'OpenVidu v2(Kurento 기반 SFU) 사용 시 4인 이상 화상 통화에서 서버 CPU 점유율이 500%를 넘는 과부하 발생',
+          solution: 'Mediasoup 기반 SFU로 전환하여 6인 동시 통화 기준 CPU 점유율을 49% 절감(258%대로 안정화)하고 평균 지연 시간을 50% 단축',
         },
         {
-          problem: '실시간 위치 공유 시 매초 발생하는 수많은 위치 데이터를 DB에 직접 저장할 경우 병목 발생 우려',
-          solution: 'Redis를 Write-Back 캐시로 활용하고 Sorted Set으로 진행률 랭킹을 관리하여 DB 부하를 최소화하고 실시간 응답성(Sub-second) 확보',
+          problem: '실시간 위치 공유 시 참여자마다 10초 주기로 계속 올라오는 위치 데이터를 DB에 직접 저장할 경우 병목 발생 우려',
+          solution: '위치와 진행률을 MySQL 대신 Redis(Hash, Sorted Set)에 저장하여 위치 갱신에 따른 DB 쓰기를 없애고 실시간 응답성(Sub-second) 확보',
         },
         {
           problem: '복잡한 다대다 일정 조율 로직 구현 시 수많은 날짜와 시간 데이터를 효율적으로 처리할 방법 필요',
@@ -471,9 +465,9 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
           '추후 마이크로서비스 아키텍처(MSA) 전환을 고려한 도메인 간 결합도 완화 필요',
         ],
         lessonsLearned: [
-          'Redis의 다양한 자료구조(Sorted Set, Strings)를 실무 수준에서 활용하며 실시간 데이터 처리의 정수를 경험',
+          'Redis 자료구조(Hash, Sorted Set, Strings)로 위치와 순위, 접속 상태를 저장하며 실시간 데이터 처리 방식을 경험',
           '비트마스크 기법을 활용하여 복잡한 비즈니스 로직(일정 조율)을 데이터 친화적으로 단순화하는 통찰력 확보',
-          'SFU와 MCU의 성능 차이를 지표로 직접 검증하며 시스템 아키텍처 결정이 성능에 미치는 영향을 깊이 이해',
+          '같은 SFU라도 미디어 서버(Kurento, Mediasoup)에 따라 달라지는 성능을 지표로 직접 검증하며 시스템 아키텍처 결정이 성능에 미치는 영향을 깊이 이해',
         ],
       },
       screenshots: [
@@ -656,14 +650,14 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
         'Built a 3-tier SSE (Server-Sent Events) streaming bridge across Flutter, Spring, and FastAPI',
         'Real-time group chat and debate with multiple AI personas (famous investors, etc.)',
         'Efficient management of large volumes of chat messages and news data in MongoDB',
-        'Personalized stock recommendations using similarity search on ChromaDB (Vector DB)',
+        'News articles and Reddit posts embedded and stored in ChromaDB (Vector DB), with similarity search results used as supporting data for company and news analysis',
         'Reliable database migration management with Flyway',
         'Set up simple login through Kakao/Google OAuth and JWT-based security',
       ],
       challenges: [
         {
           problem: 'AI responses flow mostly one way, so the initial WebSocket implementation consumed unnecessary resources (memory, threads) and complicated the security settings',
-          solution: 'Switched to SSE (Server-Sent Events) for lightweight one-way streaming. Used its built-in reconnection and loss recovery, and simplified standard HTTP security header handling',
+          solution: 'Switched to SSE (Server-Sent Events) for lightweight one-way streaming. Implemented Last-Event-ID based replay of missed messages on the server, and simplified standard HTTP security header handling',
         },
         {
           problem: 'When Spring relayed AI responses from FastAPI in the BFF structure, the message-saving logic blocked streaming and caused delays',
@@ -710,13 +704,12 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
     details: {
       fullDescription: 'An asset management platform that manages slots (divisions of an account) automatically and manually for people who have grown numb to their own spending. It was a SSAFY specialized project built by a team of 6: 1 BE, 3 FE, 1 BE+Infra, and 1 Data. As a backend developer, I was responsible for the overall architecture and security design. The platform connects to the SSAFY internal financial network to provide an experience similar to a real financial environment, and its AI-based spending reports help users form planned spending habits.',
       features: [
-        'MyData-based account linking and real-time transaction history sync (SSAFY financial network API)',
+        'MyData-based account linking and transaction history sync every 60 seconds (SSAFY financial network API)',
         'Encrypted account information with AWS KMS and AES-256 and built multi-layered security based on PIN/OTP',
         'AI-based spending pattern analysis and an automated monthly spending report pipeline (OpenAI API)',
         'Automatic household ledger entry and transaction classification from receipt OCR (Naver CLOVA OCR)',
         'Implemented device-binding authentication and Refresh Token Rotation (RTR) with Nimbus JOSE/JWT',
-        'Real-time notifications for budget overruns and transactions via Firebase Cloud Messaging (FCM)',
-        'External integration performance optimization with asynchronous API communication through WebClient (WebFlux)',
+        'Push notifications for budget overruns and transactions via Firebase Cloud Messaging (FCM), sent with asynchronous WebClient calls',
       ],
       challenges: [
         {
@@ -726,10 +719,6 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
         {
           problem: 'Feedback on the beta version pointed out that amounts alone were not enough to change user behavior',
           solution: 'Built an AI spending report pipeline that aggregates transactions by interval and presents the number of overspending instances, frequent spending areas, and suggestions for improvement (stabilized with forced JSON parsing and retry logic)',
-        },
-        {
-          problem: 'Synchronizing large transaction histories from multiple accounts caused a performance bottleneck, and API calls needed to be optimized',
-          solution: 'Combined asynchronous parallel API calls through WebClient with batch processing, improving synchronization speed and implementing efficient transaction management',
         },
       ],
       goals: [
@@ -745,8 +734,8 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
         lessonsLearned: [
           'Gained hands-on experience designing and implementing a financial data security architecture',
           'Learned techniques for refining the pipeline to make AI model responses more stable',
-          'Strengthened my ability to handle large volumes of external API integration through asynchronous non-blocking (WebFlux) communication',
-          'Gained experience in domain modeling and performance optimization for complex business logic (slot management, transaction classification)',
+          'Learned how asynchronous non-blocking communication works by calling external APIs with WebClient (WebFlux)',
+          'Gained experience in domain modeling for complex business logic (slot management, transaction classification)',
         ],
       },
       screenshots: [
@@ -758,7 +747,7 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
         { src: '/assets/projects/walletslot/recommendation-result.webp', description: 'Personalized slot recommendations based on spending pattern analysis' },
         { src: '/assets/projects/walletslot/wishlist-main.webp', description: 'Wishlist and savings management for reaching goals' },
         { src: '/assets/projects/walletslot/mydata-connect-complete.webp', description: 'Assets across all financial sectors brought together through MyData' },
-        { src: '/assets/projects/walletslot/transaction-history.webp', description: 'Detailed transaction history synchronized in real time' },
+        { src: '/assets/projects/walletslot/transaction-history.webp', description: 'Detailed transaction history synchronized periodically' },
         { src: '/assets/projects/walletslot/signup-complete.webp', description: 'Simple identity verification and sign-up completed' },
       ],
     },
@@ -780,12 +769,12 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
       ],
       challenges: [
         {
-          problem: 'With OpenVidu (MCU), server CPU load surged and latency occurred as the number of participants increased',
-          solution: 'Switched to an SFU (Mediasoup) architecture, cutting latency by 49% (507ms → 258ms) and stabilizing the multi-participant environment',
+          problem: 'With OpenVidu v2 (a Kurento-based SFU), server CPU usage exceeded 500% in video calls with four or more participants, overloading the server',
+          solution: 'Switched to a Mediasoup-based SFU, cutting CPU usage by 49% (stabilizing around 258%) and average latency by 50% in six-person calls',
         },
         {
-          problem: 'Real-time location sharing generates a large amount of location data every second, and saving it directly to the DB risked creating a bottleneck',
-          solution: 'Used Redis as a Write-Back cache and managed progress rankings with Sorted Set, minimizing DB load and achieving real-time responsiveness (Sub-second)',
+          problem: 'With real-time location sharing, each participant keeps sending location data every 10 seconds, and saving it directly to the DB risked creating a bottleneck',
+          solution: 'Stored location and progress in Redis (Hash, Sorted Set) instead of MySQL, removing DB writes from location updates and achieving real-time responsiveness (Sub-second)',
         },
         {
           problem: 'Implementing complex many-to-many scheduling logic required an efficient way to process large amounts of date and time data',
@@ -803,9 +792,9 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
           'Need to loosen coupling between domains with a future move to Microservices Architecture (MSA) in mind',
         ],
         lessonsLearned: [
-          'Experienced the essence of real-time data processing by using various Redis data structures (Sorted Set, Strings) at a practical level',
+          'Stored locations, rankings, and online status in Redis data structures (Hash, Sorted Set, Strings) and learned how real-time data is handled',
           'Gained insight into simplifying complex business logic (scheduling) into a data-friendly form with bitmasks',
-          'Verified the performance difference between SFU and MCU with metrics and gained a deep understanding of how system architecture decisions affect performance',
+          'Verified with metrics how performance differs between media servers (Kurento, Mediasoup) even within the same SFU model, and gained a deep understanding of how system architecture decisions affect performance',
         ],
       },
       screenshots: [
