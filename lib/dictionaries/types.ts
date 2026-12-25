@@ -37,6 +37,8 @@ export interface Dictionary {
     typingSequence: string[];
     eyebrow: string;
     lead: string[];
+    /** 맺는 문장(LAND-8). lead 아래에 한 단계 크게 놓인다. */
+    closing: string;
     proof: HeroProof[];
     contact: string;
     profileBadge: string;

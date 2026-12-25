@@ -78,7 +78,7 @@ const focusRing =
 
 /**
  * 히어로(LAND-5, 타이포 중심). 왼쪽 정렬.
- * 한 줄 머리 → 큰 제목(타이핑) → lead 두 문단 → 버튼 두 개 → 근거 세 칸.
+ * 한 줄 머리 → 큰 제목(타이핑) → lead 두 문단 → 맺는 문장(closing, LAND-8) → 버튼 두 개 → 근거 세 칸.
  * 제목을 뺀 나머지는 타이핑을 기다리지 않고 화면이 뜰 때 한 번 페이드로 나타난다.
  * ready: 타이핑과 페이드를 시작해도 되는지. 인트로가 덮고 있는 동안은 false로 두어 뒤에서 미리 끝나지 않게 한다(PERF-3).
  */
@@ -122,13 +122,17 @@ export function HeroSection({ ready = true }: { ready?: boolean }) {
         />
 
         <FadeIn show={ready}>
-          <div className="mt-6 max-w-2xl space-y-4 text-base md:text-lg leading-7 md:leading-8 text-muted-foreground break-keep">
+          <div className="mt-6 max-w-2xl lg:max-w-3xl space-y-4 text-base md:text-lg leading-7 md:leading-8 text-muted-foreground break-keep">
             {hero.lead.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          {/* 맺는 문장(LAND-8). lead보다 한 단계 크고 굵게, 장식 없이 둔다. */}
+          <p className="mt-6 lg:mt-5 max-w-2xl lg:max-w-3xl text-lg md:text-xl font-semibold leading-snug text-foreground break-keep">
+            {hero.closing}
+          </p>
           {/* 버튼 두 개: 프로젝트 보기(#projects), 연락하기(#contact) */}
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 lg:mt-4 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={() => scrollToSection('#projects')}
@@ -153,8 +157,8 @@ export function HeroSection({ ready = true }: { ready?: boolean }) {
         </FadeIn>
 
         {/* 근거 세 칸 */}
-        <FadeIn show={ready} className="mt-12 border-t border-border">
-          <dl className="grid gap-8 pt-6 md:grid-cols-3 md:gap-10">
+        <FadeIn show={ready} className="mt-12 lg:mt-5 border-t border-border">
+          <dl className="grid gap-8 pt-6 lg:pt-4 md:grid-cols-3 md:gap-10">
             {hero.proof.map((item) => (
               <div key={item.label} className="flex flex-col">
                 <dt className="text-sm font-medium text-primary">{item.label}</dt>

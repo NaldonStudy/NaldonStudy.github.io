@@ -169,13 +169,14 @@ const koHistoryTranslation: HistoryTranslation = {
     'DH-401': {
       title: 'SSAFY 연구팀 \n플랫폼 개발',
       subtitle: '멀티캠퍼스 · SSAFY 연구팀 (2026.12 ~ 현재)',
-      content: 'SSAFY 연구팀에서 SSAFY 시스템과 플랫폼의 고도화, 신규 개발, 유지보수를 담당',
+      content: 'SSAFY 연구팀에서 SSAFY 시스템과 플랫폼의 고도화, 신규 개발, 유지보수를 담당하고, 대외 방송 진행도 이어서 맡고 있음',
       details: [
         'SSAFY 시스템 및 플랫폼 고도화',
         'SSAFY 시스템 및 플랫폼 신규 기능 개발과 유지보수',
         '프로젝트 개발 관련 자료 리서치와 문서화, 월 단위 수행 내용 정리',
+        'SSAFY 공식 유튜브 채널 등 대외 방송 진행을 계속 담당',
       ],
-      tags: ['Platform', 'Maintenance', 'Research', 'Documentation'],
+      tags: ['Platform', 'Research', 'YouTubeMC', 'Maintenance', 'Documentation'],
     },
   },
 }
@@ -277,13 +278,14 @@ const enHistoryTranslation: HistoryTranslation = {
     'DH-401': {
       title: 'SSAFY Research Team \nPlatform Development',
       subtitle: 'Multicampus · SSAFY Research Team (2026.12 ~ Present)',
-      content: 'Responsible for enhancements, new development, and maintenance of SSAFY systems and platforms at the SSAFY Research Team.',
+      content: 'Responsible for enhancements, new development, and maintenance of SSAFY systems and platforms at the SSAFY Research Team, while continuing to host public broadcasts.',
       details: [
         'Enhancing SSAFY systems and platforms',
         'Developing new features for SSAFY systems and platforms, and maintaining them',
         'Researching and documenting project development materials, and compiling monthly work records',
+        'Continuing to host public broadcasts, including the official SSAFY YouTube channel',
       ],
-      tags: ['Platform', 'Maintenance', 'Research', 'Documentation'],
+      tags: ['Platform', 'Research', 'YouTubeMC', 'Maintenance', 'Documentation'],
     },
   },
 }

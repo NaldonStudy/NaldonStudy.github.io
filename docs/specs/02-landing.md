@@ -71,6 +71,19 @@
 - `dict.hero`에서 더 쓰지 않는 키(`description1`, `description2`, `hashtags`, `motto`, `mottoSub`, `viewProfile`)를 타입과 ko, en에서 지운다.
 - 성장 과정 두 문단은 사이트에서 빠진다(원문은 git 기록에 남아 있다). About 섹션으로 옮길지는 사용자가 따로 정한다.
 
+**LAND-8 (2026-12-25) 맺는 문장을 따로 강조하고, 흐름을 이끈 경험을 더한다.** 사용자가 랜딩 글을 확인하며 정했다: 마지막 문장을 따로 떼어 조금 크게 강조하고, 그 위에 기획부터 발표까지를 하나의 흐름으로 가져가는 능력을 적는다.
+
+- `hero.lead` 2번 문단을 아래로 바꾼다(1번 문단은 그대로).
+  - ko: `실습코치로 교육생 곁에서 설명하고 듣는 일을 해 왔고, 지금은 SSAFY 연구팀에서 시스템과 플랫폼을 만들고 있습니다. 프로젝트에서는 기획부터 설계, 개발, 발표까지를 하나의 흐름으로 이끌어 왔습니다.`
+  - en: `As a Practice Coach, I worked alongside trainees, explaining and listening. Now I build systems and platforms on the SSAFY Research Team. I have led projects end to end, from planning and design to development and presentation.`
+  - 근거: Promise Now 팀장과 스타티의 기안서부터 인수인계 문서까지는 사이트의 프로젝트 데이터에 있다. Wallet Slot과 Dollar Insight의 발표자였다는 것은 사이트 데이터에는 없고, 사용자의 제출용 덱(역할 칸의 "발표자")과 사용자의 말이 출처다.
+- `hero.closing`(새 항목, 문자열)을 더한다. `types.ts`에 타입을 더한다.
+  - ko: `소통에 자신 있고, 함께 일하고 싶은 개발자가 되려 합니다.`
+  - en: `A confident communicator people want to work with.`
+- 화면: `lead` 문단들 바로 아래, 버튼 두 개 위에 한 줄로 둔다. `lead`보다 한 단계 크고(`text-lg`에서 `md:text-2xl` 안팎) 굵게(`font-semibold`), 글자색은 `text-foreground`다. 최대 폭과 왼쪽 정렬은 `lead`와 같다. `lead`와 `closing`의 최대 폭은 lg 이상에서 `max-w-3xl`로 넓힌다(그 미만은 `max-w-2xl` 그대로). 글이 늘면서 근거 세 칸이 첫 화면 아래로 밀리기 때문이다. 상자, 배경, 아이콘, 따옴표, 밑줄 같은 장식은 붙이지 않는다(LAND-2). 등장 방식은 `lead`와 같다.
+- LAND-4는 그대로 지킨다(375px, 768px, 1024px, 1440px에서 가로 넘침이 없다). 여기에 더해, 1440x900 화면에서 ko와 en 모두 근거 세 칸(`dl`)의 아래 끝이 첫 화면 안(880px 이하)에 들어와야 한다. 검토 반영(2026-12-25): 둘째 구현에서 en이 876.5px로 여유가 3.5px뿐이었다. 줄바꿈이 하나만 달라져도 넘으므로 en도 860px 이하가 되게 lg 이상의 세로 간격을 조금 더 줄인다. 처음 구현에서는 en이 1015px까지 내려갔다(ko 893px). 폭을 넓히고 en 문장을 줄여도 모자라면 `closing`의 크기를 `md:text-xl`로 한 단계 낮추고, 그래도 모자라면 lg 이상에서 `lead`, `closing`, 버튼, 근거 칸 사이의 세로 간격을 조금씩 줄인다. 제목의 크기는 건드리지 않는다. en의 `closing`은 한 줄에 들어가게 짧은 문장으로 적었다(ko의 "되려 합니다"보다 단정적이지만 뜻은 같다).
+- 이로써 랜딩 글은 사용자가 확인한 글이다(초안 표시를 지운다).
+
 ## 싣지 않는 것
 
 `01-2026-12-update.md`의 "싣지 않는 것"과 같다. 근무 조건은 적지 않는다.

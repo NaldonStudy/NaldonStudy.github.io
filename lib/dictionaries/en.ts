@@ -29,8 +29,9 @@ export const en: Dictionary = {
     eyebrow: 'Backend Developer · Dohun Kim',
     lead: [
       'The faster technology changes, the more I believe a team that knows something together is stronger than one person who knows it alone. So I keep an eye on new technologies, try them out first, and organize what I learn so the whole team can use it.',
-      'As a Practice Coach, I worked alongside trainees, explaining and listening. Now I build systems and platforms at the SSAFY Research Team. I want to be a developer who is easy to talk to and someone people want to work with.',
+      'As a Practice Coach, I worked alongside trainees, explaining and listening. Now I build systems and platforms on the SSAFY Research Team. I have led projects end to end, from planning and design to development and presentation.',
     ],
+    closing: 'A confident communicator people want to work with.',
     proof: [
       {
         label: 'Communication',
