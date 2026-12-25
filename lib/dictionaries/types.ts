@@ -70,6 +70,16 @@ export interface Dictionary {
     subtitle: string;
     responsibilities: string;
   };
+  /** AI 구역(AI-5). lead와 notes.body의 원소 하나가 한 문단이다. */
+  ai: {
+    title: string;
+    subtitle: string;
+    lead: string[];
+    notes: {
+      title: string;
+      body: string[];
+    }[];
+  };
   skills: {
     title: string;
     subtitle: string;
@@ -77,15 +87,6 @@ export interface Dictionary {
       [key: number]: string;
     };
     categories: SkillCategory[];
-    ai: {
-      label: string;
-      title: string;
-      lead: string;
-      notes: {
-        title: string;
-        body: string[];
-      }[];
-    };
   };
   projects: {
     title: string;

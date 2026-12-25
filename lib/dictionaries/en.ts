@@ -81,9 +81,43 @@ export const en: Dictionary = {
     subtitle: 'A Journey of Growth',
     responsibilities: 'Responsibilities',
   },
+  ai: {
+    title: 'Working with AI',
+    subtitle: 'My approach and what I hold on to',
+    lead: [
+      'AI is advancing fast, and the way developers work is clearly changing with it. I do not just watch that change; I keep looking for better ways to use AI.',
+      'I attend conferences in person and keep talking with SSAFY alumni who work in the industry to learn how things are done there. I also look at how other people use AI on platforms such as YouTube and Threads, and when I find a new approach, I try it out myself.',
+      'Some see AI as a tool that will take their jobs, but I think of it as a colleague to work alongside. So I adapt quickly to new tools, try them hands-on in my projects, and share what I learn with the people around me.',
+      'I think communication is becoming even more important for developers. Talking with all kinds of people, finding what gets in their way, then designing and delivering the improvement, and owning that whole process, may be what a developer looks like today.',
+      'Below are three things I have come to value along the way.',
+    ],
+    notes: [
+      {
+        title: 'I make the plans and the calls',
+        body: [
+          'I do not hand a whole job over to AI. I decide what to build and where "done" is, and I write it down in a document first.',
+          'I let agents do the implementation, but I split planning, implementation, and review across separate agents. If whoever wrote the code also reviews it, the same mistakes slip right past.',
+        ],
+      },
+      {
+        title: 'I verify before I trust a report',
+        body: [
+          'Even when AI reports that it is finished, I do not count it as done until I have checked it myself. I run the check script, type check, lint, and build, and look at the screen with my own eyes.',
+          'Anything I could not check, I write down plainly as "unverified".',
+        ],
+      },
+      {
+        title: 'I keep the rules in the repository',
+        body: [
+          'So that I do not have to repeat the same instructions every time, I keep the project rules, the work order, and the list of what must not be made public as documents inside the repository. Any new contributor, human or AI, then works by the same standards.',
+          'This portfolio is being built the same way.',
+        ],
+      },
+    ],
+  },
   skills: {
     title: 'Skills',
-    subtitle: 'Technical Stack & How I Work with AI',
+    subtitle: 'Technical Stack',
     levels: {
       1: 'Low: Basic understanding & learning',
       2: 'Mid: Project use & implementation',
@@ -126,34 +160,6 @@ export const en: Dictionary = {
         ],
       },
     ],
-    ai: {
-      label: 'Notes',
-      title: 'How I Work with AI',
-      lead: 'Now that AI writes code, I believe a developer\'s job is to decide what to build and to check that the result is right.',
-      notes: [
-        {
-          title: 'I make the plans and the calls',
-          body: [
-            'I do not hand a whole job over to AI. I decide what to build and where "done" is, and I write it down in a document first.',
-            'I let agents do the implementation, but I split planning, implementation, and review across separate agents. If whoever wrote the code also reviews it, the same mistakes slip right past.',
-          ],
-        },
-        {
-          title: 'I verify before I trust a report',
-          body: [
-            'Even when AI reports that it is finished, I do not count it as done until I have checked it myself. I run the check script, type check, lint, and build, and look at the screen with my own eyes.',
-            'Anything I could not check, I write down plainly as "unverified".',
-          ],
-        },
-        {
-          title: 'I keep the rules in the repository',
-          body: [
-            'So that I do not have to repeat the same instructions every time, I keep the project rules, the work order, and the list of what must not be made public as documents inside the repository. Any new contributor, human or AI, then works by the same standards.',
-            'This portfolio is being built the same way.',
-          ],
-        },
-      ],
-    },
   },
   projects: {
     title: 'Projects',

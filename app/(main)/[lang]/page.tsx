@@ -5,6 +5,7 @@ import { Navigation } from '@/components/organisms/navigation'
 import { HeroSection } from '@/components/organisms/hero-section'
 import { AboutSection } from '@/components/organisms/about-section'
 import { HistoryKanbanSection } from '@/components/organisms/history-kanban'
+import { AiNotesSection } from '@/components/organisms/ai-notes-section'
 import { SkillsSection } from '@/components/organisms/skills-section'
 import { ProjectsSection } from '@/components/organisms/projects-section'
 import { GallerySection } from '@/components/organisms/gallery-section'
@@ -49,6 +50,7 @@ export default function Home() {
         <HeroSection ready={phase !== 'playing'} />
         <AboutSection />
         <HistoryKanbanSection />
+        <AiNotesSection />
         <SkillsSection />
         <ProjectsSection />
         <GallerySection />
