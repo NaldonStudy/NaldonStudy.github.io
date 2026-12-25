@@ -7,6 +7,7 @@ export const focusRing =
 export const ISSUE_WORDS = {
   board: 'Projects',
   description: 'Description',
+  architecture: 'Architecture',
   goals: 'Goals',
   features: 'Features',
   activity: 'Activity',

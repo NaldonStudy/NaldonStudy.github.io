@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { useI18n } from '@/hooks/use-i18n'
 import { cn } from '@/lib/utils'
 import type { Project } from '../projects-data'
-import { Attachments } from './attachments'
+import { ArchitectureFigure, Attachments } from './attachments'
 import { ISSUE_WORDS } from './shared'
 
 /** 본문의 한 구역. xl 이상에서는 구역 이름이 왼쪽 여백에 서고, 글은 읽기 좋은 폭의 한 줄로 선다. */
@@ -54,7 +54,8 @@ function CaseThread({ index, challenge }: { index: number; challenge: Project['d
 }
 
 /**
- * 이슈 본문. 문서 순서는 좁은 화면 기준(Description → Activity → Features → Goals)이고,
+ * 이슈 본문. 문서 순서는 좁은 화면 기준(Description → Architecture → Activity → Features → Goals)이고,
+ * Architecture는 어느 폭에서나 Description 바로 다음이다(DIAG-3).
  * lg 이상에서는 Goals와 Features가 Activity보다 앞에 온다. 옮겨지는 구역에는 초점 받는 요소가 없다.
  * Follow-up은 어느 폭에서나 Retrospective 다음, Attachments 앞이다.
  */
@@ -70,6 +71,12 @@ export function IssueBody({ project }: { project: Project }) {
           {details.fullDescription}
         </p>
       </IssueSection>
+
+      {details.architecture && (
+        <IssueSection title={ISSUE_WORDS.architecture}>
+          <ArchitectureFigure diagram={details.architecture} />
+        </IssueSection>
+      )}
 
       {details.challenges.length > 0 && (
         <IssueSection title={ISSUE_WORDS.activity} className="lg:order-3">

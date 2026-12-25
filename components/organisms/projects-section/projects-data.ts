@@ -48,6 +48,8 @@ export interface Project {
         solution: string
       }[]
     }
+    /** 시스템 구성도 한 장. Description 바로 아래에 보여 준다(DIAG-3). 없으면 구역을 그리지 않는다. */
+    architecture?: Screenshot
     screenshots?: Screenshot[]
   }
 }
@@ -259,9 +261,7 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
           '비개발자를 위한 기안서부터 인수인계서까지, 문서가 프로젝트의 일부라는 것을 경험',
         ],
       },
-      screenshots: [
-        { src: '/assets/projects/starty/starty-architecture.svg', description: '단말과 로컬 AI 서버를 잇는 음성 대화 파이프라인 구조' },
-      ],
+      architecture: { src: '/assets/projects/starty/starty-architecture.svg', description: '단말과 로컬 AI 서버를 잇는 음성 대화 파이프라인 구조' },
     },
   },
   'answer-with-song': {
@@ -309,6 +309,7 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
           'Flyway를 통한 DB 버전 관리로 협업 시 데이터베이스 동기화 문제를 효율적으로 해결하는 경험 확보',
         ],
       },
+      architecture: { src: '/assets/projects/nodap/nodap-architecture.svg', description: '시스템 구성도' },
       screenshots: [
         { src: '/assets/projects/nodap/landing.webp', description: '서비스 메인 랜딩 페이지' },
         { src: '/assets/projects/nodap/album.webp', description: '사용자별 감성 앨범 리스트' },
@@ -385,7 +386,9 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
           },
         ],
       },
+      architecture: { src: '/assets/projects/dollarinsight/dollarinsight-architecture.svg', description: '시스템 구성도' },
       screenshots: [
+        { src: '/assets/projects/dollarinsight/dollarinsight-sequence.svg', description: 'SSE로 이어지는 페르소나 토론 흐름' },
         { src: '/assets/projects/dollarinsight/splash.webp', description: '실시간 데이터 기반의 지능형 기업 분석 메인 화면' },
         { src: '/assets/projects/dollarinsight/stock-chart.webp', description: '다양한 보조지표와 함께 제공되는 상세 주가 차트' },
         { src: '/assets/projects/dollarinsight/chat-room.webp', description: '투자 전문가 페르소나 AI와의 실시간 상담 및 토론' },
@@ -454,7 +457,9 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
           },
         ],
       },
+      architecture: { src: '/assets/projects/walletslot/walletslot-architecture.svg', description: '시스템 구성도' },
       screenshots: [
+        { src: '/assets/projects/walletslot/walletslot-sequence.svg', description: '거래 동기화와 푸시 알림 흐름' },
         { src: '/assets/projects/walletslot/dashboard-overview.webp', description: '소비 현황을 한눈에 파악하는 메인 대시보드' },
         { src: '/assets/projects/walletslot/dashboard-detailed-view.webp', description: '슬롯별 상세 예산 및 지출 내역' },
         { src: '/assets/projects/walletslot/divide-amount.webp', description: 'AI를 활용한 복합 결제 내역 금액 분할' },
@@ -525,7 +530,9 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
           },
         ],
       },
+      architecture: { src: '/assets/projects/promisenow/promisenow-architecture.svg', description: '시스템 구성도' },
       screenshots: [
+        { src: '/assets/projects/promisenow/promisenow-sequence.svg', description: '화상 통화에 참여하는 흐름' },
         { src: '/assets/projects/promisenow/landing.webp', description: '서비스 메인 랜딩 페이지' },
         { src: '/assets/projects/promisenow/room-selection.webp', description: '약속 방 선택 및 관리' },
         { src: '/assets/projects/promisenow/schedule-monthly.webp', description: '약속 일정 확인 및 조율' },
@@ -634,9 +641,7 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
           'From the proposal for non-developers to the handover document, I learned that documentation is part of the project',
         ],
       },
-      screenshots: [
-        { src: '/assets/projects/starty/starty-architecture-en.svg', description: 'Voice conversation pipeline connecting the device and the local AI server' },
-      ],
+      architecture: { src: '/assets/projects/starty/starty-architecture-en.svg', description: 'Voice conversation pipeline connecting the device and the local AI server' },
     },
   },
   'answer-with-song': {
@@ -684,6 +689,7 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
           'Gained experience in efficiently resolving database synchronization issues in collaboration by versioning the database with Flyway',
         ],
       },
+      architecture: { src: '/assets/projects/nodap/nodap-architecture-en.svg', description: 'System architecture' },
       screenshots: [
         { src: '/assets/projects/nodap/landing.webp', description: 'Main landing page' },
         { src: '/assets/projects/nodap/album.webp', description: 'List of mood albums for each user' },
@@ -760,7 +766,9 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
           },
         ],
       },
+      architecture: { src: '/assets/projects/dollarinsight/dollarinsight-architecture.svg', description: 'System architecture' },
       screenshots: [
+        { src: '/assets/projects/dollarinsight/dollarinsight-sequence.svg', description: 'Sequence: persona debate over SSE' },
         { src: '/assets/projects/dollarinsight/splash.webp', description: 'Main screen for intelligent company analysis based on real-time data' },
         { src: '/assets/projects/dollarinsight/stock-chart.webp', description: 'Detailed stock price chart with various technical indicators' },
         { src: '/assets/projects/dollarinsight/chat-room.webp', description: 'Real-time consultation and debate with AI investment expert personas' },
@@ -829,7 +837,9 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
           },
         ],
       },
+      architecture: { src: '/assets/projects/walletslot/walletslot-architecture.svg', description: 'System architecture' },
       screenshots: [
+        { src: '/assets/projects/walletslot/walletslot-sequence.svg', description: 'Sequence: transaction sync and push' },
         { src: '/assets/projects/walletslot/dashboard-overview.webp', description: 'Main dashboard showing spending status at a glance' },
         { src: '/assets/projects/walletslot/dashboard-detailed-view.webp', description: 'Detailed budget and spending history by slot' },
         { src: '/assets/projects/walletslot/divide-amount.webp', description: 'Splitting the amount of a combined payment using AI' },
@@ -900,7 +910,9 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
           },
         ],
       },
+      architecture: { src: '/assets/projects/promisenow/promisenow-architecture.svg', description: 'System architecture' },
       screenshots: [
+        { src: '/assets/projects/promisenow/promisenow-sequence.svg', description: 'Sequence: joining a video call' },
         { src: '/assets/projects/promisenow/landing.webp', description: 'Main landing page' },
         { src: '/assets/projects/promisenow/room-selection.webp', description: 'Selecting and managing meetup rooms' },
         { src: '/assets/projects/promisenow/schedule-monthly.webp', description: 'Checking and coordinating meetup schedules' },

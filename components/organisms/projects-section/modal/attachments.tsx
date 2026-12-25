@@ -13,10 +13,13 @@ import { focusRing } from './shared'
 /**
  * 격자의 한 칸. 세로 화면은 한 칸(4:5)에 위쪽부터 채우고, 가로 화면은 두 칸(5:3)을 차지한다.
  * 두 칸 너비의 5:3은 한 칸의 4:5와 높이가 같아서, 둘이 섞여도 한 줄의 위아래가 맞는다.
+ * 그린 그림(svg)은 가장자리까지 내용이라 자르지 않고 흰 바탕에 통째로 보여 준다(DIAG-4).
  */
 function AttachmentTile({ screenshot, onOpen }: { screenshot: Screenshot; onOpen: () => void }) {
   const { modal } = useI18n().dict.projects
-  const [isWide, setIsWide] = useState(false)
+  const isDiagram = screenshot.src.endsWith('.svg')
+  // svg 첨부는 모두 가로 그림이라 처음부터 두 칸으로 둔다. 로드 뒤에 뒤 칸들이 밀리지 않는다(DIAG-7).
+  const [isWide, setIsWide] = useState(isDiagram)
 
   return (
     <li className={cn(isWide && 'col-span-2')}>
@@ -39,7 +42,7 @@ function AttachmentTile({ screenshot, onOpen }: { screenshot: Screenshot; onOpen
             loading="lazy"
             sizes="(min-width: 768px) 340px, 100vw"
             onLoad={(event) => setIsWide(event.currentTarget.naturalWidth > event.currentTarget.naturalHeight)}
-            className="object-cover object-top"
+            className={isDiagram ? 'bg-white object-contain' : 'object-cover object-top'}
           />
         </span>
         <span className="mt-2 block text-[13px] leading-5 text-muted-foreground break-keep">
@@ -160,6 +163,43 @@ function AttachmentViewer({ screenshots, index, onChange, onClosed }: Attachment
   )
 }
 
+/** 구성도 한 장과 크게 보기(DIAG-3). 모달을 열면 바로 보이는 자리라 미루지 않고 받는다. */
+export function ArchitectureFigure({ diagram }: { diagram: Screenshot }) {
+  const { modal } = useI18n().dict.projects
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  return (
+    <>
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={() => setOpenIndex(0)}
+        aria-label={`${diagram.description}, ${modal.viewLarger}`}
+        className={cn('group block w-full cursor-zoom-in rounded-md text-left', focusRing)}
+      >
+        <span className="relative block aspect-video overflow-hidden rounded-md border border-border bg-white transition-colors group-hover:border-foreground/40">
+          <Image
+            src={withBasePath(diagram.src)}
+            alt=""
+            fill
+            loading="eager"
+            sizes="(min-width: 1280px) 592px, (min-width: 1024px) calc(100vw - 480px), (min-width: 768px) calc(100vw - 144px), calc(100vw - 40px)"
+            className="object-contain"
+          />
+        </span>
+        <span className="mt-2 block text-[13px] leading-5 text-muted-foreground break-keep">{diagram.description}</span>
+      </button>
+      <AttachmentViewer
+        screenshots={[diagram]}
+        index={openIndex}
+        onChange={setOpenIndex}
+        onClosed={() => buttonRef.current?.focus()}
+      />
+    </>
+  )
+}
+
 /** 스크린샷 격자와 크게 보기. 구역이 화면에 들어오기 전에는 이미지를 받지 않는다(MODAL-3). */
 export function Attachments({ screenshots }: { screenshots: Screenshot[] }) {
   const listRef = useRef<HTMLUListElement>(null)
@@ -179,7 +219,7 @@ export function Attachments({ screenshots }: { screenshots: Screenshot[] }) {
         className={cn(
           // 두 칸짜리 때문에 생기는 빈칸은 뒤의 한 칸짜리로 채운다(grid-flow-dense).
           'grid min-h-60 grid-flow-dense items-start',
-          // 한 장뿐이면(구조도) 글자가 읽히는 크기로 둔다.
+          // 한 장뿐이면 글자가 읽히는 크기로 둔다.
           screenshots.length === 1 ? 'max-w-md' : 'grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-4'
         )}
       >
