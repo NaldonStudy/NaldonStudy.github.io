@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { BookOpen, Github, Linkedin, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 import { SectionHeader } from '@/components/atoms/section-header'
@@ -12,6 +13,7 @@ import { siteConfig } from '@/config/site'
 interface ContactLink {
   label: string
   href: string
+  icon: LucideIcon
 }
 
 const focusRing =
@@ -23,7 +25,7 @@ const linkStyle =
 
 /**
  * Contact(TONE-4). 카드 없이 가운데 정렬된 글.
- * 큰 문장 → 설명 → 메일 주소 링크 → 주 버튼 → GitHub·LinkedIn·Velog 글자 링크 한 줄.
+ * 큰 문장 → 설명 → 메일 주소 링크 → 주 버튼 → GitHub·LinkedIn·Velog 링크 한 줄(아이콘과 글자, TONE-6).
  * 메일과 링크는 siteConfig에서 가져온다.
  */
 export function ContactSection() {
@@ -32,9 +34,9 @@ export function ContactSection() {
   const mailto = `mailto:${siteConfig.email}`
 
   const links: ContactLink[] = [
-    { label: about.github, href: siteConfig.links.github },
-    { label: about.linkedin, href: siteConfig.links.linkedin },
-    { label: about.velog, href: siteConfig.links.velog },
+    { label: about.github, href: siteConfig.links.github, icon: Github },
+    { label: about.linkedin, href: siteConfig.links.linkedin, icon: Linkedin },
+    { label: about.velog, href: siteConfig.links.velog, icon: BookOpen },
   ]
 
   return (
@@ -75,15 +77,17 @@ export function ContactSection() {
         </div>
 
         <ul className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-medium text-muted-foreground">
-          {links.map((link) => (
-            <li key={link.label}>
+          {links.map(({ label, href, icon: Icon }) => (
+            <li key={label}>
               <a
-                href={link.href}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn('-my-1 inline-block py-1 underline-offset-4', linkStyle, focusRing)}
+                // 밑줄은 글자에만 그려진다. 아이콘과 간격(gap)에는 글자가 없어 생기지 않는다(TONE-6).
+                className={cn('-my-1 inline-flex items-center gap-2 py-1 underline-offset-4', linkStyle, focusRing)}
               >
-                {link.label}
+                <Icon aria-hidden="true" className="size-4" />
+                {label}
               </a>
             </li>
           ))}

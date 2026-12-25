@@ -105,3 +105,13 @@
 ## 싣지 않는 것
 
 `01-2026-12-update.md`의 "싣지 않는 것"과 같다. 캐릭터는 사용자 본인의 것만 쓴다(스타티 캐릭터와 채널 로고는 여전히 싣지 않는다).
+
+## Contact 링크에 아이콘 (2026-12-25)
+
+**TONE-6** 사용자: Contact 아래의 GitHub · LinkedIn · Velog 글자 링크에 로고를 넣는다. 위치는 `components/organisms/contact-section.tsx`.
+
+- 각 링크의 글자 앞에 아이콘을 둔다. GitHub은 `lucide-react`의 `Github`, LinkedIn은 `Linkedin`, Velog는 푸터와 같은 `BookOpen`을 쓴다(Velog 로고는 저장소에 없다. 새 로고는 사용자가 내려받기를 승인한 뒤에만 넣는다). 새 의존성은 넣지 않는다.
+- 아이콘은 16px(`size-4`), 글자와의 간격은 `gap-2`, 장식이므로 `aria-hidden`을 단다. 링크 이름(글자)은 그대로 둔다.
+- 밑줄은 글자에만 생기고 아이콘에는 생기지 않게 한다. hover와 초점 표시(`linkStyle`, `focusRing`)는 지금 방식을 유지한다.
+- 누르는 영역은 지금보다 줄지 않는다(`05-responsive.md`의 글자 링크 기준). 320px에서 세 링크가 넘치지 않고 줄바꿈되거나 한 줄에 선다.
+- 문구는 바뀌지 않으므로 사전(ko/en)은 건드리지 않는다.
