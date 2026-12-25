@@ -105,6 +105,10 @@ export interface Dictionary {
       improvements: string;
       lessons: string;
     };
+    /** 상세 모달의 Follow-up 구역 맨 위 안내 문단(FOLLOW-3). */
+    followUp: {
+      note: string;
+    };
     /** 상세 모달(MODAL-1)에서 새로 쓰는 문구. */
     modal: {
       close: string;

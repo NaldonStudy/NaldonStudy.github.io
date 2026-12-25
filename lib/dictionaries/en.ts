@@ -171,6 +171,9 @@ export const en: Dictionary = {
       improvements: 'Improvements',
       lessons: 'Lessons Learned',
     },
+    followUp: {
+      note: 'After the project ended (December 2026), I went back through the code with an AI coding agent, including parts I had not worked on. Each issue was first reproduced with a test, then fixed and reviewed by a separate agent. None of this has been verified against a production environment or the real databases.',
+    },
     modal: {
       close: 'Close',
       problem: 'Problem',

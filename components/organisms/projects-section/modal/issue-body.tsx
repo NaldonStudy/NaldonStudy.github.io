@@ -56,9 +56,10 @@ function CaseThread({ index, challenge }: { index: number; challenge: Project['d
 /**
  * 이슈 본문. 문서 순서는 좁은 화면 기준(Description → Activity → Features → Goals)이고,
  * lg 이상에서는 Goals와 Features가 Activity보다 앞에 온다. 옮겨지는 구역에는 초점 받는 요소가 없다.
+ * Follow-up은 어느 폭에서나 Retrospective 다음, Attachments 앞이다.
  */
 export function IssueBody({ project }: { project: Project }) {
-  const { problem } = useI18n().dict.projects
+  const { problem, followUp } = useI18n().dict.projects
   const { details } = project
   const { improvements, lessonsLearned } = details.retrospective
 
@@ -102,8 +103,19 @@ export function IssueBody({ project }: { project: Project }) {
         </div>
       </IssueSection>
 
+      {details.followUp && details.followUp.cases.length > 0 && (
+        <IssueSection title={ISSUE_WORDS.followUp} className="lg:order-5">
+          <p className="max-w-prose text-[15px] leading-7 text-muted-foreground text-pretty break-keep">{followUp.note}</p>
+          <ol className="mt-7 space-y-7">
+            {details.followUp.cases.map((item, index) => (
+              <CaseThread key={item.problem} index={index} challenge={item} />
+            ))}
+          </ol>
+        </IssueSection>
+      )}
+
       {details.screenshots && details.screenshots.length > 0 && (
-        <IssueSection title={ISSUE_WORDS.attachments} className="lg:order-5">
+        <IssueSection title={ISSUE_WORDS.attachments} className="lg:order-6">
           <Attachments screenshots={details.screenshots} />
         </IssueSection>
       )}

@@ -41,6 +41,13 @@ export interface Project {
       improvements: string[]
       lessonsLearned: string[]
     }
+    /** 프로젝트가 끝난 뒤 다시 점검하며 고친 내용(FOLLOW-1). 없으면 구역을 그리지 않는다. */
+    followUp?: {
+      cases: {
+        problem: string
+        solution: string
+      }[]
+    }
     screenshots?: Screenshot[]
   }
 }
@@ -358,6 +365,26 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
           '동료들에게 기술적 가이드를 제공하며 아키텍처 설계와 코드 품질 관리의 중요성을 깊이 체감',
         ],
       },
+      followUp: {
+        cases: [
+          {
+            problem: '채팅 요청이 트랜잭션 안에서 AI 서비스 응답을 기다려, 응답이 오거나 제한 시간(10분)이 지날 때까지 DB 커넥션을 쥐고 있었습니다. AI 서비스가 느려지면 커넥션 풀이 바닥날 수 있는 구조였습니다.',
+            solution: 'DB 작업을 짧은 트랜잭션으로 나누고 외부 호출을 트랜잭션 밖으로 옮겼습니다. 일반 호출의 제한 시간은 스트림용과 분리했습니다(20초). 풀 크기 1인 테스트에서 고치기 전에는 다른 조회가 커넥션을 얻지 못했고, 고친 뒤에는 대기 중 점유 커넥션이 0입니다.',
+          },
+          {
+            problem: '토론을 다시 시작하면 이전 스레드가 오지 않을 입력을 기다리며 남았고, 비동기 함수 안의 블로킹 대기가 이벤트 루프를 막았습니다.',
+            solution: '토론 실행 하나의 상태를 묶어 종료 신호를 보내도록 하고 블로킹 대기를 없앴습니다. 응답 없는 스트림 5개를 연 테스트에서 이벤트 루프 지연(중앙값)이 약 4초에서 약 0.01초로 줄었습니다.',
+          },
+          {
+            problem: '최종 코드에서 AI 토론의 검색(RAG)은 실행되지만 결과가 라이브러리가 무시하는 인자로 넘어가 모델 요청에 포함되지 않았습니다.',
+            solution: '검색 결과를 요청 단위 메시지로 붙여 대화 기록에는 쌓이지 않게 고치고, 모델 호출 직전의 요청을 검사하는 테스트로 확인했습니다.',
+          },
+          {
+            problem: '모델이 만든 SQL을 검사 없이 실행했습니다.',
+            solution: '처음에는 토큰 단위로 검사했지만 별도 에이전트의 검토에서 우회가 두 차례 발견되어, PostgreSQL 파서의 구문 트리로 허용한 테이블과 함수의 단일 조회만 실행하도록 다시 썼습니다. 이 검사는 피해 범위를 줄이는 장치입니다. 근본 방어는 읽기 전용 DB 계정이며, 그 설정은 이번 변경에 포함하지 않았습니다.',
+          },
+        ],
+      },
       screenshots: [
         { src: '/assets/projects/dollarinsight/splash.webp', description: '실시간 데이터 기반의 지능형 기업 분석 메인 화면' },
         { src: '/assets/projects/dollarinsight/stock-chart.webp', description: '다양한 보조지표와 함께 제공되는 상세 주가 차트' },
@@ -409,6 +436,22 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
           'AI 모델 응답의 안정성을 높이기 위한 파이프라인 고도화 기법 습득',
           'WebClient(WebFlux)로 외부 API를 호출하며 비동기 논블로킹 통신 방식을 경험',
           '복잡한 비즈니스 로직(슬롯 관리, 거래 분류)의 도메인 모델링 경험',
+        ],
+      },
+      followUp: {
+        cases: [
+          {
+            problem: '60초 거래 동기화가 전체 사용자의 계좌를 트랜잭션 하나로 차례로 처리해, 금융망과 GPT 응답을 기다리는 동안 DB 커넥션과 행 잠금을 쥐고 있었습니다. 프로젝트 중에는 격리 수준을 낮춰 락 문제를 완화했지만 원인은 남아 있었고, 계좌 하나의 오류로 전체가 롤백되는 구조였습니다.',
+            solution: '외부 호출을 트랜잭션 밖으로 옮기고, 계좌 단위의 짧은 트랜잭션과 동시 실행 상한(8)을 둔 병렬 처리로 바꿨습니다. 가짜 금융망 서버 기준(응답 100ms 가정, 계좌 40개)으로 동기화 1회가 약 5.1초에서 약 0.6초로 줄었고, 한 계좌의 실패가 다른 계좌를 막지 않는 것을 테스트로 고정했습니다.',
+          },
+          {
+            problem: '거래 두 건을 서로 반대 방향의 슬롯으로 동시에 옮기면 두 요청이 슬롯 행을 반대 순서로 잠가 교착될 수 있었고, 동시에 수정하면 지출금액이 덮어써질 수 있었습니다. 서로 다른 사용자가 슬롯을 반대 순서로 편성할 때도, 모든 사용자가 함께 쓰는 슬롯 종류 행에서 같은 일이 생길 수 있었습니다.',
+            solution: '두 스레드의 실행 순서를 통제한 테스트로 교착과 갱신 유실을 먼저 재현했습니다. 계좌 안의 변경은 계좌 행을 먼저 잠가 직렬화하고, 함께 쓰는 행은 원자적 UPDATE와 일정한 잠금 순서로 바꿨습니다. 내장 DB(H2) 기준이며 MySQL로는 검증하지 않았습니다.',
+          },
+          {
+            problem: '계좌의 주인만 확인하고 함께 넘어온 거래와 슬롯이 그 계좌 것인지는 확인하지 않아 다른 계좌의 데이터에 접근할 수 있었고, PIN 실패 횟수는 예외와 함께 롤백되어 PIN 잠금이 걸리지 않았습니다.',
+            solution: '대상의 소속까지 확인하도록 고치고, 실패 기록이 롤백되지 않게 했습니다. 각각 고치기 전에는 실패하는 테스트로 고정했습니다.',
+          },
         ],
       },
       screenshots: [
@@ -468,6 +511,18 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
           'Redis 자료구조(Hash, Sorted Set, Strings)로 위치와 순위, 접속 상태를 저장하며 실시간 데이터 처리 방식을 경험',
           '비트마스크 기법을 활용하여 복잡한 비즈니스 로직(일정 조율)을 데이터 친화적으로 단순화하는 통찰력 확보',
           '같은 SFU라도 미디어 서버(Kurento, Mediasoup)에 따라 달라지는 성능을 지표로 직접 검증하며 시스템 아키텍처 결정이 성능에 미치는 영향을 깊이 이해',
+        ],
+      },
+      followUp: {
+        cases: [
+          {
+            problem: '순위를 Redis Sorted Set에 저장하고도 읽을 때 순서 없는 집합에 담아 순서가 사라졌고, 조회 방향은 점수 기준과 반대였으며, 화면에서는 순위와 참가자 이름이 어긋나 있었습니다.',
+            solution: '순서를 보존해 읽도록 바꾸고 점수 규칙을 한곳에 모았습니다. 도착자는 도착한 순서대로 맨 위에, 이동 중인 참가자는 진행률 순으로 둡니다. 이동 중 기준은 남은 거리와 진행률 중 진행률을 유지했습니다. 남은 거리로 줄을 세우면 멀리서 출발한 사람이 계속 아래에 머물기 때문입니다. 화면은 서버가 준 순서로 순위를 매기고 이름은 참가자 번호로 찾습니다. 백엔드 변경은 Redis 없이 도는 단위 테스트로 검증했습니다.',
+          },
+          {
+            problem: '방을 나가도 순위 데이터를 지우지 않아 나간 참가자가 순위에 계속 남았고, 참가할 때의 Redis 반영과 순위 전송은 DB 커밋 전에 실행됐습니다.',
+            solution: '퇴장과 방 삭제 때 순위 데이터를 정리하고, Redis 반영과 전송을 커밋 뒤로 옮겨 커밋이 실패했는데 순위만 바뀌는 일이 없게 했습니다. 순위 변경과 합쳐 단위 테스트 30개로 검증했습니다.',
+          },
         ],
       },
       screenshots: [
@@ -685,6 +740,26 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
           'Came to deeply appreciate the importance of architecture design and code quality management while giving colleagues technical guidance',
         ],
       },
+      followUp: {
+        cases: [
+          {
+            problem: 'Chat requests waited for the AI service inside a transaction, holding a DB connection until the response arrived or the 10-minute timeout passed. If the AI service slowed down, the connection pool could run dry.',
+            solution: 'The DB work was split into short transactions and the external call moved outside them. Regular calls now have their own timeout (20s), separate from the stream. In a test with a pool of one, other queries could not get a connection before the fix; after it, no connection is held while waiting.',
+          },
+          {
+            problem: 'Restarting a debate left the previous thread waiting for input that would never come, and a blocking wait inside an async function stalled the event loop.',
+            solution: 'Each debate run now keeps its state together so it can be signaled to stop, and the blocking wait was removed. In a test with five idle streams open, the median event-loop delay dropped from about 4s to about 0.01s.',
+          },
+          {
+            problem: "In the final code the debate flow's retrieval (RAG) step ran, but its results were passed in an argument the library ignores, so they never reached the model request.",
+            solution: 'The results are now attached as a per-request message so they do not pile up in the conversation history, confirmed by a test that inspects the request right before the model call.',
+          },
+          {
+            problem: 'SQL generated by the model was executed without any check.',
+            solution: 'It started as a token-level check, but a separate agent\'s review found bypasses twice, so it was rewritten on top of the PostgreSQL parser\'s syntax tree: only a single query over allowed tables and functions runs. This check limits the damage. The real defense is a read-only DB account, which is not part of this change.',
+          },
+        ],
+      },
       screenshots: [
         { src: '/assets/projects/dollarinsight/splash.webp', description: 'Main screen for intelligent company analysis based on real-time data' },
         { src: '/assets/projects/dollarinsight/stock-chart.webp', description: 'Detailed stock price chart with various technical indicators' },
@@ -736,6 +811,22 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
           'Learned techniques for refining the pipeline to make AI model responses more stable',
           'Learned how asynchronous non-blocking communication works by calling external APIs with WebClient (WebFlux)',
           'Gained experience in domain modeling for complex business logic (slot management, transaction classification)',
+        ],
+      },
+      followUp: {
+        cases: [
+          {
+            problem: 'The 60-second transaction sync processed every user\'s accounts one by one inside a single transaction, holding a DB connection and row locks while it waited for the financial network and GPT. During the project the lock issue was eased by lowering the isolation level, but the cause remained, and one failing account would roll back the whole run.',
+            solution: 'External calls were moved outside the transaction, and the sync now runs short per-account transactions in parallel with a concurrency cap of 8. Against a fake financial-network server (assuming 100ms responses, 40 accounts), one sync went from about 5.1s to about 0.6s, and tests pin that one account\'s failure no longer blocks the others.',
+          },
+          {
+            problem: 'Moving two transactions to each other\'s slots at the same time could make the two requests lock the slot rows in opposite order and deadlock, and concurrent edits could overwrite the spent amount. The same could happen on the slot-type rows shared by all users when two users set up slots in opposite order.',
+            solution: 'The deadlock and the lost updates were first reproduced with tests that control the order of two threads. Changes within an account now lock the account row first so they run one at a time, and the shared rows use atomic UPDATEs with a consistent lock order. This was verified on an embedded DB (H2), not on MySQL.',
+          },
+          {
+            problem: 'Only the account\'s owner was checked, not whether the transaction or slot passed along belonged to that account, so data in another account could be reached. PIN failure counts were rolled back together with the exception, so the PIN lockout never triggered.',
+            solution: 'The target rows are now checked to belong to the account, and the failure record survives the rollback. Each fix is pinned by a test that fails on the old code.',
+          },
         ],
       },
       screenshots: [
@@ -795,6 +886,18 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
           'Stored locations, rankings, and online status in Redis data structures (Hash, Sorted Set, Strings) and learned how real-time data is handled',
           'Gained insight into simplifying complex business logic (scheduling) into a data-friendly form with bitmasks',
           'Verified with metrics how performance differs between media servers (Kurento, Mediasoup) even within the same SFU model, and gained a deep understanding of how system architecture decisions affect performance',
+        ],
+      },
+      followUp: {
+        cases: [
+          {
+            problem: 'Rankings were stored in a Redis Sorted Set but read into an unordered set, so the order was lost. The read direction was also the opposite of the scoring order, and on screen the ranks and participant names did not match.',
+            solution: 'The read now preserves order, and the scoring rules live in one place. Arrived participants come first in order of arrival, and those still on the way are ordered by progress. Between remaining distance and progress, progress was kept, because ordering by remaining distance keeps anyone who started far away at the bottom. The screen now ranks in the order the server sends and looks up names by participant ID. The backend changes were verified with unit tests that run without Redis.',
+          },
+          {
+            problem: 'Leaving a room did not clear the ranking data, so participants who left stayed in the ranking, and on joining, the Redis update and ranking broadcast ran before the DB commit.',
+            solution: 'Ranking data is now cleaned up when someone leaves or a room is deleted, and the Redis update and broadcast run after the commit, so the ranking can no longer change when the commit fails. Together with the ranking changes, this is covered by 30 unit tests.',
+          },
         ],
       },
       screenshots: [

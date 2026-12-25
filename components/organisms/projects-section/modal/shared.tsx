@@ -11,6 +11,7 @@ export const ISSUE_WORDS = {
   features: 'Features',
   activity: 'Activity',
   retrospective: 'Retrospective',
+  followUp: 'Follow-up',
   attachments: 'Attachments',
   details: 'Details',
   status: 'Status',
