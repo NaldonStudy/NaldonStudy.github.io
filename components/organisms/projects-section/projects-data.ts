@@ -490,8 +490,8 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
       ],
       challenges: [
         {
-          problem: 'OpenVidu v2(Kurento 기반 SFU) 사용 시 4인 이상 화상 통화에서 서버 CPU 점유율이 500%를 넘는 과부하 발생',
-          solution: 'Mediasoup 기반 SFU로 전환하여 6인 동시 통화 기준 CPU 점유율을 49% 절감(258%대로 안정화)하고 평균 지연 시간을 50% 단축',
+          problem: 'OpenVidu v2(Kurento 기반 SFU) 사용 시 4인 이상 화상 통화에서 서버 CPU 사용량이 크게 늘어 과부하 발생',
+          solution: 'Mediasoup 기반 SFU로 전환하여 6인 동시 통화 기준 CPU 사용량을 49% 절감하고 평균 지연 시간을 50% 단축, 메모리 사용량도 7% 감소',
         },
         {
           problem: '실시간 위치 공유 시 참여자마다 10초 주기로 계속 올라오는 위치 데이터를 DB에 직접 저장할 경우 병목 발생 우려',
@@ -870,8 +870,8 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
       ],
       challenges: [
         {
-          problem: 'With OpenVidu v2 (a Kurento-based SFU), server CPU usage exceeded 500% in video calls with four or more participants, overloading the server',
-          solution: 'Switched to a Mediasoup-based SFU, cutting CPU usage by 49% (stabilizing around 258%) and average latency by 50% in six-person calls',
+          problem: 'With OpenVidu v2 (a Kurento-based SFU), server CPU usage rose sharply in video calls with four or more participants, overloading the server',
+          solution: 'Switched to a Mediasoup-based SFU, cutting CPU usage by 49%, average latency by 50%, and memory usage by 7% in six-person calls',
         },
         {
           problem: 'With real-time location sharing, each participant keeps sending location data every 10 seconds, and saving it directly to the DB risked creating a bottleneck',

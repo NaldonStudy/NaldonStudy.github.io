@@ -51,7 +51,7 @@
 | 13기 수상 | 공통 프로젝트도 우수상을 받았다 | Promise Now에 `award` 추가(ko `삼성 청년 SW·AI 아카데미 공통 프로젝트 우수상`). 특화(Wallet Slot) 수상은 기존대로 둔다 |
 | 갤러리의 기수 | 사용자는 13기다 | 런치 어택과 대전 투어 영상의 `11기`를 `13기`로 |
 | Dollar Insight의 Resilience4j | 도입하지 않았다 | 한 일처럼 읽히던 문장을 앞으로 필요한 일로 바꿈 |
-| Promise Now의 507ms → 258ms | 서버 부하가 아니라 지연 시간이다 | `지연 시간을 507ms에서 258ms로 49% 단축`으로 합침. 겹치던 `50% 단축`은 뺌 (2026-12-24 COPY-E8로 대체: README 기준으로 258은 CPU 점유율이다) |
+| Promise Now의 507ms → 258ms | 서버 부하가 아니라 지연 시간이다 | `지연 시간을 507ms에서 258ms로 49% 단축`으로 합침. 겹치던 `50% 단축`은 뺌 (2026-12-24 COPY-E8로 대체: README 기준으로 258은 CPU 점유율이다. 2026-12-26 COPY-E11: 이 절대값은 더 쓰지 않고 비율만 남긴다) |
 | 노래로 답해줘 | 서비스를 종료했다 | `서비스 종료, … 이전 검토 필요`로 |
 | 포트폴리오의 렌더링 부하 | `약`을 뺀다 | `50% 이상` |
 | 밋업 인터뷰 #1 | 교육생 대표로 인터뷰를 받았다 | `교육생 대표로 참여한 인터뷰` |
@@ -110,14 +110,40 @@
 
 ## Promise Now 화상 통화 수치를 README에 맞춤 (2026-12-24)
 
-**COPY-E8** 사용자: Promise Now의 수치는 프로젝트 README가 기준이다. 원문은 PromiseNow 저장소 `README.md`의 "경량 순수 WebRTC SFU (mediasoup) 채택을 통한 서버 부하 절감" 절(기존 한계, 최적화, 성과 세 줄)이다. README에 따르면 258은 지연 시간(ms)이 아니라 서버 CPU 점유율(%)이고(전환 전은 `500%를 상회`로만 적혀 있고 507이라는 숫자는 README에 없다), 지연 시간은 따로 50% 줄었다. 그래서 위 "사실 확인" 표의 `507ms → 258ms는 지연 시간` 행과 COPY-E7의 화상 통화 problem, solution 행은 이 표로 바꾼다. 위치는 `components/organisms/projects-section/projects-data.ts`이고, ko와 en을 함께 고친다. 표의 문장을 그대로 쓴다.
+**COPY-E8** 사용자: Promise Now의 수치는 프로젝트 README가 기준이다. 원문은 PromiseNow 저장소 `README.md`의 "경량 순수 WebRTC SFU (mediasoup) 채택을 통한 서버 부하 절감" 절(기존 한계, 최적화, 성과 세 줄)이다. README에 따르면 258은 지연 시간(ms)이 아니라 서버 CPU 점유율(%)이고(전환 전은 `500%를 상회`로만 적혀 있고 507이라는 숫자는 README에 없다), 지연 시간은 따로 50% 줄었다. 그래서 위 "사실 확인" 표의 `507ms → 258ms는 지연 시간` 행과 COPY-E7의 화상 통화 problem, solution 행은 이 표로 바꾼다. 위치는 `components/organisms/projects-section/projects-data.ts`이고, ko와 en을 함께 고친다. 표의 문장을 그대로 쓴다. (2026-12-26 COPY-E11: 자료마다 CPU 절대값의 단위 표기가 달라, 위에서 258을 점유율(%)로 단정한 것은 더 따르지 않는다. 절대값은 싣지 않고 비율만 남긴다.)
 
 | 항목 | README 원문 | 반영 |
 |---|---|---|
-| Promise Now, 화상 통화 challenge의 problem | `OpenVidu v2(Kurento Media Server 기반 SFU) … 4인 이상 다자간 화상 통화 시 서버 CPU 점유율이 500%를 상회하며 과부하가 발생` | ko `OpenVidu v2(Kurento 기반 SFU) 사용 시 4인 이상 화상 통화에서 서버 CPU 점유율이 500%를 넘는 과부하 발생` / en `With OpenVidu v2 (a Kurento-based SFU), server CPU usage exceeded 500% in video calls with four or more participants, overloading the server` |
-| Promise Now, 화상 통화 challenge의 solution | `6인 동시 통화 기준 CPU 점유율 49% 절감 (258% 대역 안정화) 및 평균 지연 시간 50% 단축` | ko `Mediasoup 기반 SFU로 전환하여 6인 동시 통화 기준 CPU 점유율을 49% 절감(258%대로 안정화)하고 평균 지연 시간을 50% 단축` / en `Switched to a Mediasoup-based SFU, cutting CPU usage by 49% (stabilizing around 258%) and average latency by 50% in six-person calls` |
+| Promise Now, 화상 통화 challenge의 problem | `OpenVidu v2(Kurento Media Server 기반 SFU) … 4인 이상 다자간 화상 통화 시 서버 CPU 점유율이 500%를 상회하며 과부하가 발생` | ko `OpenVidu v2(Kurento 기반 SFU) 사용 시 4인 이상 화상 통화에서 서버 CPU 점유율이 500%를 넘는 과부하 발생` / en `With OpenVidu v2 (a Kurento-based SFU), server CPU usage exceeded 500% in video calls with four or more participants, overloading the server` (2026-12-26 COPY-E11로 대체: CPU 절대값을 뺌) |
+| Promise Now, 화상 통화 challenge의 solution | `6인 동시 통화 기준 CPU 점유율 49% 절감 (258% 대역 안정화) 및 평균 지연 시간 50% 단축` | ko `Mediasoup 기반 SFU로 전환하여 6인 동시 통화 기준 CPU 점유율을 49% 절감(258%대로 안정화)하고 평균 지연 시간을 50% 단축` / en `Switched to a Mediasoup-based SFU, cutting CPU usage by 49% (stabilizing around 258%) and average latency by 50% in six-person calls` (solution은 2026-12-26 COPY-E10으로 대체: 메모리 수치 추가. 다시 COPY-E11로 대체: CPU 절대값을 뺌) |
 
 그대로 두는 것: README는 OpenVidu를 "초기 검토한"이라고 적지만 사용자가 실제로 썼다고 답했으므로 `사용 시`를 유지한다. 배운 점과 기능 목록의 Mediasoup 문장은 COPY-E7 그대로 둔다. `ms` 단위의 507, 258 표기는 사이트 어디에도 남기지 않는다.
+
+## Promise Now 화상 통화 solution에 메모리 수치 추가 (2026-12-26)
+
+**COPY-E10** 사용자: 메모리 사용량 7% 감소는 CPU, 지연 시간과 같은 6인 통화 부하 테스트에서 잰 값이므로 넣는다(2026-12-26). 이 수치는 README에 없다. 출처는 사용자의 말과 제출용 덱의 「Promise Now - 2」 슬라이드(`메모리 사용량도 7% 감소`, 같은 슬라이드의 비교 표에 메모리 효율 1.08배)이다. COPY-E8의 "README가 기준"에서 이 수치 하나만 예외로 둔다. 위치는 `components/organisms/projects-section/projects-data.ts`의 `promise-now` 첫 번째 challenge의 solution이고, ko와 en을 함께 고친다. 표의 문장을 그대로 쓴다. 다른 문장과 줄 수, 순서는 바꾸지 않는다.
+
+| 항목 | ko | en |
+|---|---|---|
+| Promise Now, 화상 통화 challenge의 solution | `Mediasoup 기반 SFU로 전환하여 6인 동시 통화 기준 CPU 점유율을 49% 절감(258%대로 안정화)하고 평균 지연 시간을 50% 단축, 메모리 사용량도 7% 감소` | `Switched to a Mediasoup-based SFU, cutting CPU usage by 49% (stabilizing around 258%), average latency by 50%, and memory usage by 7% in six-person calls` (2026-12-26 COPY-E11로 대체: CPU 절대값을 뺌) |
+
+## Promise Now 화상 통화에서 CPU 절대값을 뺌 (2026-12-26)
+
+**COPY-E11** 사용자: "사이트도 빼 줘"(2026-12-26). 제출용 덱에서 Promise Now의 CPU 절대값(`500%` 초과, `258%`대)을 뺐고, 사이트도 같은 표현으로 맞춘다. 이유: 자료마다 CPU 절대값의 단위 표기가 달라, 어느 단위로도 맞는 비율(49%)만 남긴다. 덱의 비교 차트는 항목 이름이 "CPU 사용량"이고 축이 "CPU 시간"이라 지연 시간이 아니라 CPU 값이며, 줄어든 비율은 49%와 맞는다(메인 세션이 차트를 보고 확인). 지연 시간 50%는 README의 별도 항목이다(COPY-E8). 평균 지연 시간 50%, 메모리 사용량 7%, 6인 동시 통화 기준은 그대로 둔다. COPY-E8의 problem, solution 행과 COPY-E10의 solution 행은 이 표로 바꾼다. 위치는 `components/organisms/projects-section/projects-data.ts`의 `promise-now` 첫 번째 challenge의 problem과 solution이고, ko와 en을 함께 고친다. 표의 문장을 그대로 쓴다. 다른 문장과 줄 수, 순서는 바꾸지 않는다.
+
+| 위치 | ko | en |
+|---|---|---|
+| Promise Now, 화상 통화 challenge의 problem | `OpenVidu v2(Kurento 기반 SFU) 사용 시 4인 이상 화상 통화에서 서버 CPU 사용량이 크게 늘어 과부하 발생` | `With OpenVidu v2 (a Kurento-based SFU), server CPU usage rose sharply in video calls with four or more participants, overloading the server` |
+| Promise Now, 화상 통화 challenge의 solution | `Mediasoup 기반 SFU로 전환하여 6인 동시 통화 기준 CPU 사용량을 49% 절감하고 평균 지연 시간을 50% 단축, 메모리 사용량도 7% 감소` | `Switched to a Mediasoup-based SFU, cutting CPU usage by 49%, average latency by 50%, and memory usage by 7% in six-person calls` |
+
+- ko는 `점유율`을 `사용량`으로 바꾼다. 단위(%)를 떠올리게 하는 말을 함께 뺀 것이다. en은 원래 `CPU usage`라 그대로다.
+- 남지 않아야 하는 표기: 고친 뒤 `components`와 `lib` 아래에 `500%`와 `258`이 없어야 한다(구현 뒤 검색에서 0건을 확인했다). COPY-E8이 정한 대로 ms 단위의 507, 258도 싣지 않는다.
+- 검사: `scripts/check-content.mjs`는 문장 내용을 보지 않는다. 문구가 표와 같은지와 위 표기가 남았는지는 diff와 검색으로 확인한다.
+- 완료 기준
+  - `projects-data.ts`의 이 변경이 ko 두 문장, en 두 문장뿐이고 표와 글자까지 같다.
+  - `components`와 `lib`에서 `500%`와 `258`을 찾으면 한 건도 나오지 않는다.
+  - `node scripts/check-content.mjs`, `npx pnpm@10 exec tsc --noEmit`, `npx pnpm@10 lint`, `npx pnpm@10 build`에서 기준선에 없던 실패가 없다.
+  - ko와 en의 Promise Now 상세 화면에서 첫 번째 문제 해결 사례가 새 문장으로 보인다.
 
 ## Follow-up 옆에서 부풀려 읽히는 기존 문장 세 곳 (2026-12-25)
 
