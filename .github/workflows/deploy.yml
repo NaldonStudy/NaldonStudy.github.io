@@ -54,6 +54,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      - name: Check content
+        run: node scripts/check-content.mjs
+
+      - name: Type check
+        run: pnpm exec tsc --noEmit
+
+      - name: Lint
+        run: pnpm lint
+
       - name: Build with Next.js
         run: pnpm build
         env:

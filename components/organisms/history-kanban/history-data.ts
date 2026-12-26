@@ -16,12 +16,14 @@ export interface HistoryCard {
 export interface HistoryColumn {
   epic: string
   period: string
+  current?: boolean
   cards: HistoryCard[]
 }
 
 const baseHistoryData: {
   epicId: string
   period: string
+  current?: boolean
   cards: {
     id: string
     type: 'Story' | 'Task'
@@ -34,9 +36,9 @@ const baseHistoryData: {
     epicId: 'core-engineering',
     period: '2019.03 ~ 2024.12',
     cards: [
-      { id: 'DH-101', type: 'Story', status: 'Done', period: '2019.03 ~ 2025.02', logo: '/assets/history/korea-univ-1-removebg.png' },
+      { id: 'DH-101', type: 'Story', status: 'Done', period: '2019.03 ~ 2025.02', logo: '/assets/history/korea-univ.webp' },
       { id: 'DH-102', type: 'Task', status: 'Done', period: '2023.03 ~ 2024.02' },
-      { id: 'DH-103', type: 'Task', status: 'Done', period: '2024.01 ~ 2024.08', logo: '/assets/history/korea-univ-1-removebg.png' },
+      { id: 'DH-103', type: 'Task', status: 'Done', period: '2024.01 ~ 2024.08', logo: '/assets/history/korea-univ.webp' },
       { id: 'DH-104', type: 'Task', status: 'Done', period: '2024.09 ~ 2024.12' },
     ],
   },
@@ -49,10 +51,18 @@ const baseHistoryData: {
   },
   {
     epicId: 'mentoring-scale-out',
-    period: '2026.01 ~ Present',
+    period: '2026.01 ~ 2026.12',
     cards: [
-      { id: 'DH-302', type: 'Story', status: 'In Progress', period: '2026.06 ~ Present', logo: '/assets/history/ssafy-blue.jpg' },
+      { id: 'DH-302', type: 'Story', status: 'Done', period: '2026.06 ~ 2026.12', logo: '/assets/history/ssafy-blue.jpg' },
       { id: 'DH-301', type: 'Story', status: 'Done', period: '2026.01 ~ 2026.06', logo: '/assets/history/ssafy-blue.jpg' },
+    ],
+  },
+  {
+    epicId: 'platform-research',
+    period: '2026.12 ~ Present',
+    current: true,
+    cards: [
+      { id: 'DH-401', type: 'Story', status: 'In Progress', period: '2026.12 ~ Present', logo: '/assets/history/ssafy-blue.jpg' },
     ],
   },
 ]
@@ -67,6 +77,7 @@ const koHistoryTranslation: HistoryTranslation = {
     'core-engineering': 'Core Engineering',
     'advanced-architecture': 'Advanced Architecture',
     'mentoring-scale-out': 'Mentoring & Scale-out',
+    'platform-research': 'Platform & Research',
   },
   cards: {
     'DH-101': {
@@ -74,9 +85,9 @@ const koHistoryTranslation: HistoryTranslation = {
       subtitle: '전자및정보공학과 (2019.03 ~ 2025.02)',
       content: '전자공학 전공을 통해 하드웨어와 소프트웨어의 통합적 엔지니어링 기반 구축',
       details: [
-        'HW 뿐만 아니라 AI, 컴퓨터 아키텍처 등 SW 수업 수강',
+        'HW뿐만 아니라 AI, 컴퓨터 아키텍처 등 SW 수업 수강',
         '디지털 논리 회로 및 임베디드 시스템 설계 역량 확보',
-        'C, Python의 다양한 프로그래밍 언어 및 알고리즘 학습'
+        'C, Python 등 다양한 프로그래밍 언어 및 알고리즘 학습'
       ],
       tags: ['CS기초', '전자정보공학', 'Academic'],
     },
@@ -86,7 +97,7 @@ const koHistoryTranslation: HistoryTranslation = {
       content: '교내 메타버스 학회 활동을 통한 SW 능력 향상',
       details: [
         'C#, Unity, Unreal Engine, Blender 등 다양한 메타버스 관련 학습',
-        '외부강사 초빙을 통한 SW 지식 향상',
+        '외부 강사 초빙을 통한 SW 지식 향상',
         '학회 내 스터디 진행 및 지식 공유'
       ],
       tags: ['Metaverse', 'C#', 'Unity', 'Collaboration'],
@@ -116,43 +127,56 @@ const koHistoryTranslation: HistoryTranslation = {
       tags: ['Internship', 'Business'],
     },
     'DH-201': {
-      title: '삼성청년 SW-AI 아카데미 13기 \nJAVA트랙 수료',
+      title: '삼성 청년 SW·AI 아카데미 13기 \nJava 트랙 수료',
       subtitle: '우수 수료 (2025.01 ~ 2025.12)',
-      content: '백엔드 및 인프라 심화 역량을 갖춘 개발자로 성장 및 커뮤니케이션(협업) 능력 향상.',
+      content: '백엔드 및 인프라 심화 역량을 갖춘 개발자로 성장 및 커뮤니케이션(협업) 능력 향상',
       details: [
         'SSAFY 공통 프로젝트 및 특화 프로젝트 연속 우수상 수상',
         'Docker, AWS 기반의 CI/CD 파이프라인 구축 및 운영',
-        'Java/SpringBoot 기반 고성능 서버 아키텍처 설계',
-        'CA(부반장) 활동 및 지역 간담회, 내부 축제 무대 참여 등 적극적인 참여도',
+        'Java/Spring Boot 기반 고성능 서버 아키텍처 설계',
+        'CA(부반장) 활동 및 지역 간담회, 내부 축제 무대 등에 적극적으로 참여',
       ],
       tags: ['Java', 'SpringBoot', 'MySQL', 'Docker', 'AWS'],
     },
     'DH-301': {
-      title: '삼성청년 SW-AI 아카데미 14기 \n실습코치',
+      title: '삼성 청년 SW·AI 아카데미 14기 \n실습코치',
       subtitle: 'SW Practice Coach (2026.01 ~ 2026.06)',
-      content: '교육생 대상 프로젝트 아키텍처 설계 멘토링 및 코드 리뷰 진행.',
+      content: '교육생 대상 프로젝트 아키텍처 설계 멘토링 및 코드 리뷰 진행',
       details: [
         '교육생들의 기술적 문제 해결(Troubleshooting) 지원 및 가이드',
-        '코드 퀄리티 향상을 위한 코드 리뷰 및 기술 멘토링 수행',
+        '코드 품질 향상을 위한 코드 리뷰 및 기술 멘토링 수행',
         '프로젝트 관리 노하우 및 협업 프로세스 전파',
         '실습 과제 설계 보조 및 기술적 가이드라인 제공',
         '기술 발표를 통한 지식 공유',
-        '교육생들의 학업 성취를 위한 멘탈케어',
+        '교육생들의 학업 성취를 위한 멘탈 케어',
       ],
       tags: ['Mentoring', 'CodeReview', 'Leadership', 'Architecture'],
     },
     'DH-302': {
-      title: '삼성청년 SW-AI 아카데미 15기 \n실습코치',
-      subtitle: 'SW Practice Coach (2026.06 ~ 현재)',
-      content: '기존 실습코치 역할을 지속 수행함과 동시에, 계약 연장으로 15기 실습코치 및 SSAFY 공식 유튜브 MC 역할 추가 수행.',
+      title: '삼성 청년 SW·AI 아카데미 15기 \n실습코치',
+      subtitle: 'SW Practice Coach (2026.06 ~ 2026.12)',
+      content: '14기에 이어 15기 실습코치로 교육생의 실습과 프로젝트를 지원하고, SSAFY 공식 유튜브 MC와 AI 캐릭터 피규어 개발을 함께 수행',
       details: [
-        '14기에 이어 계약 연장을 통해 15기 교육생 대상 전반적인 SW 실습, 코드 리뷰 및 아키텍처 멘토링 지속 수행',
+        '14기에 이어 15기 교육생 대상 전반적인 SW 실습, 코드 리뷰 및 아키텍처 멘토링 수행',
+        'SSAFY 공식 유튜브 촬영용 AI 음성 대화 피규어 「스타티」 프로토타입 개발 (2026.07 ~ 2026.11)',
         '기존 코칭 업무와 더불어 SSAFY 공식 유튜브 채널 MC 역할을 새롭게 맡아 주요 행사, 인터뷰 및 자치회 방송 콘텐츠 진행',
-        '교육생들의 기술적 문제 해결(Troubleshooting) 지원 및 가이드라인 지속 제공',
+        '교육생들의 기술적 문제 해결(Troubleshooting) 지원 및 가이드라인 제공',
         '프로젝트 관리 노하우, 협업 프로세스 전파 및 기술 세미나 진행',
-        '교육생들의 학업 성취와 성장을 돕기 위한 지속적인 멘탈케어 및 커리어 가이드',
+        '교육생들의 학업 성취와 성장을 돕기 위한 멘탈 케어 및 커리어 가이드',
       ],
-      tags: ['Mentoring', 'CodeReview', 'YouTubeMC', 'Leadership', 'Architecture'],
+      tags: ['Mentoring', 'CodeReview', 'YouTubeMC', 'AIoT', 'Leadership'],
+    },
+    'DH-401': {
+      title: 'SSAFY 연구팀 \n플랫폼 개발',
+      subtitle: '멀티캠퍼스 · SSAFY 연구팀 (2026.12 ~ 현재)',
+      content: 'SSAFY 연구팀에서 SSAFY 시스템과 플랫폼의 고도화, 신규 개발, 유지보수를 담당하고, 대외 방송 진행도 이어서 맡고 있음',
+      details: [
+        'SSAFY 시스템 및 플랫폼 고도화',
+        'SSAFY 시스템 및 플랫폼 신규 기능 개발과 유지보수',
+        '프로젝트 개발 관련 자료 리서치와 문서화, 월 단위 수행 내용 정리',
+        'SSAFY 공식 유튜브 채널 등 대외 방송 진행을 계속 담당',
+      ],
+      tags: ['Platform', 'Research', 'YouTubeMC', 'Maintenance', 'Documentation'],
     },
   },
 }
@@ -162,92 +186,106 @@ const enHistoryTranslation: HistoryTranslation = {
     'core-engineering': 'Core Engineering',
     'advanced-architecture': 'Advanced Architecture',
     'mentoring-scale-out': 'Mentoring & Scale-out',
+    'platform-research': 'Platform & Research',
   },
   cards: {
     'DH-101': {
       title: 'Korea University (Sejong)',
       subtitle: 'Electronic and Information Engineering (2019.03 ~ 2025.02)',
-      content: 'Built a foundation for integrated engineering of hardware and software through an Electronic Engineering major.',
+      content: 'Built a foundation in integrated hardware and software engineering through an Electronic Engineering major.',
       details: [
-        'Took SW classes such as AI and Computer Architecture in addition to HW',
-        'Acquired competencies in digital logic circuits and embedded system design',
-        'Learned various programming languages and algorithms including C and Python'
+        'Took software courses such as AI and Computer Architecture in addition to hardware courses',
+        'Built skills in digital logic circuit and embedded system design',
+        'Studied algorithms and various programming languages, including C and Python'
       ],
       tags: ['CS Basic', 'Electronic Info Engineering', 'Academic'],
     },
     'DH-102': {
       title: 'United Society Member',
       subtitle: 'Campus Metaverse Society (2023.03 ~ 2024.02)',
-      content: 'Improved SW capabilities through campus metaverse society activities.',
+      content: 'Improved software skills through campus metaverse society activities.',
       details: [
-        'Learned various metaverse-related topics such as C#, Unity, Unreal Engine, and Blender',
-        'Improved SW knowledge through invited external lecturers',
-        'Conducted studies and shared knowledge within the society'
+        'Studied a range of metaverse-related topics, including C#, Unity, Unreal Engine, and Blender',
+        'Improved software knowledge through lectures by invited external speakers',
+        'Ran study groups and shared knowledge within the society'
       ],
       tags: ['Metaverse', 'C#', 'Unity', 'Collaboration'],
     },
     'DH-103': {
-      title: 'Korea University AIVS Lab Undergraduate Intern',
+      title: 'Korea University AIVS Lab Undergraduate Researcher',
       subtitle: 'AI Vision System Lab (2024.01 ~ 2024.08)',
-      content: 'Practical research experience in artificial intelligence and computer vision systems.',
+      content: 'Gained practical research experience in artificial intelligence and computer vision systems.',
       details: [
-        'Learned AI knowledge through paper review and implementation',
-        'Participated in latest AI paper reviews and regular lab seminars',
+        'Learned about AI by reviewing and implementing papers',
+        'Reviewed recent AI papers and took part in regular lab seminars',
         'Managed internal lab projects and provided technical support',
-        'Shared knowledge through studies with lab members'
+        'Shared knowledge through study groups with lab members'
       ],
       tags: ['AI', 'ComputerVision', 'PyTorch'],
     },
     'DH-104': {
       title: '4IR EDU Intern',
-      subtitle: 'University Field Training (2024.09 ~ 2024.12)',
-      content: 'Experienced practical processes at a company specializing in 4th Industrial Revolution education.',
+      subtitle: 'University Field Placement (2024.09 ~ 2024.12)',
+      content: 'Experienced day-to-day work processes at a company specializing in 4th Industrial Revolution education.',
       details: [
-        'Improved basic abilities through development in a practical environment',
-        'Assisted in development of IT content for education and provided technical support',
-        'Strengthened business communication and team collaboration capabilities',
-        'Experienced and learned about various documentation tasks'
+        'Improved basic skills through development in a real work environment',
+        'Assisted in developing educational IT content and provided technical support',
+        'Strengthened business communication and team collaboration skills',
+        'Gained experience with and learned from various documentation tasks'
       ],
       tags: ['Internship', 'Business'],
     },
     'DH-201': {
-      title: 'SSAFY 13th Class JAVA Track',
-      subtitle: 'Excellence Award (2025.01 ~ 2025.12)',
-      content: 'Grown as a developer with advanced backend and infra competencies and improved communication (collaboration) skills.',
+      title: 'SSAFY 13th Class Java Track',
+      subtitle: 'Completed with Honors (2025.01 ~ 2025.12)',
+      content: 'Grew into a developer with advanced backend and infrastructure skills and improved communication (collaboration) skills.',
       details: [
-        'Won Excellence Awards consecutively in SSAFY Common and Specialized projects',
-        'Built and operated CI/CD pipelines based on Docker and AWS',
-        'Designed high-performance server architecture based on Java/SpringBoot',
-        'Actively participated as Class Vice President (CA) and in various campus events',
+        'Won consecutive Excellence Awards in the SSAFY Common and Specialized projects',
+        'Built and operated CI/CD pipelines with Docker and AWS',
+        'Designed high-performance server architecture with Java/Spring Boot',
+        'Served as class vice president (CA) and was active in regional meetings and on stage at an internal festival',
       ],
       tags: ['Java', 'SpringBoot', 'MySQL', 'Docker', 'AWS'],
     },
     'DH-301': {
       title: 'SSAFY 14th Class Practice Coach',
       subtitle: 'SW Practice Coach (2026.01 ~ 2026.06)',
-      content: 'Mentoring education trainees on project architecture design and conducting code reviews.',
+      content: 'Mentored trainees on project architecture design and conducted code reviews.',
       details: [
-        'Supported and guided trainees in technical problem solving (Troubleshooting)',
-        'Performed code reviews and technical mentoring to improve code quality',
-        'Disseminated project management know-how and collaboration processes',
-        'Assisted in designing practical assignments and provided technical guidelines',
+        'Supported and guided trainees in solving technical problems (Troubleshooting)',
+        'Conducted code reviews and technical mentoring to improve code quality',
+        'Shared project management know-how and collaboration processes',
+        'Assisted in designing practice assignments and provided technical guidelines',
         'Shared knowledge through technical presentations',
-        'Provided mental care for trainees\' academic achievement',
+        'Offered emotional support to help trainees succeed in their studies',
       ],
       tags: ['Mentoring', 'CodeReview', 'Leadership', 'Architecture'],
     },
     'DH-302': {
       title: 'SSAFY 15th Class Practice Coach',
-      subtitle: 'SW Practice Coach (2026.06 ~ Present)',
-      content: 'Continuously performing previous coaching duties while expanding roles as 15th class Practice Coach and official SSAFY YouTube MC through contract extension.',
+      subtitle: 'SW Practice Coach (2026.06 ~ 2026.12)',
+      content: 'Continued from the 14th class as Practice Coach for the 15th, supporting trainees in practice and projects while serving as an official SSAFY YouTube MC and developing an AI character figure.',
       details: [
-        'Continuously performing overall SW practice, code reviews, and architecture mentoring for 15th class trainees through contract extension',
-        'Newly assigned as an official SSAFY YouTube MC alongside existing coaching duties, hosting major events, interviews, and broadcast content',
-        'Providing continuous guidance and troubleshooting support for trainees\' technical challenges',
-        'Disseminating project management know-how, collaboration processes, and conducting technical seminars',
-        'Providing ongoing mental care and career guidance to support trainees\' academic achievement',
+        'Continued from the 14th class, providing overall software practice support, code reviews, and architecture mentoring for 15th class trainees',
+        'Developed a prototype of "Starty", an AI voice chat figure for filming the official SSAFY YouTube channel (2026.07 ~ 2026.11)',
+        'Took on a new role as an official SSAFY YouTube MC alongside existing coaching duties, hosting major events, interviews, and student council broadcasts',
+        'Supported trainees in solving technical problems (Troubleshooting) and provided guidelines',
+        'Shared project management know-how and collaboration processes, and held technical seminars',
+        'Offered emotional support and career guidance to help trainees succeed in their studies and grow',
       ],
-      tags: ['Mentoring', 'CodeReview', 'YouTubeMC', 'Leadership', 'Architecture'],
+      tags: ['Mentoring', 'CodeReview', 'YouTubeMC', 'AIoT', 'Leadership'],
+    },
+    'DH-401': {
+      title: 'SSAFY Research Team \nPlatform Development',
+      subtitle: 'Multicampus · SSAFY Research Team (2026.12 ~ Present)',
+      content: 'Responsible for enhancements, new development, and maintenance of SSAFY systems and platforms at the SSAFY Research Team, while continuing to host public broadcasts.',
+      details: [
+        'Enhancing SSAFY systems and platforms',
+        'Developing new features for SSAFY systems and platforms, and maintaining them',
+        'Researching and documenting project development materials, and compiling monthly work records',
+        'Continuing to host public broadcasts, including the official SSAFY YouTube channel',
+      ],
+      tags: ['Platform', 'Research', 'YouTubeMC', 'Maintenance', 'Documentation'],
     },
   },
 }
@@ -258,6 +296,7 @@ export const getHistoryData = (lang: Locale): HistoryColumn[] => {
   return baseHistoryData.map(epic => ({
     epic: translation.epics[epic.epicId],
     period: epic.period,
+    current: epic.current,
     cards: epic.cards.map(card => ({
       ...card,
       ...translation.cards[card.id]

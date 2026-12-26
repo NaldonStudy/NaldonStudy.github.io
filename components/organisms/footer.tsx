@@ -1,12 +1,19 @@
 'use client'
 
+import { useSyncExternalStore } from 'react'
 import { motion } from 'framer-motion'
-import { Github, Linkedin, Mail, Heart, BookOpen } from 'lucide-react'
+import { Github, Linkedin, Mail, BookOpen } from 'lucide-react'
 import { useI18n } from '@/hooks/use-i18n'
+
+// 연도는 방문한 해를 보여 준다. 정적 HTML에 빌드한 해를 넣으면 해가 바뀐 뒤 hydration이 어긋나므로,
+// HTML에서는 비워 두고 브라우저에서 채운다(PERF-6).
+const subscribeNever = () => () => {}
+const getVisitYear = (): number | null => new Date().getFullYear()
+const getServerYear = (): number | null => null
 
 export function Footer() {
   const { dict } = useI18n()
-  const currentYear = new Date().getFullYear()
+  const currentYear = useSyncExternalStore(subscribeNever, getVisitYear, getServerYear)
 
   return (
     <footer className="py-12 px-4 border-t border-border">
@@ -78,7 +85,7 @@ export function Footer() {
         >
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="-my-1 py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             ↑ {dict.footer.backToTop}
           </button>

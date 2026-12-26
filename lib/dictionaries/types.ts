@@ -1,9 +1,24 @@
 export type Locale = 'ko' | 'en';
 
+export interface SkillCategory {
+  category: string;
+  skills: {
+    name: string;
+    level: 1 | 2 | 3;
+    description: string;
+    icon: string;
+  }[];
+}
+
+export interface HeroProof {
+  label: string;
+  value: string;
+  detail: string;
+}
+
 export interface Dictionary {
   common: {
     themeChange: string;
-    loading: string;
   };
   nav: {
     about: string;
@@ -15,24 +30,30 @@ export interface Dictionary {
     github: string;
     linkedin: string;
     blog: string;
+    openMenu: string;
+    closeMenu: string;
   };
   hero: {
     typingSequence: string[];
+    eyebrow: string;
+    lead: string[];
+    /** 맺는 문장(LAND-8). lead 아래에 한 단계 크게 놓인다. */
+    closing: string;
+    proof: HeroProof[];
+    contact: string;
     profileBadge: string;
     profileAlt: string;
-    description1: string;
-    description2: string;
-    hashtags: string[];
-    motto: string;
-    mottoSub: string;
-    viewProfile: string;
     viewProjects: string;
   };
   about: {
     title: string;
     subtitle: string;
     name: string;
+    /** 이야기 문단(TONE-3). 이름 아래에 순서대로 놓인다. */
+    story: string[];
     profileAlt: string;
+    /** 슬라이더 점 버튼 라벨의 접두어. 뒤에 1부터 센 번호가 붙는다(예: "사진 1"). */
+    photoLabel: string;
     location: string;
     locationValue: string;
     education: string;
@@ -49,9 +70,17 @@ export interface Dictionary {
   history: {
     title: string;
     subtitle: string;
-    done: string;
-    inProgress: string;
-    todo: string;
+    responsibilities: string;
+  };
+  /** AI 구역(AI-5). lead와 notes.body의 원소 하나가 한 문단이다. */
+  ai: {
+    title: string;
+    subtitle: string;
+    lead: string[];
+    notes: {
+      title: string;
+      body: string[];
+    }[];
   };
   skills: {
     title: string;
@@ -59,46 +88,45 @@ export interface Dictionary {
     levels: {
       [key: number]: string;
     };
-    categories: {
-      category: string;
-      skills: {
-        name: string;
-        level: 1 | 2 | 3;
-        description: string;
-        icon: string;
-      }[];
-    }[];
+    categories: SkillCategory[];
   };
   projects: {
     title: string;
     subtitle: string;
-    viewDetail: string;
-    teamSize: string;
-    tabs: {
-      overview: string;
-      technical: string;
-      problem: string;
-      gallery: string;
+    /** 프로젝트 카드(CARD-3, CARD-4). github와 demo는 아이콘 링크의 aria-label이다. */
+    cards: {
+      solo: string;
+      github: string;
+      demo: string;
     };
-    overview: {
-      intro: string;
-      goals: string;
-      team: string;
-      teamSubtitle: string;
-    };
-    technical: {
-      stack: string;
-      features: string;
+    /** 인원 표기. {count} 자리에 숫자가 들어간다. 1이면 one, 그 밖은 other. */
+    teamSize: {
+      one: string;
+      other: string;
     };
     problem: {
-      challenges: string;
-      retrospective: string;
       improvements: string;
       lessons: string;
     };
-    gallery: {
-      screenshots: string;
-      viewOriginal: string;
+    /** 상세 모달의 Follow-up 구역 맨 위 안내 문단(FOLLOW-3). */
+    followUp: {
+      note: string;
+    };
+    /** 상세 모달(MODAL-1)에서 새로 쓰는 문구. */
+    modal: {
+      close: string;
+      problem: string;
+      solution: string;
+      award: string;
+      /** 팀 구성에서 본인 자리 표시. */
+      me: string;
+      demo: string;
+      video: string;
+      viewLarger: string;
+      previousScreen: string;
+      nextScreen: string;
+      previousProject: string;
+      nextProject: string;
     };
   };
   gallery: {

@@ -95,19 +95,24 @@ export function GallerySection() {
             <CarouselNext className="opacity-0 group-hover:opacity-100 transition-opacity" />
           </Carousel>
 
-          {/* Indicators */}
-          <div className="flex justify-center gap-2 mt-8">
+          {/* 점 버튼. 점은 작아도 누르는 영역은 24px이다(RESP-2). 좁은 폭에서 자리가 나도록 좌우 여백까지 쓴다. */}
+          <div className="-mx-12 -mb-2 mt-6 flex flex-wrap justify-center">
             {galleryData.map((_, index) => (
               <button
                 key={index}
                 onClick={() => api?.scrollTo(index)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  index === current 
-                    ? "bg-primary w-6" 
-                    : "bg-primary/20 hover:bg-primary/40"
-                }`}
+                className="group/dot inline-flex size-6 items-center justify-center rounded-full"
                 aria-label={`Go to slide ${index + 1}`}
-              />
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    index === current
+                      ? "bg-primary w-6"
+                      : "bg-primary/20 w-2 group-hover/dot:bg-primary/40"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

@@ -1,201 +1,177 @@
 'use client'
 
-import { useState, useEffect, memo } from 'react'
+import { useState, useEffect, Fragment } from 'react'
 import Image from 'next/image'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Mail, Github, Linkedin, BookOpen, MapPin, Calendar, GraduationCap, CheckCircle2 } from 'lucide-react'
-import { Card, CardContent } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 
 import { SectionHeader } from '@/components/atoms/section-header'
 import { SectionWrapper } from '@/components/atoms/section-wrapper'
-import { withBasePath } from '@/lib/utils'
+import { cn, withBasePath } from '@/lib/utils'
 import { useI18n } from '@/hooks/use-i18n'
 import { siteConfig } from '@/config/site'
 
-const InfoItem = memo(({
-  icon,
-  label,
-  value,
-  href,
-}: {
-  icon: React.ReactNode
-  label: string
-  value: string
-  href?: string
-}) => {
-  const content = (
-    <div className="flex items-center gap-4">
-      <div className="text-primary">{icon}</div>
-      <div>
-        <p className="text-xs text-muted-foreground">{label}</p>
-        <p className="text-sm font-medium text-foreground break-words">{value}</p>
+const SLIDE_INTERVAL_MS = 5000
+
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+
+/** 정보 목록 한 줄. 라벨은 작고 흐리게, 값은 본문 크기. 링크인 값은 밑줄로 구분하고, 메일 주소가 아니면 새 창으로 연다. */
+function InfoRow({ label, value, href }: { label: string; value: string; href?: string }) {
+  return (
+    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)] items-baseline gap-x-4 border-b border-border py-3">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="min-w-0 text-base text-foreground [overflow-wrap:anywhere]">
+        {href ? (
+          <a
+            href={href}
+            {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+            className={cn(
+              'inline-block rounded-sm underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary',
+              focusRing
+            )}
+          >
+            {value}
+          </a>
+        ) : (
+          value
+        )}
+      </dd>
+    </div>
+  )
+}
+
+/**
+ * 사진 슬라이더(TONE-1). 둥근 모서리와 가는 테두리만 두고, 전환은 opacity 페이드만 한다.
+ * 5초마다 넘기되 prefers-reduced-motion이면 자동 넘김을 멈춘다. 점을 누르면 그 사진부터 다시 센다.
+ */
+function PhotoSlider() {
+  const { dict } = useI18n()
+  const photos = siteConfig.profile.slider
+  const [current, setCurrent] = useState(0)
+  const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (prefersReducedMotion || photos.length < 2) return
+    const timer = setTimeout(() => {
+      setCurrent((prev) => (prev + 1) % photos.length)
+    }, SLIDE_INTERVAL_MS)
+    return () => clearTimeout(timer)
+  }, [current, prefersReducedMotion, photos.length])
+
+  return (
+    <div className="mx-auto w-full max-w-xs sm:max-w-sm md:mx-0 md:max-w-none">
+      <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-secondary">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={current}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.6, ease: 'easeInOut' }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={withBasePath(photos[current])}
+              alt={`${dict.about.profileAlt} ${current + 1}`}
+              fill
+              sizes="(min-width: 768px) 40vw, 384px"
+              className="object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* 점 버튼. 점은 작아도 누르는 영역은 24px이다. */}
+      <div className="mt-3 flex justify-center gap-1">
+        {photos.map((photo, index) => {
+          const isCurrent = index === current
+          return (
+            <button
+              key={photo}
+              type="button"
+              onClick={() => setCurrent(index)}
+              aria-label={`${dict.about.photoLabel} ${index + 1}`}
+              aria-current={isCurrent ? 'true' : undefined}
+              className={cn('group inline-flex size-6 items-center justify-center rounded-full', focusRing)}
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'size-2 rounded-full transition-colors',
+                  isCurrent ? 'bg-primary' : 'bg-foreground/25 group-hover:bg-foreground/50'
+                )}
+              />
+            </button>
+          )
+        })}
       </div>
     </div>
   )
+}
 
-  if (href) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block hover:bg-secondary/50 -mx-2 px-2 py-2 rounded-lg transition-colors"
-      >
-        {content}
-      </a>
-    )
-  }
-
-  return <div className="py-2">{content}</div>
-})
-InfoItem.displayName = 'InfoItem'
-
+/**
+ * About(TONE-1, TONE-2). md 이상에서 왼쪽 사진, 오른쪽 글. 그 미만에서는 사진이 위로 온다.
+ * 글은 카드 없이 이름과 역할 → 이야기 두 문단 → 정보 목록(dl) → 키워드 한 줄 순으로 흐른다.
+ * 등장은 섹션 내용 전체에 한 번의 짧은 페이드만 준다.
+ */
 export function AboutSection() {
   const { dict } = useI18n()
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % siteConfig.profile.slider.length)
-    }, 5000)
-
-    return () => clearInterval(timer)
-  }, [])
+  const { about } = dict
 
   return (
     <SectionWrapper id="about" className="snap-start">
-      <SectionHeader title={dict.about.title} subtitle={dict.about.subtitle} />
+      <SectionHeader title={about.title} subtitle={about.subtitle} />
 
-      <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
-          {/* Profile Image Slider */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex justify-center"
-          >
-            <div className="relative group">
-              <div className="w-64 h-64 md:w-80 md:h-80 rounded-3xl bg-gradient-to-br from-primary/20 via-background to-accent/20 p-1">
-                <div className="w-full h-full rounded-[1.4rem] bg-card overflow-hidden border border-border/50 relative">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={currentImageIndex}
-                      initial={{ opacity: 0, scale: 1.1 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.8, ease: "easeInOut" }}
-                      className="w-full h-full relative"
-                    >
-                      <Image
-                        src={withBasePath(siteConfig.profile.slider[currentImageIndex])}
-                        alt={`${dict.about.profileAlt} ${currentImageIndex + 1}`}
-                        fill
-                        className="object-cover"
-                        priority={currentImageIndex === 0}
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-                  
-                  {/* Slider Progress Indicator */}
-                  <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
-                    {siteConfig.profile.slider.map((_, index) => (
-                      <button
-                        key={index}
-                        onClick={() => setCurrentImageIndex(index)}
-                        className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                          index === currentImageIndex 
-                            ? "bg-white w-4" 
-                            : "bg-white/40 hover:bg-white/60"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/5 rounded-full -z-10 blur-2xl" />
-              <div className="absolute -top-4 -left-4 w-24 h-24 bg-accent/5 rounded-full -z-10 blur-2xl" />
-            </div>
-          </motion.div>
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4, ease: 'easeOut' }}
+        className="grid items-start gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16"
+      >
+        <PhotoSlider />
 
-          {/* Info Cards */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <Card className="border-border bg-card shadow-md dark:shadow-black/50 overflow-hidden">
-              <div className="h-1.5 bg-gradient-to-r from-primary to-accent" />
-              <CardContent className="p-8">
-                <div className="flex items-center justify-between mb-8">
-                  <h3 className="text-3xl font-bold text-foreground">{dict.about.name}</h3>
-                  <div className="flex gap-2">
-                    {siteConfig.roles.map((role) => (
-                      <Badge key={role} variant="outline" className="text-xs border-primary/20 text-primary">{role}</Badge>
-                    ))}
-                  </div>
-                </div>
+        <div className="min-w-0">
+          <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">{about.name}</h3>
+          <p className="mt-1.5 text-sm font-medium text-primary">{siteConfig.roles.join(' · ')}</p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-8 mb-8">
-                  <InfoItem
-                    icon={<Mail className="w-4 h-4" />}
-                    label={dict.about.email}
-                    value={siteConfig.email}
-                    href={`mailto:${siteConfig.email}`}
-                  />
-                  <InfoItem
-                    icon={<MapPin className="w-4 h-4" />}
-                    label={dict.about.location}
-                    value={dict.about.locationValue}
-                  />
-                  <InfoItem
-                    icon={<GraduationCap className="w-4 h-4" />}
-                    label={dict.about.education}
-                    value={dict.about.educationValue}
-                  />
-                  <InfoItem
-                    icon={<Calendar className="w-4 h-4" />}
-                    label={dict.about.academic}
-                    value={dict.about.academicValue}
-                  />
-                  <InfoItem
-                    icon={<Github className="w-4 h-4" />}
-                    label={dict.about.github}
-                    value={siteConfig.links.github.replace('https://', '')}
-                    href={siteConfig.links.github}
-                  />
-                  <InfoItem
-                    icon={<Linkedin className="w-4 h-4" />}
-                    label={dict.about.linkedin}
-                    value={siteConfig.englishName}
-                    href={siteConfig.links.linkedin}
-                  />
-                  <InfoItem
-                    icon={<BookOpen className="w-4 h-4" />}
-                    label={dict.about.velog}
-                    value={siteConfig.links.velog.replace('https://', '')}
-                    href={siteConfig.links.velog}
-                  />
-                </div>
+          <div className="mt-6 max-w-prose space-y-4 text-base md:text-lg leading-7 md:leading-8 text-muted-foreground break-keep">
+            {about.story.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
 
-                <div className="pt-6 border-t border-border/50">
-                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-4">{dict.about.coreKeywords}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {dict.about.keywords.map((keyword) => (
-                      <Badge key={keyword} variant="secondary" className="px-3 py-1 bg-primary/5 hover:bg-primary/10 text-primary border-none flex gap-1.5 items-center">
-                        <CheckCircle2 className="w-3 h-3" />
-                        {keyword}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
+          <dl className="mt-8 border-t border-border">
+            <InfoRow label={about.email} value={siteConfig.email} href={`mailto:${siteConfig.email}`} />
+            <InfoRow label={about.location} value={about.locationValue} />
+            <InfoRow label={about.education} value={about.educationValue} />
+            <InfoRow label={about.academic} value={about.academicValue} />
+            <InfoRow
+              label={about.github}
+              value={siteConfig.links.github.replace('https://', '')}
+              href={siteConfig.links.github}
+            />
+            <InfoRow label={about.linkedin} value={siteConfig.englishName} href={siteConfig.links.linkedin} />
+            <InfoRow
+              label={about.velog}
+              value={siteConfig.links.velog.replace('https://', '')}
+              href={siteConfig.links.velog}
+            />
+          </dl>
+
+          <div className="mt-8">
+            <p className="text-sm font-medium text-foreground">{about.coreKeywords}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {about.keywords.map((keyword, index) => (
+                <Fragment key={keyword}>
+                  {index > 0 && ' · '}
+                  <span className="whitespace-nowrap">{keyword}</span>
+                </Fragment>
+              ))}
+            </p>
+          </div>
         </div>
-      </SectionWrapper>
+      </motion.div>
+    </SectionWrapper>
   )
 }

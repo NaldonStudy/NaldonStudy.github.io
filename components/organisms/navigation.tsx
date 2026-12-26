@@ -1,12 +1,16 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Moon, Sun, Menu, X, Languages } from 'lucide-react'
 import { useTheme } from '@/components/atoms/theme-provider'
 import { Button } from '@/components/ui/button'
 import { useI18n } from '@/hooks/use-i18n'
 import { useRouter, usePathname } from 'next/navigation'
+
+const MOBILE_MENU_ID = 'mobile-menu'
+/** 가로 메뉴로 바뀌는 폭. 아래 className의 lg:와 같은 값이다(RESP-1). */
+const DESKTOP_QUERY = '(min-width: 1024px)'
 
 export function Navigation() {
   const { dict, lang } = useI18n()
@@ -38,6 +42,7 @@ export function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setMounted(true)
@@ -54,6 +59,26 @@ export function Navigation() {
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  // 모바일 메뉴가 열려 있는 동안만: 폭이 lg 이상이 되거나 Escape를 누르면 닫는다.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return
+    const desktop = window.matchMedia(DESKTOP_QUERY)
+    const handleWidthChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsMobileMenuOpen(false)
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setIsMobileMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    desktop.addEventListener('change', handleWidthChange)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      desktop.removeEventListener('change', handleWidthChange)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isMobileMenuOpen])
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href)
@@ -85,7 +110,7 @@ export function Navigation() {
           </motion.button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
               <button
                 key={item.href}
@@ -131,7 +156,7 @@ export function Navigation() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2">
             {mounted && (
               <>
                 <Button
@@ -150,13 +175,18 @@ export function Navigation() {
                 >
                   <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                   <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                  <span className="sr-only">{dict.common.themeChange}</span>
                 </Button>
               </>
             )}
             <Button
+              ref={menuButtonRef}
               variant="ghost"
               size="icon"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls={isMobileMenuOpen ? MOBILE_MENU_ID : undefined}
             >
               {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
@@ -168,10 +198,11 @@ export function Navigation() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id={MOBILE_MENU_ID}
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed top-16 left-0 right-0 z-40 bg-background/98 border-b border-border md:hidden"
+            className="fixed top-16 left-0 right-0 z-40 bg-background/98 border-b border-border max-h-[calc(100dvh-4rem)] overflow-y-auto lg:hidden"
           >
             <div className="container mx-auto px-4 py-4 flex flex-col gap-2">
               {navItems.map((item) => (

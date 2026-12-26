@@ -11,6 +11,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // 루트 레이아웃이 둘이라 404는 app/global-not-found.tsx가 html까지 직접 그린다.
+  experimental: {
+    globalNotFound: true,
+  },
 }
 
 export default nextConfig

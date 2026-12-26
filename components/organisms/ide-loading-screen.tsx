@@ -1,15 +1,22 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import { useI18n } from '@/hooks/use-i18n'
 
 interface IdeLoadingScreenProps {
+  /** 인트로가 다 끝나 화면에서 내려갈 때(페이드아웃 완료 또는 건너뛰기). */
   onComplete: () => void
+  /** 인트로가 걷히기 시작할 때(페이드아웃 시작). 건너뛰기에서는 부르지 않고 onComplete만 부른다. */
+  onRevealStart?: () => void
 }
 
-export function IdeLoadingScreen({ onComplete }: IdeLoadingScreenProps) {
-  const { dict, lang } = useI18n()
+/**
+ * 첫 진입 인트로. 본문 위를 덮는 화면이다(PERF-3). 본문은 뒤에서 미리 그려진다.
+ * 모양과 시간은 그대로다: 0.8초 뒤 타이핑, 0.5초 뒤 터미널, 1.5초 뒤 1초 페이드아웃.
+ */
+export function IdeLoadingScreen({ onComplete, onRevealStart }: IdeLoadingScreenProps) {
+  const { lang } = useI18n()
   const [typedCode, setTypedCode] = useState('')
   const [showTerminal, setShowTerminal] = useState(false)
   const [isFadingOut, setIsFadingOut] = useState(false)
@@ -18,34 +25,49 @@ export function IdeLoadingScreen({ onComplete }: IdeLoadingScreenProps) {
   const fullMessage = `System.out.println("${welcomeMessage}");`
   const typingSpeed = 50 // ms per character
 
+  // 부모가 다시 그려져 콜백이 바뀌어도 연출을 처음부터 다시 돌리지 않도록 최신 콜백만 ref로 들고 있는다.
+  const onCompleteRef = useRef(onComplete)
+  const onRevealStartRef = useRef(onRevealStart)
   useEffect(() => {
+    onCompleteRef.current = onComplete
+    onRevealStartRef.current = onRevealStart
+  })
+
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = []
+    let interval: ReturnType<typeof setInterval> | undefined
+
     // 1. 초기 지연 후 타이핑 시작
-    const startTyping = setTimeout(() => {
+    timers.push(setTimeout(() => {
       let currentIndex = 0
-      const interval = setInterval(() => {
+      interval = setInterval(() => {
         if (currentIndex <= fullMessage.length) {
           setTypedCode(fullMessage.slice(0, currentIndex))
           currentIndex++
         } else {
           clearInterval(interval)
           // 2. 타이핑 완료 후 터미널 출력
-          setTimeout(() => {
+          timers.push(setTimeout(() => {
             setShowTerminal(true)
             // 3. 터미널 출력 후 페이드 아웃 시작
-            setTimeout(() => {
+            timers.push(setTimeout(() => {
               setIsFadingOut(true)
+              onRevealStartRef.current?.()
               // 4. 페이드 아웃 완료 후 콜백 호출
-              setTimeout(() => {
-                onComplete()
-              }, 1000)
-            }, 1500)
-          }, 500)
+              timers.push(setTimeout(() => {
+                onCompleteRef.current()
+              }, 1000))
+            }, 1500))
+          }, 500))
         }
       }, typingSpeed)
-    }, 800)
+    }, 800))
 
-    return () => clearTimeout(startTyping)
-  }, [onComplete])
+    return () => {
+      timers.forEach(clearTimeout)
+      if (interval) clearInterval(interval)
+    }
+  }, [fullMessage])
 
   return (
     <div
@@ -128,7 +150,7 @@ export function IdeLoadingScreen({ onComplete }: IdeLoadingScreenProps) {
             showTerminal ? 'h-32 opacity-100' : 'h-0 opacity-0'
           }`}
         >
-          <div className="bg-[#3c3f41] px-4 py-1 text-[10px] uppercase text-[#bbbbbb]">Run: Main.main()</div>
+          <div className="bg-[#3c3f41] px-4 py-1 text-[11px] uppercase text-[#bbbbbb]">Run: Main.main()</div>
           <div className="p-3 text-xs text-[#bbbbbb]">
             <div className="mb-1 text-[#6a8759]">
               /usr/bin/java -Dfile.encoding=UTF-8 -cp /out/production/Portfolio Main

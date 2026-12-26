@@ -7,7 +7,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.2-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-9.x-F69220?style=for-the-badge&logo=pnpm&logoColor=white)
-![Last Updated](https://img.shields.io/badge/Last_Updated-2026--07--24-blue?style=for-the-badge&logo=github)
+![Last Updated](https://img.shields.io/badge/Last_Updated-2026--12--24-blue?style=for-the-badge&logo=github)
 
 <br />
 
@@ -16,7 +16,7 @@
 
 ### 🌐 [https://naldonstudy.github.io](https://naldonstudy.github.io)
 
-📅 **최근 업데이트 날짜**: 2026년 7월 24일
+📅 **최근 업데이트 날짜**: 2026년 12월 24일
 
 </div>
 
@@ -64,12 +64,27 @@ NaldonStudy.github.io/
 │   ├── molecules/            # 복합 UI 컴포넌트
 │   ├── organisms/            # 독립적 기능 단위 섹션 (Hero, About, Kanban, Skills, Projects 등)
 │   └── ui/                   # Radix / Shadcn 기반 공통 UI
-├── config/                   # 다국어(i18n) 텍스트 데이터 및 설정
+├── config/                   # 사이트 기본 설정 (이름, 연락처, 링크, 프로필 이미지)
+├── docs/                     # 계획과 요구사항 스펙 (docs/specs/)
 ├── hooks/                    # 커스텀 React Hooks
-├── lib/                      # 유틸리티 함수
+├── lib/
+│   ├── dictionaries/         # 화면 문구 (ko.ts, en.ts)와 타입
+│   └── utils.ts              # 공통 유틸리티 함수
 ├── public/                   # 정적 자원 (이미지, 파비콘 등)
+├── scripts/                  # 검사 스크립트 (check-content.mjs)
 └── styles/                   # 전역 CSS 스타일
 ```
+
+---
+
+## 🤝 개발 방식 (How This Site Is Built)
+
+무엇을 만들지와 최종 승인은 제가 정하고, 그 아래에서 계획과 검증은 Fable, 구현은 Opus가 맡는 AI 에이전트 구성으로 개발합니다.
+
+- 모든 변경은 `docs/specs/`에 적은 요구사항 ID와 완료 기준을 기준으로 작업합니다.
+- 이미지 경로와 ko/en 문구 짝은 `node scripts/check-content.mjs`(`pnpm check:content`)로 검사하고, 타입 검사, 린트, 빌드를 함께 돌려 확인합니다. (린트는 자동 생성된 `components/ui/`를 뺀 앱 코드와 스크립트를 검사합니다.)
+- 배포 워크플로우(`.github/workflows/deploy.yml`)도 빌드 전에 이 검사, 타입 검사, 린트를 돌리고, 하나라도 실패하면 배포하지 않습니다.
+- 자세한 규칙과 역할 분담은 [`CLAUDE.md`](./CLAUDE.md)에 있습니다.
 
 ---
 
