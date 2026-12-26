@@ -262,6 +262,11 @@ const koProjectTranslations: Record<string, ProjectTranslation> = {
         ],
       },
       architecture: { src: '/assets/projects/starty/starty-architecture.svg', description: '단말과 로컬 AI 서버를 잇는 음성 대화 파이프라인 구조' },
+      screenshots: [
+        { src: '/assets/projects/starty/hardware-board.webp', description: '피규어 안에 들어가는 라즈베리파이 4와 UPS 배터리 보드' },
+        { src: '/assets/projects/starty/hardware-mic-array.webp', description: '음성 입력을 맡는 ReSpeaker 4마이크 어레이 기판' },
+        { src: '/assets/projects/starty/hardware-audio.webp', description: '라즈베리파이에 연결하는 마이크 어레이와 스피커' },
+      ],
     },
   },
   'answer-with-song': {
@@ -642,6 +647,11 @@ const enProjectTranslations: Record<string, ProjectTranslation> = {
         ],
       },
       architecture: { src: '/assets/projects/starty/starty-architecture-en.svg', description: 'Voice conversation pipeline connecting the device and the local AI server' },
+      screenshots: [
+        { src: '/assets/projects/starty/hardware-board.webp', description: 'Raspberry Pi 4 and UPS battery board that go inside the figure' },
+        { src: '/assets/projects/starty/hardware-mic-array.webp', description: 'ReSpeaker 4-mic array board that handles voice input' },
+        { src: '/assets/projects/starty/hardware-audio.webp', description: 'Mic array and speaker that connect to the Raspberry Pi' },
+      ],
     },
   },
   'answer-with-song': {

@@ -38,7 +38,7 @@
 
 **DIAG-3 Architecture 구역.**
 
-- 데이터: `Project['details']`에 `architecture?: Screenshot`(src와 description)을 더한다. 다섯 프로젝트(`promise-now`, `dollar-insight`, `wallet-slot`, `answer-with-song`, `starty-aiot`)의 구성도 항목을 `screenshots`에서 빼서 `architecture`로 옮긴다. src와 설명은 지금 값 그대로다(스타티는 ko `단말과 로컬 AI 서버를 잇는 음성 대화 파이프라인 구조`와 en의 지금 문장, 나머지는 DIAG-1 표의 `시스템 구성도` / `System architecture`). ko와 en 양쪽에 둔다. 스타티는 `screenshots`가 비게 되므로 그 프로젝트의 Attachments 구역은 보이지 않는다.
+- 데이터: `Project['details']`에 `architecture?: Screenshot`(src와 description)을 더한다. 다섯 프로젝트(`promise-now`, `dollar-insight`, `wallet-slot`, `answer-with-song`, `starty-aiot`)의 구성도 항목을 `screenshots`에서 빼서 `architecture`로 옮긴다. src와 설명은 지금 값 그대로다(스타티는 ko `단말과 로컬 AI 서버를 잇는 음성 대화 파이프라인 구조`와 en의 지금 문장, 나머지는 DIAG-1 표의 `시스템 구성도` / `System architecture`). ko와 en 양쪽에 둔다. 스타티는 `screenshots`가 비게 되므로 그 프로젝트의 Attachments 구역은 보이지 않는다. (2026-12-26: `01-2026-12-update.md`의 PRJ-4로 스타티에 하드웨어 사진 세 장이 들어가 Attachments 구역이 다시 보인다.)
 - 화면: `modal/issue-body.tsx`에서 Description 바로 다음에 `Architecture` 구역을 둔다. 어느 화면 폭에서나 Description 다음, 다른 모든 구역(Goals, Features, Activity …)보다 앞이다. 구역 이름은 `modal/shared.tsx`의 `ISSUE_WORDS.architecture = 'Architecture'`로 둔다(다른 구역 이름처럼 ko/en 공통). `architecture`가 없는 프로젝트(개인 포트폴리오)는 구역을 그리지 않는다.
 - 그림은 본문 폭에 맞춘 16:9 칸에 잘리지 않게(`object-contain`, 흰 바탕) 한 장으로 보여 주고, 아래에 설명을 한 줄 적는다. 누르면 Attachments와 같은 크게 보기(`AttachmentViewer`)가 열린다. 기존 컴포넌트(`IssueSection`, `AttachmentViewer`, `focusRing`)를 다시 쓰고 새 의존성은 넣지 않는다. 키보드로 열고 닫을 수 있어야 하고, 버튼에는 Attachments 칸과 같은 방식의 `aria-label`을 단다.
 - 이 구역의 그림은 모달을 열자마자 보이므로 `loading="lazy"`로 두지 않아도 된다. `sizes`는 본문 폭에 맞게 적는다.
