@@ -36,7 +36,7 @@ export const en: Dictionary = {
       {
         label: 'Communication',
         value: 'SSAFY Practice Coach, 14th & 15th classes',
-        detail: 'Supported trainees in hands-on practice and projects, and served as an MC on the official YouTube channel',
+        detail: 'Coached a cumulative total of 64 project teams and served as an MC on the official YouTube channel',
       },
       {
         label: 'Technology',

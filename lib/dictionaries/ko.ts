@@ -36,7 +36,7 @@ export const ko: Dictionary = {
       {
         label: '소통',
         value: 'SSAFY 실습코치 14·15기',
-        detail: '교육생의 실습과 프로젝트를 지원하고 공식 유튜브 MC로 활동',
+        detail: '누적 64팀의 프로젝트를 코칭하고 공식 유튜브 MC로 활동',
       },
       {
         label: '기술',
