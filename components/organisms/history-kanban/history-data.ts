@@ -51,10 +51,10 @@ const baseHistoryData: {
   },
   {
     epicId: 'mentoring-scale-out',
-    period: '2026.01 ~ 2026.12',
+    period: '2025.12 ~ 2026.12',
     cards: [
       { id: 'DH-302', type: 'Story', status: 'Done', period: '2026.06 ~ 2026.12', logo: '/assets/history/ssafy-blue.jpg' },
-      { id: 'DH-301', type: 'Story', status: 'Done', period: '2026.01 ~ 2026.06', logo: '/assets/history/ssafy-blue.jpg' },
+      { id: 'DH-301', type: 'Story', status: 'Done', period: '2025.12 ~ 2026.06', logo: '/assets/history/ssafy-blue.jpg' },
     ],
   },
   {
@@ -140,7 +140,7 @@ const koHistoryTranslation: HistoryTranslation = {
     },
     'DH-301': {
       title: '삼성 청년 SW·AI 아카데미 14기 \n실습코치',
-      subtitle: 'SW Practice Coach (2026.01 ~ 2026.06)',
+      subtitle: 'SW Practice Coach (2025.12 ~ 2026.06)',
       content: '공통·특화·자율 프로젝트 누적 32팀을 맡아 아키텍처 설계 멘토링과 코드 리뷰 진행',
       details: [
         '공통 11팀, 특화 10팀, 자율 11팀, 세 프로젝트 누적 32팀 담당',
@@ -250,7 +250,7 @@ const enHistoryTranslation: HistoryTranslation = {
     },
     'DH-301': {
       title: 'SSAFY 14th Class Practice Coach',
-      subtitle: 'SW Practice Coach (2026.01 ~ 2026.06)',
+      subtitle: 'SW Practice Coach (2025.12 ~ 2026.06)',
       content: 'Coached a cumulative total of 32 project teams, mentoring on architecture design and conducting code reviews.',
       details: [
         'Coached a cumulative total of 32 teams across three projects: 11 Common, 10 Specialized, and 11 Autonomous',
